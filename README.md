@@ -1,8 +1,10 @@
-<h1><img src="icon.png" width="56" height="56" align="absmiddle" alt=""> Computera 2</h1>
+<h1><img src="assets/brand/icon.jpg" width="56" height="56" align="absmiddle" alt=""> 计算纪元 (Computera)</h1>
 
 **简体中文** · [English](README.en.md)
 
-**Computera 2（计算时代2：新纪元）** 是 [IndustrialCraft²: The New Era（工业时代2：新纪元）](https://github.com/spectrum527/IndustrialCraft2-The-New-Era) 的计算机与物流自动化附属模组，也可独立安装运行。
+![计算纪元 (Computera) 项目封面](assets/brand/cover.jpg)
+
+**计算纪元（Computera）** 是 [IndustrialCraft²: The New Era（工业时代2：新纪元）](https://github.com/spectrum527/IndustrialCraft2-The-New-Era) 的计算机与物流自动化附属模组，也可独立安装运行。
 
 ## 下载与安装
 
@@ -12,7 +14,7 @@
 | --- | --- | ---: | --- | --- |
 | 26.1.2 | NeoForge 26.1.2.128 | 25 | IC2: The New Era 1.0.4+ | [NeoForge 26.1.2 JAR](https://github.com/MongolslingoNavy/computera-minecraft-mod/releases/tag/v1.0.1) |
 
-算力集群从计算机机柜开始搭建。单台机柜提供 8 个计算卡槽与 2 个硬盘槽，装入 I 至 V 级计算卡可分别提供 2/4/8/16/32 线程；同维度内的设备通过面贴或数据线缆相连，即可组成同一集群，线缆搜索距离不超过 64 格，单集群最多容纳 32 台机柜（上限 8192 线程）。电传打字机终端采用纯文本命令行，需装入纸带（8192 行/卷）并按输出行数消耗；CRT 显示终端在有人查看或运行程序时从主机柜扣除 3 FE/t，提供图形调度界面（支持多人同时打开，共用同一线程与输出）并可切回命令行。终端内置 Python 风格脚本子集，代码经词法与语法分析编译为字节码，每集群每 tick 共有 200,000 指令预算，由运行中的终端均分执行。程序保存在机柜或硬盘（每块 16 个文件，通过 `hd1:` 与 `hd2:` 访问）中，可用闪存模块或贴靠终端的打孔机配合打孔卡迁移。游戏内合成《计算时代手册》可随时查阅 11 页入门指南。 [玩家指南与终端命令](docs/README_zh.md)
+算力集群从计算机机柜开始搭建。单台机柜提供 8 个计算卡槽与 2 个硬盘槽，装入 I 至 V 级计算卡可分别提供 2/4/8/16/32 线程；同维度内的设备通过面贴或数据线缆相连，即可组成同一集群，线缆搜索距离不超过 64 格，单集群最多容纳 32 台机柜（上限 8192 线程）。电传打字机终端采用纯文本命令行，需装入纸带（8192 行/卷）并按输出行数消耗；CRT 显示终端在有人查看或运行程序时从主机柜扣除 3 FE/t，提供图形调度界面（支持多人同时打开，共用同一线程与输出）并可切回命令行。终端内置 Python 风格脚本子集，代码经词法与语法分析编译为字节码，每集群每 tick 共有 200,000 指令预算，由运行中的终端均分执行。程序保存在机柜或硬盘（每块 16 个文件，通过 `hd1:` 与 `hd2:` 访问）中，可用闪存模块或贴靠终端的打孔机配合打孔卡迁移。游戏内合成《计算纪元手册》可随时查阅 11 页入门指南。 [玩家指南与终端命令](docs/README_zh.md)
 
 接入集群的方块若注册了 NeoForge 标准物品或流体能力，会自动归入 `devices` 命名空间供脚本与界面调用；使用网络连接器先右键机柜设为主节点，再右键远端容器，即可免线缆完成无线绑定。容器贴上物流端口后可手持物品设定过滤并建立全网索引，集群内接入物流管道即可按每条管道每 tick 4 个物品的吞吐量，把无过滤源端口中的物品自动搬运至过滤匹配的目标端口。CRT 物流页支持整组或单件拿放、容器改名与分组，可向多个容器平均分配或按每箱指定数量批量发放物品，并能配置带图标选择器的定时搬运规则。从物流页点击「原界面」可远程打开目标方块原生 GUI；1.0.1 版以所用的终端或显示屏为 8 格距离锚点，只要目标仍在同一维度加载且保持集群连接即可正常交互。面贴放置的集装箱最多可将 64 个单箱（每个 27 格，合计 1728 格）合并为同一翻页容器（每页 54 格），拆除单个箱体仅掉落该箱自身的物品并自动重分组。贴在方块侧面的网络显示屏在同朝向相邻时自动拼接为大屏，每 3 秒（60 tick）刷新一次集群总览、物品清单或容器运行状态；右键屏幕可就近唤起集群终端界面，潜行右键打开屏幕状态页。 [实现规格与网络会话](docs/DESIGN.md)
 
@@ -30,7 +32,7 @@
 
 构建需准备 JDK 25，并使用仓库自带的 Gradle Wrapper。当前 `gradle.properties` 中的 `org.gradle.java.installations.paths` 指向开发环境本机路径，且已关闭自动下载 JDK；在其他机器构建前，请将该配置改为本机 JDK 25 路径，或删除该行并将 `JAVA_HOME` 指向 JDK 25。`gradle/wrapper/gradle-wrapper.properties` 与 `settings.gradle` 默认配置了国内镜像源，镜像不可达时可改回官方源。`tools/` 中的纹理与模型生成预览脚本依赖 Python 与 Pillow，日常 Java 编译打包无需运行。
 
-开发调试可执行 `runClient` 或 `runServer`，隔离环境验收可使用 `runAuditClient` 与 `runAuditServer`（运行服务端需自行阅读并同意 Minecraft EULA）。游戏内管理员命令 `/computera selftest` 会在玩家附近临时生成测试方块并在验收后清理，请仅在独立测试存档中执行；安装兼容版本 IC2 后还可执行 `/computera selftestpower` 验证 EU 转 FE 跨线缆供电。反馈问题时请附上 Minecraft 与 NeoForge 版本、Computera 2 及相关模组版本号，并提供复现步骤与脱敏日志，请勿上传登录令牌、个人信息或私有服务器地址。 [提交问题](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
+开发调试可执行 `runClient` 或 `runServer`，隔离环境验收可使用 `runAuditClient` 与 `runAuditServer`（运行服务端需自行阅读并同意 Minecraft EULA）。游戏内管理员命令 `/computera selftest` 会在玩家附近临时生成测试方块并在验收后清理，请仅在独立测试存档中执行；安装兼容版本 IC2 后还可执行 `/computera selftestpower` 验证 EU 转 FE 跨线缆供电。反馈问题时请附上 Minecraft 与 NeoForge 版本、Computera 及相关模组版本号，并提供复现步骤与脱敏日志，请勿上传登录令牌、个人信息或私有服务器地址。 [提交问题](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
 
 ```sh
 # Linux / macOS，编译打包并运行 63 项脚本自测

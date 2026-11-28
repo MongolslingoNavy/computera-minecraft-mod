@@ -1,4 +1,4 @@
-# 计算时代（Computera）
+# 计算纪元（Computera）
 
 Minecraft 26.1.2 / NeoForge 26.1.2.128 的计算机科技模组。
 

@@ -1,4 +1,4 @@
-# Computera / 计算时代 — 当前实现规格
+# Computera / 计算纪元 — 当前实现规格
 
 目标：Minecraft 26.1.2 / NeoForge 26.1.2.128，Java 25；modid 与主包均为 `computera`。
 

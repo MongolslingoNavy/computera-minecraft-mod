@@ -1,8 +1,10 @@
-<h1><img src="icon.png" width="56" height="56" align="absmiddle" alt=""> Computera 2: The New Era</h1>
+<h1><img src="assets/brand/icon.jpg" width="56" height="56" align="absmiddle" alt=""> Computera (计算纪元)</h1>
 
 [简体中文](README.md) · **English**
 
-**Computera 2: The New Era** is a programmable computer and logistics automation addon for [IndustrialCraft²: The New Era](https://github.com/spectrum527/IndustrialCraft2-The-New-Era) that can also run standalone.
+![Computera (计算纪元) project cover](assets/brand/cover.jpg)
+
+**Computera** is a programmable computer and logistics automation addon for [IndustrialCraft²: The New Era](https://github.com/spectrum527/IndustrialCraft2-The-New-Era) that can also run standalone.
 
 ## Download and install
 
@@ -30,7 +32,7 @@ Standard Gradle builds run a 63-case `scriptSelfTest` suite that checks the lexe
 
 Building from source requires JDK 25 and uses the included Gradle Wrapper. In `gradle.properties`, `org.gradle.java.installations.paths` is currently set to a local development path with `org.gradle.java.installations.auto-download=false`; before building on another machine, change that path to your JDK 25 installation or remove the line and point `JAVA_HOME` to JDK 25. `gradle/wrapper/gradle-wrapper.properties` and `settings.gradle` use mirror repositories by default and can be switched back to upstream URLs if a mirror is unreachable. The asset generation and preview scripts in `tools/` require Python and Pillow, and are not needed for regular Java builds.
 
-Use `runClient` and `runServer` for development runs, or `runAuditClient` and `runAuditServer` for isolated verification under `build/audit-client` and `build/audit-server` (dedicated server runs require accepting the Minecraft EULA). The operator command `/computera selftest` places temporary blocks near the player and cleans them up after running, so use it only in a dedicated test world. When a compatible IC2 build is installed, `/computera selftestpower` tests live EU-to-FE power transfer across data cables. When reporting a bug, include your Minecraft, NeoForge, Computera 2, and related mod versions, reproduction steps, and sanitized logs without auth tokens, personal data, or private server addresses. [Report an issue](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
+Use `runClient` and `runServer` for development runs, or `runAuditClient` and `runAuditServer` for isolated verification under `build/audit-client` and `build/audit-server` (dedicated server runs require accepting the Minecraft EULA). The operator command `/computera selftest` places temporary blocks near the player and cleans them up after running, so use it only in a dedicated test world. When a compatible IC2 build is installed, `/computera selftestpower` tests live EU-to-FE power transfer across data cables. When reporting a bug, include your Minecraft, NeoForge, Computera, and related mod versions, reproduction steps, and sanitized logs without auth tokens, personal data, or private server addresses. [Report an issue](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
 
 ```sh
 # Linux / macOS: build JAR and run the 63-case scriptSelfTest suite
