@@ -103,10 +103,10 @@
   "item.computera.copper_wire": "铜导线",
   "item.computera.crate": "集装箱",
   "item.computera.flash_drive": "闪存模块",
-  "item.computera.guide_book": "计算时代手册",
+  "item.computera.guide_book": "计算纪元手册",
   "item.computera.hard_drive": "硬盘",
   "item.computera.network_connector": "网络连接器",
   "item.computera.paper_tape": "纸带",
   "item.computera.punched_card": "程序打孔卡",
-  "itemGroup.computera": "计算时代"
+  "itemGroup.computera": "计算纪元"
 }
