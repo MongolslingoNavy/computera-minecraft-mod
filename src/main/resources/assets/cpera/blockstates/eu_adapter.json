@@ -1,0 +1,7 @@
+{
+  "variants": {
+    "": {
+      "model": "cpera:block/eu_adapter"
+    }
+  }
+}

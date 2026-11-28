@@ -40,7 +40,7 @@ import java.util.Map;
 
 public final class ComputeraCommands {
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("computera")
+        event.getDispatcher().register(Commands.literal("cpera")
                 .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("selftest")
                         .executes(ComputeraCommands::selfTest))
@@ -120,7 +120,7 @@ public final class ComputeraCommands {
             }
         }
         int result = fixed;
-        source.sendSuccess(() -> Component.literal("computera: refreshed " + result
+        source.sendSuccess(() -> Component.literal("cpera: refreshed " + result
                 + " cable/pipe blocks within " + radius + " blocks"), true);
         return fixed;
     }
@@ -400,7 +400,7 @@ public final class ComputeraCommands {
                 };
                 uiPlayer.setPos(first.position());
                 terminal.beginSession(uiPlayer);
-                for (String blockId : List.of("minecraft:chest", "minecraft:furnace", "ic2:generator")) {
+                for (String blockId : List.of("minecraft:chest", "minecraft:furnace", "mhera:generator")) {
                     var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
                             net.minecraft.resources.Identifier.parse(blockId));
                     if (block == null || block == Blocks.AIR) {
@@ -412,7 +412,7 @@ public final class ComputeraCommands {
                             .filter(entry -> entry.getValue().equals(remotePos)).map(Map.Entry::getKey).findFirst().orElse("");
                     terminal.handleAction(uiPlayer, "logi_open", key, "");
                     var opened = uiPlayer.containerMenu;
-                    boolean expectOpen = !blockId.startsWith("ic2:");
+                    boolean expectOpen = !blockId.startsWith("mhera:");
                     if (expectOpen) {
                         ok &= check(results, "logi_open native menu " + blockId,
                                 opened != uiPlayer.inventoryMenu && computera.menu.RemoteMenus.stillValid(opened, uiPlayer));
@@ -468,10 +468,10 @@ public final class ComputeraCommands {
             level.setBlock(euPos, ModBlocks.EU_ADAPTER.get().defaultBlockState(), 3);
             if (level.getBlockEntity(euPos) instanceof computera.blockentity.EuAdapterBlockEntity adapter) {
                 adapter.serverTick();
-                boolean ic2 = computera.compat.IndustrialCraftEu.available();
-                results.add("INFO IC2 present=" + ic2 + " euBridge=" + adapter.connected());
-                if (ic2) {
-                    ok &= check(results, "EU adapter joined IC2 grid", adapter.connected());
+                boolean mhera = computera.compat.IndustrialCraftEu.available();
+                results.add("INFO MHERA present=" + mhera + " euBridge=" + adapter.connected());
+                if (mhera) {
+                    ok &= check(results, "EU adapter joined MHERA grid", adapter.connected());
                 }
                 try (Transaction transaction = Transaction.openRoot()) {
                     adapter.energy().insert(10_000, transaction);
@@ -513,11 +513,11 @@ public final class ComputeraCommands {
         var source = context.getSource();
         var level = source.getLevel();
         var generator = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
-                net.minecraft.resources.Identifier.parse("ic2:generator"));
+                net.minecraft.resources.Identifier.parse("mhera:generator"));
         var cable = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
-                net.minecraft.resources.Identifier.parse("ic2:copper_cable"));
+                net.minecraft.resources.Identifier.parse("mhera:copper_cable"));
         if (generator == null || generator == Blocks.AIR || cable == null || cable == Blocks.AIR) {
-            source.sendFailure(Component.literal("IC2 generator/cable unavailable"));
+            source.sendFailure(Component.literal("Machinera (MHERA) generator/cable unavailable"));
             return 0;
         }
         BlockPos origin = new BlockPos(2, Math.min(250, level.getMaxY() - 10), 50);

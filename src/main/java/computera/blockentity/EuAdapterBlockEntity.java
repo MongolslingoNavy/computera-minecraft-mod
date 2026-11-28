@@ -63,7 +63,7 @@ public class EuAdapterBlockEntity extends BlockEntity {
         });
         registered = IndustrialCraftEu.register(serverLevel, port);
         if (registered) {
-            Computera.LOGGER.info("EU adapter connected to IC2 grid at {}", worldPosition.toShortString());
+            Computera.LOGGER.info("EU adapter connected to Machinera (MHERA) grid at {}", worldPosition.toShortString());
         }
     }
 

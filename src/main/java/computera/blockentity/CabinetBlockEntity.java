@@ -62,7 +62,7 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.computera.cabinet");
+        return Component.translatable("block.cpera.cabinet");
     }
 
     @Override

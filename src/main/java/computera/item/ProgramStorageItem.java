@@ -19,7 +19,7 @@ public class ProgramStorageItem extends Item {
                                 Consumer<Component> builder, TooltipFlag flag) {
         Map<String, String> files = ProgramItems.files(stack);
         int limit = ProgramItems.limitFor(stack);
-        builder.accept(Component.translatable("computera.tooltip.storage", files.size(), limit));
+        builder.accept(Component.translatable("cpera.tooltip.storage", files.size(), limit));
         int shown = 0;
         for (String name : files.keySet()) {
             if (shown++ >= 3) {

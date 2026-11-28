@@ -1,14 +1,14 @@
 {
   "values": [
-    "computera:cabinet",
-    "computera:cable",
-    "computera:terminal_teletype",
-    "computera:terminal_crt",
-    "computera:punch_machine",
-    "computera:logistics_port",
-    "computera:logistics_pipe",
-    "computera:eu_adapter",
-    "computera:crate",
-    "computera:display_panel"
+    "cpera:cabinet",
+    "cpera:cable",
+    "cpera:terminal_teletype",
+    "cpera:terminal_crt",
+    "cpera:punch_machine",
+    "cpera:logistics_port",
+    "cpera:logistics_pipe",
+    "cpera:eu_adapter",
+    "cpera:crate",
+    "cpera:display_panel"
   ]
 }

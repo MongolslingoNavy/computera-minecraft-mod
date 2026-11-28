@@ -18,14 +18,14 @@ public final class ComputeraItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        // Common copper wire tag (kept separate from IC2 c:cables/* per ecosystem isolation rules).
+        // Common copper wire tag (kept separate from MHERA c:cables/* per ecosystem isolation rules).
         tag(ModTags.Items.C_WIRES_COPPER).add(
                 ModItems.COPPER_WIRE.get()
         );
         tag(ModTags.Items.C_WIRES)
                 .addTag(ModTags.Items.C_WIRES_COPPER);
 
-        // Data cable insulation accepts leather standalone and optionally IC2/modded rubber.
+        // Data cable insulation accepts leather standalone and optionally MHERA/modded rubber.
         tag(ModTags.Items.CABLE_INSULATION)
                 .addTag(Tags.Items.LEATHERS)
                 .addOptionalTag(ModTags.Items.C_RUBBERS);

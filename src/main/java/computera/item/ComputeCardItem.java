@@ -29,6 +29,6 @@ public class ComputeCardItem extends Item {
     @Override
     public void appendHoverText(ItemStack stack, TooltipContext context, TooltipDisplay display,
                                 Consumer<Component> builder, TooltipFlag flag) {
-        builder.accept(Component.translatable("computera.tooltip.threads", threads));
+        builder.accept(Component.translatable("cpera.tooltip.threads", threads));
     }
 }

@@ -1,5 +1,5 @@
 {
-  "computera:devices": {
+  "cpera:devices": {
     "entrypoints": {
       "common": "computera.compat.ComputeraWthitCommonPlugin",
       "client": "computera.compat.ComputeraWthitClientPlugin"

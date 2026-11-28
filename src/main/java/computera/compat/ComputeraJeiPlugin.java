@@ -80,7 +80,7 @@ public final class ComputeraJeiPlugin implements IModPlugin {
 
         @Override
         public Component getTitle() {
-            return Component.translatable("jei.computera.category.card_punch");
+            return Component.translatable("jei.cpera.category.card_punch");
         }
 
         @Override

@@ -81,7 +81,7 @@ public class EuAdapterBlock extends Block implements EntityBlock {
                     : (adapter.connected() ? "connected" : "disconnected");
             player.sendSystemMessage(Component.literal(
                     "[Computera] EU adapter: FE=" + adapter.energy().getAmountAsLong()
-                            + " IC2=" + status));
+                            + " MHERA=" + status));
         }
         return InteractionResult.SUCCESS;
     }

@@ -37,7 +37,7 @@ public class CrateItem extends BlockItem {
         }
         if (total > CrateBlockEntity.MAX_CRATES) {
             player.sendSystemMessage(Component.translatable(
-                    "computera.msg.crate_limit", CrateBlockEntity.MAX_CRATES));
+                    "cpera.msg.crate_limit", CrateBlockEntity.MAX_CRATES));
             return null;
         }
         return context;

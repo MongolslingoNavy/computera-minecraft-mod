@@ -57,7 +57,7 @@ public class NetworkConnectorItem extends Item {
                 if (cabinet.removeWireless(clicked)) {
                     if (context.getPlayer() != null) {
                         context.getPlayer().sendSystemMessage(Component.translatable(
-                                "computera.msg.wireless_unlinked", clicked.toShortString(), hubPos.toShortString()));
+                                "cpera.msg.wireless_unlinked", clicked.toShortString(), hubPos.toShortString()));
                     }
                     return InteractionResult.SUCCESS;
                 }
@@ -68,14 +68,14 @@ public class NetworkConnectorItem extends Item {
                 accessFace = clickedFace;
             } else if (level.getCapability(net.neoforged.neoforge.capabilities.Capabilities.Item.BLOCK, clicked, null) == null) {
                 if (context.getPlayer() != null) {
-                    context.getPlayer().sendSystemMessage(Component.translatable("computera.msg.wireless_not_container"));
+                    context.getPlayer().sendSystemMessage(Component.translatable("cpera.msg.wireless_not_container"));
                 }
                 return InteractionResult.SUCCESS;
             }
             if (!cabinet.addWireless(clicked, accessFace)) {
                 if (context.getPlayer() != null) {
                     context.getPlayer().sendSystemMessage(Component.translatable(
-                            "computera.msg.wireless_full", CabinetBlockEntity.MAX_WIRELESS));
+                            "cpera.msg.wireless_full", CabinetBlockEntity.MAX_WIRELESS));
                 }
                 return InteractionResult.SUCCESS;
             }

@@ -113,15 +113,15 @@ public final class ComputeraProbeHelper {
         int gridState = tag.getIntOr("gridState", 0);
 
         Component energyLine = Component.translatable(
-                "probe.computera.eu_adapter.energy", eu, maxEu, fe, maxFe
+                "probe.cpera.eu_adapter.energy", eu, maxEu, fe, maxFe
         ).withStyle(ChatFormatting.YELLOW);
 
         Component stateLine = switch (gridState) {
-            case 2 -> Component.translatable("probe.computera.eu_adapter.grid_connected")
+            case 2 -> Component.translatable("probe.cpera.eu_adapter.grid_connected")
                     .withStyle(ChatFormatting.GREEN);
-            case 1 -> Component.translatable("probe.computera.eu_adapter.grid_standby")
+            case 1 -> Component.translatable("probe.cpera.eu_adapter.grid_standby")
                     .withStyle(ChatFormatting.YELLOW);
-            default -> Component.translatable("probe.computera.eu_adapter.grid_fe_only")
+            default -> Component.translatable("probe.cpera.eu_adapter.grid_fe_only")
                     .withStyle(ChatFormatting.GRAY);
         };
         return List.of(energyLine, stateLine);
@@ -182,23 +182,23 @@ public final class ComputeraProbeHelper {
         int rules = tag.getIntOr("rules", 0);
 
         List<Component> lines = new ArrayList<>(4);
-        lines.add(Component.translatable("probe.computera.cabinet.energy", fe, maxFe)
+        lines.add(Component.translatable("probe.cpera.cabinet.energy", fe, maxFe)
                 .withStyle(fe > 0 ? ChatFormatting.YELLOW : ChatFormatting.RED));
 
         if (runningCount > 0) {
             String label = programs.isEmpty() ? Integer.toString(runningCount) : programs;
-            lines.add(Component.translatable("probe.computera.cabinet.running", label)
+            lines.add(Component.translatable("probe.cpera.cabinet.running", label)
                     .withStyle(ChatFormatting.GREEN));
         } else if (maxThreads > 0) {
-            lines.add(Component.translatable("probe.computera.cabinet.idle")
+            lines.add(Component.translatable("probe.cpera.cabinet.idle")
                     .withStyle(ChatFormatting.AQUA));
         } else {
-            lines.add(Component.translatable("probe.computera.cabinet.no_cards")
+            lines.add(Component.translatable("probe.cpera.cabinet.no_cards")
                     .withStyle(ChatFormatting.GOLD));
         }
 
         lines.add(Component.translatable(
-                "probe.computera.cabinet.compute",
+                "probe.cpera.cabinet.compute",
                 usedThreads,
                 maxThreads,
                 cards,
@@ -208,7 +208,7 @@ public final class ComputeraProbeHelper {
         ).withStyle(ChatFormatting.GRAY));
 
         if (files > 0 || wireless > 0 || rules > 0) {
-            lines.add(Component.translatable("probe.computera.cabinet.storage", files, wireless, rules)
+            lines.add(Component.translatable("probe.cpera.cabinet.storage", files, wireless, rules)
                     .withStyle(ChatFormatting.GRAY));
         }
         return lines;
@@ -267,26 +267,26 @@ public final class ComputeraProbeHelper {
 
         List<Component> lines = new ArrayList<>(3);
         if (linked) {
-            lines.add(Component.translatable("probe.computera.logistics_port.linked", pipes, throughput)
+            lines.add(Component.translatable("probe.cpera.logistics_port.linked", pipes, throughput)
                     .withStyle(ChatFormatting.GREEN));
         } else {
-            lines.add(Component.translatable("probe.computera.logistics_port.unlinked")
+            lines.add(Component.translatable("probe.cpera.logistics_port.unlinked")
                     .withStyle(ChatFormatting.RED));
         }
 
         if (!filter.isEmpty()) {
-            lines.add(Component.translatable("probe.computera.logistics_port.role_dest", filter)
+            lines.add(Component.translatable("probe.cpera.logistics_port.role_dest", filter)
                     .withStyle(ChatFormatting.AQUA));
         } else {
-            lines.add(Component.translatable("probe.computera.logistics_port.role_source")
+            lines.add(Component.translatable("probe.cpera.logistics_port.role_source")
                     .withStyle(ChatFormatting.GOLD));
         }
 
         if (containers > 0) {
-            lines.add(Component.translatable("probe.computera.logistics_port.queue", containers, queued)
+            lines.add(Component.translatable("probe.cpera.logistics_port.queue", containers, queued)
                     .withStyle(ChatFormatting.GRAY));
         } else {
-            lines.add(Component.translatable("probe.computera.logistics_port.no_container")
+            lines.add(Component.translatable("probe.cpera.logistics_port.no_container")
                     .withStyle(ChatFormatting.GRAY));
         }
         return lines;
@@ -322,14 +322,14 @@ public final class ComputeraProbeHelper {
         long totalItems = tag.getLongOr("totalItems", 0L);
 
         Component groupLine = Component.translatable(
-                "probe.computera.crate.group", crates, CrateBlockEntity.MAX_CRATES
+                "probe.cpera.crate.group", crates, CrateBlockEntity.MAX_CRATES
         ).withStyle(crates > 1 ? ChatFormatting.AQUA : ChatFormatting.GRAY);
 
         ChatFormatting capColor = (totalSlots > 0 && usedSlots >= totalSlots)
                 ? ChatFormatting.RED
                 : (usedSlots > 0 ? ChatFormatting.YELLOW : ChatFormatting.GRAY);
         Component capacityLine = Component.translatable(
-                "probe.computera.crate.capacity", usedSlots, totalSlots, totalItems
+                "probe.cpera.crate.capacity", usedSlots, totalSlots, totalItems
         ).withStyle(capColor);
 
         return List.of(groupLine, capacityLine);
@@ -357,15 +357,15 @@ public final class ComputeraProbeHelper {
         int cabinets = tag.getIntOr("cabinets", 0);
         int terminals = tag.getIntOr("terminals", 0);
 
-        Component modeName = Component.translatable("computera.gui.display.mode." + mode);
+        Component modeName = Component.translatable("cpera.gui.display.mode." + mode);
         Component wallLine = Component.translatable(
-                "probe.computera.display_panel.wall", wallW, wallH, modeName
+                "probe.cpera.display_panel.wall", wallW, wallH, modeName
         ).withStyle(ChatFormatting.AQUA);
 
         Component linkLine = linked
-                ? Component.translatable("probe.computera.display_panel.linked", cabinets, terminals)
+                ? Component.translatable("probe.cpera.display_panel.linked", cabinets, terminals)
                         .withStyle(ChatFormatting.GREEN)
-                : Component.translatable("probe.computera.display_panel.unlinked")
+                : Component.translatable("probe.cpera.display_panel.unlinked")
                         .withStyle(ChatFormatting.RED);
 
         return List.of(wallLine, linkLine);
@@ -402,27 +402,27 @@ public final class ComputeraProbeHelper {
 
         List<Component> lines = new ArrayList<>(3);
         if (running) {
-            lines.add(Component.translatable("probe.computera.terminal.running", program)
+            lines.add(Component.translatable("probe.cpera.terminal.running", program)
                     .withStyle(ChatFormatting.GREEN));
         } else {
-            lines.add(Component.translatable("probe.computera.terminal.idle")
+            lines.add(Component.translatable("probe.cpera.terminal.idle")
                     .withStyle(ChatFormatting.GRAY));
         }
 
         if (isCrt) {
             lines.add(Component.translatable(
-                    hasPower ? "probe.computera.terminal.power_ok" : "probe.computera.terminal.power_low"
+                    hasPower ? "probe.cpera.terminal.power_ok" : "probe.cpera.terminal.power_low"
             ).withStyle(hasPower ? ChatFormatting.GREEN : ChatFormatting.RED));
         } else {
-            lines.add(Component.translatable("probe.computera.terminal.tape", tape)
+            lines.add(Component.translatable("probe.cpera.terminal.tape", tape)
                     .withStyle(tape > 0 ? ChatFormatting.AQUA : ChatFormatting.RED));
         }
 
         if (linked) {
-            lines.add(Component.translatable("probe.computera.terminal.linked", usedThreads, maxThreads)
+            lines.add(Component.translatable("probe.cpera.terminal.linked", usedThreads, maxThreads)
                     .withStyle(ChatFormatting.GRAY));
         } else {
-            lines.add(Component.translatable("probe.computera.terminal.unlinked")
+            lines.add(Component.translatable("probe.cpera.terminal.unlinked")
                     .withStyle(ChatFormatting.RED));
         }
         return lines;
@@ -442,14 +442,14 @@ public final class ComputeraProbeHelper {
         boolean hasTerminal = tag.getBooleanOr("hasTerminal", false);
         String openFile = tag.getStringOr("openFile", "");
         if (hasTerminal && !openFile.isEmpty()) {
-            return List.of(Component.translatable("probe.computera.punch_machine.ready", openFile)
+            return List.of(Component.translatable("probe.cpera.punch_machine.ready", openFile)
                     .withStyle(ChatFormatting.GREEN));
         }
         if (hasTerminal) {
-            return List.of(Component.translatable("probe.computera.punch_machine.no_file")
+            return List.of(Component.translatable("probe.cpera.punch_machine.no_file")
                     .withStyle(ChatFormatting.YELLOW));
         }
-        return List.of(Component.translatable("probe.computera.punch_machine.no_terminal")
+        return List.of(Component.translatable("probe.cpera.punch_machine.no_terminal")
                 .withStyle(ChatFormatting.GRAY));
     }
 }

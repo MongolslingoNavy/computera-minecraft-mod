@@ -1470,7 +1470,7 @@ public class TerminalBlockEntity extends BlockEntity {
         boolean isVanilla = isWhitelistedVanillaMenu(block);
         boolean isComputera = isWhitelistedComputeraMenu(block);
         if (!isVanilla && !isComputera) {
-            player.sendSystemMessage(Component.translatable("computera.msg.native_unsupported"));
+            player.sendSystemMessage(Component.translatable("cpera.msg.native_unsupported"));
             return;
         }
         BlockEntity targetBe = serverLevel.getBlockEntity(pos);

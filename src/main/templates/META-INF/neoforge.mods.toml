@@ -40,10 +40,10 @@ logoFile="icon.png" #optional
 
 # The description text for the mod (multi line!) (#mandatory)
 description='''
-Computera (计算时代): programmable computers and logistics automation.
+Computera (电算纪元): programmable computer clusters and logistics automation.
 Computer cabinets with compute cards, teletype/CRT terminals, a Python-like
 scripting language, logistics ports and pipes, wireless connectors,
-network displays, modular crates and an optional IC2 EU adapter.
+network displays, modular crates and an optional Machinera (MHERA) EU adapter.
 '''
 
 # The [[mixins]] block allows you to declare your mixin config to FML so that it gets loaded.
@@ -84,9 +84,9 @@ config="${mod_id}.mixins.json"
     side="BOTH"
 
 [[dependencies.${mod_id}]]
-    modId="ic2"
+    modId="mhera"
     type="optional"
-    versionRange="[1.0.4,)"
+    versionRange="[2.0.0,)"
     ordering="AFTER"
     side="BOTH"
 

@@ -25,42 +25,42 @@ public final class ComputeraInfoCatalog {
                 new InfoEntry(
                         "cabinet",
                         List.of(new ItemStack(ModItems.CABINET.get())),
-                        "info.computera.cabinet"
+                        "info.cpera.cabinet"
                 ),
                 new InfoEntry(
                         "terminal_crt",
                         List.of(new ItemStack(ModItems.TERMINAL_CRT.get())),
-                        "info.computera.terminal_crt"
+                        "info.cpera.terminal_crt"
                 ),
                 new InfoEntry(
                         "terminal_teletype",
                         List.of(new ItemStack(ModItems.TERMINAL_TELETYPE.get())),
-                        "info.computera.terminal_teletype"
+                        "info.cpera.terminal_teletype"
                 ),
                 new InfoEntry(
                         "display_panel",
                         List.of(new ItemStack(ModItems.DISPLAY_PANEL.get())),
-                        "info.computera.display_panel"
+                        "info.cpera.display_panel"
                 ),
                 new InfoEntry(
                         "eu_adapter",
                         List.of(new ItemStack(ModItems.EU_ADAPTER.get())),
-                        "info.computera.eu_adapter"
+                        "info.cpera.eu_adapter"
                 ),
                 new InfoEntry(
                         "logistics_port",
                         List.of(new ItemStack(ModItems.LOGISTICS_PORT.get())),
-                        "info.computera.logistics_port"
+                        "info.cpera.logistics_port"
                 ),
                 new InfoEntry(
                         "logistics_pipe",
                         List.of(new ItemStack(ModItems.LOGISTICS_PIPE.get())),
-                        "info.computera.logistics_pipe"
+                        "info.cpera.logistics_pipe"
                 ),
                 new InfoEntry(
                         "crate",
                         List.of(new ItemStack(ModItems.CRATE.get())),
-                        "info.computera.crate"
+                        "info.cpera.crate"
                 ),
                 new InfoEntry(
                         "punch_machine",
@@ -69,7 +69,7 @@ public final class ComputeraInfoCatalog {
                                 new ItemStack(ModItems.BLANK_CARD.get()),
                                 new ItemStack(ModItems.PUNCHED_CARD.get())
                         ),
-                        "info.computera.punch_machine"
+                        "info.cpera.punch_machine"
                 ),
                 new InfoEntry(
                         "storage_media",
@@ -78,7 +78,7 @@ public final class ComputeraInfoCatalog {
                                 new ItemStack(ModItems.FLASH_DRIVE.get()),
                                 new ItemStack(ModItems.PAPER_TAPE.get())
                         ),
-                        "info.computera.storage_media"
+                        "info.cpera.storage_media"
                 ),
                 new InfoEntry(
                         "compute_cards",
@@ -89,7 +89,7 @@ public final class ComputeraInfoCatalog {
                                 new ItemStack(ModItems.COMPUTE_CARD_4.get()),
                                 new ItemStack(ModItems.COMPUTE_CARD_5.get())
                         ),
-                        "info.computera.compute_cards"
+                        "info.cpera.compute_cards"
                 ),
                 new InfoEntry(
                         "networking",
@@ -97,7 +97,7 @@ public final class ComputeraInfoCatalog {
                                 new ItemStack(ModItems.CABLE.get()),
                                 new ItemStack(ModItems.NETWORK_CONNECTOR.get())
                         ),
-                        "info.computera.networking"
+                        "info.cpera.networking"
                 ),
                 new InfoEntry(
                         "basics",
@@ -105,7 +105,7 @@ public final class ComputeraInfoCatalog {
                                 new ItemStack(ModItems.COPPER_WIRE.get()),
                                 new ItemStack(ModItems.GUIDE_BOOK.get())
                         ),
-                        "info.computera.basics"
+                        "info.cpera.basics"
                 )
         );
     }
@@ -117,7 +117,7 @@ public final class ComputeraInfoCatalog {
                         "punch_program",
                         new ItemStack(ModItems.BLANK_CARD.get()),
                         new ItemStack(ModItems.PUNCHED_CARD.get()),
-                        "jei.computera.card_punch.note"
+                        "jei.cpera.card_punch.note"
                 )
         );
     }

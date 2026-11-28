@@ -55,7 +55,7 @@ public class AutomationScreen extends Screen {
     private EditBox intervalBox;
 
     public AutomationScreen(BlockPos pos, List<String> rules, List<String> items) {
-        super(Component.translatable("computera.gui.auto.title"));
+        super(Component.translatable("cpera.gui.auto.title"));
         this.pos = pos;
         this.rules.addAll(rules);
         for (String line : items) {
@@ -267,7 +267,7 @@ public class AutomationScreen extends Screen {
         graphics.fill(left, top, left + WIDTH, top + HEIGHT, 0xF2101812);
         graphics.fill(left, top, left + WIDTH, top + 2, 0xFF3E7A52);
 
-        graphics.text(this.font, Component.translatable("computera.gui.auto.title"),
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.title"),
                 left + 10, top + 8, 0xFF8FE0A8, false);
         int maxRuleScroll = Math.max(0, rules.size() - MAX_ROWS);
         ruleScroll = Math.max(0, Math.min(ruleScroll, maxRuleScroll));
@@ -278,10 +278,10 @@ public class AutomationScreen extends Screen {
 
         int rows = Math.min(rules.size() - ruleScroll, MAX_ROWS);
         if (rules.isEmpty()) {
-            graphics.text(this.font, Component.translatable("computera.gui.auto.empty"),
+            graphics.text(this.font, Component.translatable("cpera.gui.auto.empty"),
                     left + 12, top + 34, 0xFF4F6A58, false);
         }
-        String moveLabel = Component.translatable("computera.gui.auto.type.move").getString();
+        String moveLabel = Component.translatable("cpera.gui.auto.type.move").getString();
         for (int i = 0; i < rows; i++) {
             int index = ruleScroll + i;
             String[] p = rules.get(index).split("\\|", 7);
@@ -294,25 +294,25 @@ public class AutomationScreen extends Screen {
             graphics.text(this.font, trim(summary, 40), left + 12, y + 3,
                     p.length >= 7 && Boolean.parseBoolean(p[6]) ? 0xFFC8E8D0 : 0xFF6A7A6E, false);
             drawButton(graphics, left + WIDTH - 78, y, 34, 14,
-                    Component.translatable("computera.gui.auto.toggle"), mouseX, mouseY);
+                    Component.translatable("cpera.gui.auto.toggle"), mouseX, mouseY);
             drawButton(graphics, left + WIDTH - 40, y, 34, 14,
-                    Component.translatable("computera.gui.auto.delete"), mouseX, mouseY);
+                    Component.translatable("cpera.gui.auto.delete"), mouseX, mouseY);
         }
 
         int y1 = top + 154;
         int y2 = top + 176;
-        graphics.text(this.font, Component.translatable("computera.gui.auto.from"), left + 10, y1 - 10, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("computera.gui.auto.to"), left + 110, y1 - 10, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("computera.gui.auto.item"), left + 210, y1 - 10, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("computera.gui.auto.count"), left + 10, y2 - 10, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("computera.gui.auto.interval"), left + 60, y2 - 10, 0xFF5F8A6A, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.from"), left + 10, y1 - 10, 0xFF5F8A6A, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.to"), left + 110, y1 - 10, 0xFF5F8A6A, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.item"), left + 210, y1 - 10, 0xFF5F8A6A, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.count"), left + 10, y2 - 10, 0xFF5F8A6A, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.interval"), left + 60, y2 - 10, 0xFF5F8A6A, false);
 
         drawItemButton(graphics, mouseX, mouseY);
 
         drawButton(graphics, left + 190, y2, 50, 14,
-                Component.translatable("computera.gui.auto.add"), mouseX, mouseY);
+                Component.translatable("cpera.gui.auto.add"), mouseX, mouseY);
         drawButton(graphics, left + 250, y2, 50, 14,
-                Component.translatable("computera.gui.auto.back"), mouseX, mouseY);
+                Component.translatable("cpera.gui.auto.back"), mouseX, mouseY);
 
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
@@ -334,7 +334,7 @@ public class AutomationScreen extends Screen {
             graphics.text(this.font, "?", x + 6, y + 5, 0xFF6A7A6E, false);
         }
         if (hover) {
-            graphics.text(this.font, Component.translatable("computera.gui.auto.pick"),
+            graphics.text(this.font, Component.translatable("cpera.gui.auto.pick"),
                     x - 6, y - 12, 0xFFE0C86A, false);
         }
     }
@@ -347,9 +347,9 @@ public class AutomationScreen extends Screen {
         graphics.fill(px, py, px + PICK_W, py + PICK_H, 0xF0141F18);
 
         Component[] tabs = {
-                Component.translatable("computera.gui.auto.tab.network"),
-                Component.translatable("computera.gui.auto.tab.inventory"),
-                Component.translatable("computera.gui.auto.tab.hand")};
+                Component.translatable("cpera.gui.auto.tab.network"),
+                Component.translatable("cpera.gui.auto.tab.inventory"),
+                Component.translatable("cpera.gui.auto.tab.hand")};
         for (int tab = 0; tab < 3; tab++) {
             int tx = px + 4 + tab * 56;
             boolean sel = tab == pickerTab;
@@ -365,7 +365,7 @@ public class AutomationScreen extends Screen {
         int gy = pickerGridY();
         hoveredId = null;
         if (entries.isEmpty()) {
-            graphics.text(this.font, Component.translatable("computera.gui.auto.pick_empty"),
+            graphics.text(this.font, Component.translatable("cpera.gui.auto.pick_empty"),
                     gx + 2, gy + 30, 0xFF5F8A6A, false);
         }
         for (int row = 0; row < PICK_ROWS; row++) {
@@ -396,7 +396,7 @@ public class AutomationScreen extends Screen {
         if (hoveredId != null) {
             graphics.text(this.font, trim(hoveredId, 40), gx + 1, footer, 0xFFD8F0E0, false);
         } else {
-            graphics.text(this.font, Component.translatable("computera.gui.auto.pick_hint"),
+            graphics.text(this.font, Component.translatable("cpera.gui.auto.pick_hint"),
                     gx + 1, footer, 0xFF5F8A6A, false);
         }
         graphics.text(this.font, Component.literal((pickerScroll + 1) + "/" + pickerPageCount()),

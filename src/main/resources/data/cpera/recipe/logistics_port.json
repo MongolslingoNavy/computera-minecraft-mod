@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IXI",
+    "RCR",
+    "IXI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "X": "#c:wires/copper",
+    "R": "#c:dusts/redstone",
+    "C": "#c:chests/wooden"
+  },
+  "result": {
+    "id": "cpera:logistics_port",
+    "count": 1
+  }
+}

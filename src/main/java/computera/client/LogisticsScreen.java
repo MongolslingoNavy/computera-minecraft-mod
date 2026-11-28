@@ -71,7 +71,7 @@ public class LogisticsScreen extends Screen {
 
     public LogisticsScreen(BlockPos pos, List<String> rawDevices, String selectedKey,
                            int serverPage, List<String> rawSlots, String carriedText) {
-        super(Component.translatable("computera.gui.logi.title"));
+        super(Component.translatable("cpera.gui.logi.title"));
         this.pos = pos;
         this.serverSelectedKey = selectedKey == null ? "" : selectedKey;
         for (String line : rawDevices) {
@@ -157,13 +157,13 @@ public class LogisticsScreen extends Screen {
         top = (this.height - HEIGHT) / 2;
 
         renameBox = new EditBox(this.font, left + 36, top + 44, 78, 14,
-                Component.translatable("computera.gui.logi.rename"));
+                Component.translatable("cpera.gui.logi.rename"));
         renameBox.setMaxLength(32);
         renameBox.setValue(selectedAlias());
         this.addRenderableWidget(renameBox);
 
         groupBox = new EditBox(this.font, left + 188, top + 44, 62, 14,
-                Component.translatable("computera.gui.logi.group"));
+                Component.translatable("cpera.gui.logi.group"));
         groupBox.setMaxLength(16);
         groupBox.setValue(devices.isEmpty() ? "" : devices.get(Math.min(selected, devices.size() - 1)).group());
         this.addRenderableWidget(groupBox);
@@ -535,16 +535,16 @@ public class LogisticsScreen extends Screen {
         graphics.fill(left, top, left + WIDTH, top + 2, 0xFF3E7A52);
         graphics.fill(left, top + HEIGHT - 2, left + WIDTH, top + HEIGHT, 0xFF3E7A52);
 
-        graphics.text(this.font, Component.translatable("computera.gui.logi.title"),
+        graphics.text(this.font, Component.translatable("cpera.gui.logi.title"),
                 left + 10, top + 8, 0xFF8FE0A8, false);
         if (distributeMode) {
-            graphics.text(this.font, Component.translatable("computera.gui.logi.targets", distributeTargets.size()),
+            graphics.text(this.font, Component.translatable("cpera.gui.logi.targets", distributeTargets.size()),
                     left + 60, top + 8, 0xFFE0C86A, false);
         } else if (giveMode) {
-            graphics.text(this.font, Component.translatable("computera.gui.logi.give.mode", giveAmount),
+            graphics.text(this.font, Component.translatable("cpera.gui.logi.give.mode", giveAmount),
                     left + 60, top + 8, 0xFFE0C86A, false);
         } else if (moveMode) {
-            graphics.text(this.font, Component.translatable("computera.gui.logi.moving"),
+            graphics.text(this.font, Component.translatable("cpera.gui.logi.moving"),
                     left + 60, top + 8, 0xFFE0C86A, false);
         }
 
@@ -569,22 +569,22 @@ public class LogisticsScreen extends Screen {
         if (giveMode) {
             drawGiveRow(graphics, mouseX, mouseY);
         } else {
-            graphics.text(this.font, Component.translatable("computera.gui.logi.rename"),
+            graphics.text(this.font, Component.translatable("cpera.gui.logi.rename"),
                     left + 10, top + 47, 0xFF5F8A6A, false);
             drawButton(graphics, left + 116, top + 44, 38, 14,
-                    Component.translatable("computera.gui.logi.apply"), mouseX, mouseY);
-            graphics.text(this.font, Component.translatable("computera.gui.logi.group"),
+                    Component.translatable("cpera.gui.logi.apply"), mouseX, mouseY);
+            graphics.text(this.font, Component.translatable("cpera.gui.logi.group"),
                     left + 158, top + 47, 0xFF5F8A6A, false);
             drawButton(graphics, left + 252, top + 44, 34, 14,
-                    Component.translatable("computera.gui.logi.setgroup"), mouseX, mouseY);
+                    Component.translatable("cpera.gui.logi.setgroup"), mouseX, mouseY);
             drawButton(graphics, left + 290, top + 44, 76, 14,
                     groupFilter == null
-                            ? Component.translatable("computera.gui.logi.all")
+                            ? Component.translatable("cpera.gui.logi.all")
                             : Component.literal(groupFilter), mouseX, mouseY);
         }
 
         if (devices.isEmpty()) {
-            graphics.text(this.font, Component.translatable("computera.gui.logi.empty"),
+            graphics.text(this.font, Component.translatable("cpera.gui.logi.empty"),
                     left + 12, top + 80, 0xFF4F6A58, false);
             super.extractRenderState(graphics, mouseX, mouseY, partialTick);
             return;
@@ -593,9 +593,9 @@ public class LogisticsScreen extends Screen {
         DeviceView device = devices.get(Math.min(selected, devices.size() - 1));
         graphics.text(this.font, Component.literal(device.alias() + "  " + device.posText()),
                 left + 10, top + 62, 0xFF9FC0A8, false);
-        graphics.text(this.font, Component.translatable("computera.gui.logi.container"),
+        graphics.text(this.font, Component.translatable("cpera.gui.logi.container"),
                 left + 10, top + 74, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("computera.gui.logi.player"),
+        graphics.text(this.font, Component.translatable("cpera.gui.logi.player"),
                 playerX(), top + 74, 0xFF5F8A6A, false);
         drawButton(graphics, left + 150, top + 60, 13, 14, Component.literal("<"), mouseX, mouseY);
         graphics.text(this.font, Component.literal((page + 1) + "/" + pageCount()),
@@ -606,21 +606,21 @@ public class LogisticsScreen extends Screen {
         drawPlayerInventory(graphics);
 
         graphics.text(this.font, Component.translatable(giveMode
-                        ? "computera.gui.logi.give.hint" : "computera.gui.logi.hint"),
+                        ? "cpera.gui.logi.give.hint" : "cpera.gui.logi.hint"),
                 left + 10, top + HEIGHT - 40, 0xFF5F8A6A, false);
 
         drawButton(graphics, left + FOOTER_X[0], top + FOOTER_Y, FOOTER_W[0], 16,
-                Component.translatable("computera.gui.logi.move"), mouseX, mouseY);
+                Component.translatable("cpera.gui.logi.move"), mouseX, mouseY);
         drawButton(graphics, left + FOOTER_X[1], top + FOOTER_Y, FOOTER_W[1], 16,
-                Component.translatable("computera.gui.logi.distribute"), mouseX, mouseY);
+                Component.translatable("cpera.gui.logi.distribute"), mouseX, mouseY);
         drawButton(graphics, left + FOOTER_X[2], top + FOOTER_Y, FOOTER_W[2], 16,
-                Component.translatable("computera.gui.logi.give"), mouseX, mouseY);
+                Component.translatable("cpera.gui.logi.give"), mouseX, mouseY);
         drawButton(graphics, left + FOOTER_X[3], top + FOOTER_Y, FOOTER_W[3], 16,
-                Component.translatable("computera.gui.logi.refresh"), mouseX, mouseY);
+                Component.translatable("cpera.gui.logi.refresh"), mouseX, mouseY);
         drawButton(graphics, left + FOOTER_X[4], top + FOOTER_Y, FOOTER_W[4], 16,
-                Component.translatable("computera.gui.logi.back"), mouseX, mouseY);
+                Component.translatable("cpera.gui.logi.back"), mouseX, mouseY);
         drawButton(graphics, left + FOOTER_X[5], top + FOOTER_Y, FOOTER_W[5], 16,
-                Component.translatable("computera.gui.logi.native"), mouseX, mouseY);
+                Component.translatable("cpera.gui.logi.native"), mouseX, mouseY);
 
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
 
@@ -631,7 +631,7 @@ public class LogisticsScreen extends Screen {
     }
 
     private void drawGiveRow(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        graphics.text(this.font, Component.translatable("computera.gui.logi.give.ref"),
+        graphics.text(this.font, Component.translatable("cpera.gui.logi.give.ref"),
                 left + 10, top + 47, 0xFF5F8A6A, false);
         String refId = giveReferenceId();
         int iconX = left + 58;
@@ -648,7 +648,7 @@ public class LogisticsScreen extends Screen {
             }
             graphics.text(this.font, trim(refId, 22), iconX + 20, top + 47, 0xFFC8E8D0, false);
         } else {
-            graphics.text(this.font, Component.translatable("computera.gui.logi.give.none"),
+            graphics.text(this.font, Component.translatable("cpera.gui.logi.give.none"),
                     iconX + 20, top + 47, 0xFF7A6A4A, false);
         }
         drawButton(graphics, left + 236, top + 44, 14, 14, Component.literal("-"), mouseX, mouseY);
@@ -656,9 +656,9 @@ public class LogisticsScreen extends Screen {
                 left + 254, top + 47, 0xFFE0C86A, false);
         drawButton(graphics, left + 296, top + 44, 14, 14, Component.literal("+"), mouseX, mouseY);
         drawButton(graphics, left + 316, top + 44, 46, 14,
-                Component.translatable("computera.gui.logi.give.send"), mouseX, mouseY);
+                Component.translatable("cpera.gui.logi.give.send"), mouseX, mouseY);
         drawButton(graphics, left + 366, top + 44, 42, 14,
-                Component.translatable("computera.gui.logi.give.clear"), mouseX, mouseY);
+                Component.translatable("cpera.gui.logi.give.clear"), mouseX, mouseY);
     }
 
     private void drawContainer(GuiGraphicsExtractor graphics) {

@@ -1,0 +1,18 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "IXI",
+    "RDR",
+    "IXI"
+  ],
+  "key": {
+    "I": "#c:ingots/iron",
+    "X": "#c:wires/copper",
+    "R": "#c:storage_blocks/redstone",
+    "D": "#c:gems/diamond"
+  },
+  "result": {
+    "id": "cpera:eu_adapter",
+    "count": 1
+  }
+}

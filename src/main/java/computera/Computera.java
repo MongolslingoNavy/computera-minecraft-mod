@@ -22,7 +22,7 @@ import org.slf4j.Logger;
 
 @Mod(Computera.MODID)
 public class Computera {
-    public static final String MODID = "computera";
+    public static final String MODID = "cpera";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Computera(IEventBus modEventBus, ModContainer modContainer) {

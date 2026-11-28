@@ -9,7 +9,7 @@ import net.minecraft.world.level.block.Block;
 import net.neoforged.neoforge.common.Tags;
 
 /**
- * Common ({@code c:*}) and mod-scoped ({@code computera:*}) block and item tag keys.
+ * Common ({@code c:*}) and mod-scoped ({@code cpera:*}) block and item tag keys.
  */
 public final class ModTags {
 

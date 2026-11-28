@@ -15,7 +15,7 @@ import java.util.function.DoubleUnaryOperator;
 import java.util.function.LongSupplier;
 
 /**
- * Optional IC2: The New Era electricity bridge. IC2's EU grid is not exposed through
+ * Optional Machinera (MHERA) electricity bridge. Machinera's EU grid is not exposed through
  * NeoForge's energy capability, so this class talks to it reflectively and converts
  * EU into FE for the adapter block.
  */
@@ -106,7 +106,7 @@ public final class IndustrialCraftEu {
                     return proxy == args[0];
                 }
                 case "toString" -> {
-                    return "computera:eu_adapter";
+                    return "cpera:eu_adapter";
                 }
                 default -> {
                     return defaultValue(method.getReturnType());
@@ -124,7 +124,7 @@ public final class IndustrialCraftEu {
             load.invoke(null, level, port);
             return true;
         } catch (ReflectiveOperationException e) {
-            computera.Computera.LOGGER.warn("Unable to register IC2 EU adapter", e);
+            computera.Computera.LOGGER.warn("Unable to register Machinera (MHERA) EU adapter", e);
             return false;
         }
     }

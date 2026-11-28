@@ -170,7 +170,7 @@ public class CrateBlockEntity extends BlockEntity implements MenuProvider, net.m
 
     @Override
     public Component getDisplayName() {
-        return Component.translatable("block.computera.crate");
+        return Component.translatable("block.cpera.crate");
     }
 
     @Override
