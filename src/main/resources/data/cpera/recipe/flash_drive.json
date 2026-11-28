@@ -1,0 +1,12 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "#c:wires/copper",
+    "#c:dusts/redstone",
+    "#c:gems/amethyst"
+  ],
+  "result": {
+    "id": "cpera:flash_drive",
+    "count": 1
+  }
+}

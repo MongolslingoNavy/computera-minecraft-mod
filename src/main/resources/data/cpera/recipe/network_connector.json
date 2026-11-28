@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    " X ",
+    "XRX",
+    " E "
+  ],
+  "key": {
+    "X": "#c:wires/copper",
+    "R": "#c:dusts/redstone",
+    "E": "#c:ender_pearls"
+  },
+  "result": {
+    "id": "cpera:network_connector",
+    "count": 1
+  }
+}

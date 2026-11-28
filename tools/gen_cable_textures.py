@@ -10,7 +10,7 @@ import os
 from PIL import Image
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "src", "main", "resources", "assets", "computera", "textures")
+                    "src", "main", "resources", "assets", "cpera", "textures")
 
 
 def lerp(a, b, t):

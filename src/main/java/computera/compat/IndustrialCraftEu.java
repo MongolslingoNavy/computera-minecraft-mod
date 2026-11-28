@@ -11,10 +11,11 @@ import java.util.Arrays;
 import java.util.LinkedHashSet;
 import java.util.Set;
 import java.util.function.BooleanSupplier;
-import java.util.function.DoubleConsumer;
+import java.util.function.DoubleUnaryOperator;
+import java.util.function.LongSupplier;
 
 /**
- * Optional IC2: The New Era electricity bridge. IC2's EU grid is not exposed through
+ * Optional Machinera (MHERA) electricity bridge. Machinera's EU grid is not exposed through
  * NeoForge's energy capability, so this class talks to it reflectively and converts
  * EU into FE for the adapter block.
  */
@@ -52,7 +53,8 @@ public final class IndustrialCraftEu {
         return available;
     }
 
-    public static Object createPort(BlockPos pos, BooleanSupplier removed, DoubleConsumer feSink) {
+    public static Object createPort(BlockPos pos, BooleanSupplier removed, LongSupplier lastTick,
+                                    DoubleUnaryOperator feSink) {
         if (!available()) {
             return null;
         }
@@ -65,15 +67,25 @@ public final class IndustrialCraftEu {
                     return removed.getAsBoolean();
                 }
                 case "ranThisTick" -> {
-                    return true;
+                    if (removed.getAsBoolean() || args == null || args.length == 0
+                            || !(args[0] instanceof ServerLevel serverLevel)) {
+                        return false;
+                    }
+                    return lastTick.getAsLong() == serverLevel.getGameTime();
                 }
                 case "energyPorts" -> {
                     return portFaces;
                 }
                 case "receive" -> {
                     double offered = (double) args[0];
-                    feSink.accept(offered * FE_PER_EU);
-                    return offered;
+                    if (!Double.isFinite(offered) || offered <= 0.0) {
+                        return 0.0;
+                    }
+                    double acceptedFe = feSink.applyAsDouble(offered * FE_PER_EU);
+                    if (!Double.isFinite(acceptedFe) || acceptedFe <= 0.0) {
+                        return 0.0;
+                    }
+                    return Math.min(offered, acceptedFe / FE_PER_EU);
                 }
                 case "packetLimit" -> {
                     return PACKET_LIMIT;
@@ -94,7 +106,7 @@ public final class IndustrialCraftEu {
                     return proxy == args[0];
                 }
                 case "toString" -> {
-                    return "computera:eu_adapter";
+                    return "cpera:eu_adapter";
                 }
                 default -> {
                     return defaultValue(method.getReturnType());
@@ -112,7 +124,7 @@ public final class IndustrialCraftEu {
             load.invoke(null, level, port);
             return true;
         } catch (ReflectiveOperationException e) {
-            computera.Computera.LOGGER.warn("Unable to register IC2 EU adapter", e);
+            computera.Computera.LOGGER.warn("Unable to register Machinera (MHERA) EU adapter", e);
             return false;
         }
     }
