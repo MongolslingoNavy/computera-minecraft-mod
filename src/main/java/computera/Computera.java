@@ -22,7 +22,7 @@ import org.slf4j.Logger;
 
 @Mod(Computera.MODID)
 public class Computera {
-    public static final String MODID = "cpera";
+    public static final String MODID = "computera";
     public static final Logger LOGGER = LogUtils.getLogger();
 
     public Computera(IEventBus modEventBus, ModContainer modContainer) {
@@ -36,30 +36,10 @@ public class Computera {
 
         modEventBus.addListener(Computera::registerCapabilities);
         modEventBus.addListener(ComputeraNetwork::register);
-        modEventBus.addListener(computera.datagen.ComputeraDataGen::gatherClient);
-        modEventBus.addListener(computera.datagen.ComputeraDataGen::gatherServer);
-        computera.compat.ComputeraTopCompat.install(modEventBus);
         NeoForge.EVENT_BUS.addListener(ClusterManager::onServerTick);
         NeoForge.EVENT_BUS.addListener(ComputeraCommands::register);
         NeoForge.EVENT_BUS.addListener(computera.compat.ConnectionRefresher::onChunkLoad);
         NeoForge.EVENT_BUS.addListener(computera.compat.ConnectionRefresher::onServerTick);
-        NeoForge.EVENT_BUS.addListener(computera.util.WrenchSupport::onRightClickBlock);
-        NeoForge.EVENT_BUS.addListener(Computera::onLevelUnload);
-        NeoForge.EVENT_BUS.addListener(Computera::onServerStopping);
-    }
-
-    private static void onLevelUnload(net.neoforged.neoforge.event.level.LevelEvent.Unload event) {
-        if (event.getLevel() instanceof net.minecraft.server.level.ServerLevel serverLevel) {
-            ClusterManager.onLevelUnload(serverLevel);
-            computera.compat.ConnectionRefresher.onLevelUnload(serverLevel);
-            computera.menu.RemoteMenus.onLevelUnload(serverLevel);
-        }
-    }
-
-    private static void onServerStopping(net.neoforged.neoforge.event.server.ServerStoppingEvent event) {
-        ClusterManager.clearAll();
-        computera.compat.ConnectionRefresher.clearAll();
-        computera.menu.RemoteMenus.clearAll();
     }
 
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {

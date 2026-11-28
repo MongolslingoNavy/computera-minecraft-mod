@@ -28,7 +28,7 @@ public class GuideBookScreen extends Screen {
             new Page("2. 搭建第一台电脑",
                     "1) 放机柜，手持计算卡右键插入（或右键打开界面拖入）。\n"
                     + "2) 机柜旁放线缆，再放 CRT 终端。\n"
-                    + "3) 给机柜供电：EU 适配器贴机柜并接机电纪元（MHERA）电网，或用其他模组的 FE 线缆。\n"
+                    + "3) 给机柜供电：EU 适配器贴机柜并接 IC2 电网，或用其他模组的 FE 线缆。\n"
                     + "4) 电传终端需要先拿纸带右键装纸（8192 行/卷）。\n"
                     + "5) 右键 CRT 打开调度界面。"),
             new Page("3. CRT 界面",
@@ -71,7 +71,7 @@ public class GuideBookScreen extends Screen {
                     + "「原界面」打开方块自己的 GUI，受限槽位用它。"),
             new Page("9. 电力与无线",
                     "CRT 终端从集群机柜扣 3 FE/t。机柜不发电。\n"
-                    + "EU 适配器把机电纪元（MHERA）的 EU 转成 FE（1 EU = 4 FE）供给相邻机柜或数据线缆连接的集群。\n"
+                    + "EU 适配器把 IC2 的 EU 转成 FE（1 EU = 4 FE）供给相邻机柜或数据线缆连接的集群。\n"
                     + "网络连接器：右键机柜设 hub，再右键容器无线绑定。\n"
                     + "无线容器可在物流页按名字使用。\n"
                     + "打孔机：空白卡写入相邻终端当前文件，程序卡写回机柜。"),
@@ -98,7 +98,7 @@ public class GuideBookScreen extends Screen {
     }
 
     public GuideBookScreen() {
-        super(Component.translatable("item.cpera.guide_book"));
+        super(Component.translatable("item.computera.guide_book"));
     }
 
     @Override
@@ -173,9 +173,9 @@ public class GuideBookScreen extends Screen {
         graphics.text(this.font, Component.literal((page + 1) + "/" + PAGES.size()),
                 left + WIDTH - 150, top + HEIGHT - 20, 0xFF6A5A3A, false);
         drawButton(graphics, left + WIDTH - 110, top + HEIGHT - 24, 46, 16,
-                Component.translatable("cpera.gui.guide.prev"), mouseX, mouseY);
+                Component.translatable("computera.gui.guide.prev"), mouseX, mouseY);
         drawButton(graphics, left + WIDTH - 58, top + HEIGHT - 24, 46, 16,
-                Component.translatable("cpera.gui.guide.next"), mouseX, mouseY);
+                Component.translatable("computera.gui.guide.next"), mouseX, mouseY);
 
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }

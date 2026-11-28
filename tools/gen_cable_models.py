@@ -12,7 +12,7 @@ import json
 import os
 
 ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "src", "main", "resources", "assets", "cpera", "models", "block")
+                    "src", "main", "resources", "assets", "computera", "models", "block")
 
 ALL_FACES = ("north", "south", "east", "west", "up", "down")
 
@@ -59,9 +59,9 @@ def save(name: str, data: dict) -> None:
 
 def cord_models(prefix: str, body_texture: str, joint_texture: str,
                 arms: dict, item: tuple, item_model: str) -> None:
-    textures = {"all": f"cpera:block/{body_texture}",
-                "joint": f"cpera:block/{joint_texture}",
-                "particle": f"cpera:block/{body_texture}"}
+    textures = {"all": f"computera:block/{body_texture}",
+                "joint": f"computera:block/{joint_texture}",
+                "particle": f"computera:block/{body_texture}"}
     core, _ = item
     save(f"{prefix}_core.json", {
         "textures": {"all": textures["all"], "particle": textures["particle"]},
