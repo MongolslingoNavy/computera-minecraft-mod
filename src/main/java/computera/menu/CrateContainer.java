@@ -19,20 +19,13 @@ public class CrateContainer implements Container {
     private final boolean clientSide;
     private final NonNullList<ItemStack> clientStacks = NonNullList.withSize(PAGE_SLOTS, ItemStack.EMPTY);
     private CrateGroupHandler group;
-    private long cachedTick = Long.MIN_VALUE;
     private int page;
     private int syncedPages = 1;
-    private int syncedTotalSlots = CrateBlockEntity.SLOTS;
 
     private final ContainerData data = new ContainerData() {
         @Override
         public int get(int index) {
-            return switch (index) {
-                case 0 -> page;
-                case 1 -> pages();
-                case 2 -> totalSlots();
-                default -> 0;
-            };
+            return index == 0 ? page : pages();
         }
 
         @Override
@@ -42,14 +35,12 @@ public class CrateContainer implements Container {
             } else if (index == 1) {
                 syncedPages = Math.max(1, value);
                 page = Math.min(page, syncedPages - 1);
-            } else if (index == 2) {
-                syncedTotalSlots = Math.max(0, value);
             }
         }
 
         @Override
         public int getCount() {
-            return 3;
+            return 2;
         }
     };
 
@@ -57,28 +48,7 @@ public class CrateContainer implements Container {
         this.crate = crate;
         this.clientSide = clientSide;
         if (!clientSide && crate != null) {
-            refreshGroup();
-        }
-    }
-
-    private void refreshGroup() {
-        if (clientSide) {
-            return;
-        }
-        if (crate == null || crate.isRemoved()) {
-            group = null;
-            cachedTick = Long.MIN_VALUE;
-            return;
-        }
-        long now = crate.getLevel() == null ? Long.MIN_VALUE : crate.getLevel().getGameTime();
-        if (group == null || now != cachedTick) {
-            group = crate.groupHandler();
-            cachedTick = now;
-        }
-        int total = group == null ? 0 : group.size();
-        int maxPage = Math.max(0, (total - 1) / PAGE_SLOTS);
-        if (page > maxPage) {
-            page = maxPage;
+            this.group = crate.groupHandler();
         }
     }
 
@@ -90,43 +60,34 @@ public class CrateContainer implements Container {
         return page;
     }
 
-    public int totalSlots() {
-        if (clientSide) {
-            return syncedTotalSlots;
-        }
-        refreshGroup();
-        return group == null ? 0 : group.size();
-    }
-
     public int pages() {
         if (clientSide) {
             return syncedPages;
         }
-        int total = totalSlots();
+        if (crate != null && !crate.isRemoved()) {
+            group = crate.groupHandler();
+        } else {
+            group = null;
+        }
+        int total = group == null ? 0 : group.size();
         return Math.max(1, (total + PAGE_SLOTS - 1) / PAGE_SLOTS);
     }
 
     public void setPage(int next) {
-        cachedTick = Long.MIN_VALUE;
         page = Math.max(0, Math.min(pages() - 1, next));
     }
 
     private int globalIndex(int slot) {
-        if (!clientSide) {
-            refreshGroup();
+        if (!clientSide && crate != null && !crate.isRemoved()) {
+            group = crate.groupHandler();
+            page = Math.min(page, Math.max(0, (group.size() - 1) / PAGE_SLOTS));
         }
         return page * PAGE_SLOTS + slot;
     }
 
     public boolean canPlace(int slot) {
-        if (slot < 0 || slot >= PAGE_SLOTS) {
-            return false;
-        }
         int index = globalIndex(slot);
-        if (clientSide) {
-            return index >= 0 && index < syncedTotalSlots;
-        }
-        return group != null && index >= 0 && index < group.size();
+        return clientSide || (group != null && index >= 0 && index < group.size());
     }
 
     @Override
@@ -189,8 +150,7 @@ public class CrateContainer implements Container {
 
     @Override
     public void setChanged() {
-        cachedTick = Long.MIN_VALUE;
-        if (!clientSide && crate != null && !crate.isRemoved()) {
+        if (!clientSide && crate != null) {
             for (CrateBlockEntity member : crate.groupMembers()) {
                 member.setChanged();
             }
@@ -199,13 +159,11 @@ public class CrateContainer implements Container {
 
     @Override
     public boolean stillValid(Player player) {
-        if (clientSide) {
+        if (clientSide || crate == null) {
             return true;
         }
-        return crate != null && !crate.isRemoved()
-                && player.level().getBlockEntity(crate.getBlockPos()) == crate
-                && player.distanceToSqr(crate.getBlockPos().getX() + 0.5,
-                        crate.getBlockPos().getY() + 0.5, crate.getBlockPos().getZ() + 0.5) <= 64.0;
+        return player.distanceToSqr(crate.getBlockPos().getX() + 0.5,
+                crate.getBlockPos().getY() + 0.5, crate.getBlockPos().getZ() + 0.5) <= 64.0;
     }
 
     @Override

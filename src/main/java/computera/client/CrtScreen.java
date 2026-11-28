@@ -35,12 +35,11 @@ public class CrtScreen extends Screen {
 
     private int left;
     private int top;
-    private int fileScroll;
     private EditBox newName;
 
     public CrtScreen(BlockPos pos, int threads, int used, boolean running, String runningFile,
                      List<String> output, List<String> files) {
-        super(Component.translatable("cpera.gui.crt.title"));
+        super(Component.translatable("computera.gui.crt.title"));
         this.pos = pos;
         this.threads = threads;
         this.used = used;
@@ -54,25 +53,11 @@ public class CrtScreen extends Screen {
     protected void init() {
         left = (this.width - WIDTH) / 2;
         top = (this.height - HEIGHT) / 2;
-        fileScroll = Math.max(0, Math.min(fileScroll, Math.max(0, files.size() - MAX_ROWS)));
-
-        int footer = top + HEIGHT - 26;
-        this.newName = new EditBox(this.font, left + 52, footer, 120, 16,
-                Component.translatable("cpera.gui.crt.filename"));
-        this.newName.setMaxLength(64);
-        this.newName.setValue("program.py");
-        this.addRenderableWidget(this.newName);
-        this.setInitialFocus(this.newName);
-        rebuildHits();
-    }
-
-    private void rebuildHits() {
         hits.clear();
-        int maxScroll = Math.max(0, files.size() - MAX_ROWS);
-        fileScroll = Math.max(0, Math.min(fileScroll, maxScroll));
-        int shown = Math.min(files.size() - fileScroll, MAX_ROWS);
+
+        int shown = Math.min(files.size(), MAX_ROWS);
         for (int i = 0; i < shown; i++) {
-            String name = files.get(fileScroll + i);
+            String name = files.get(i);
             int y = top + 48 + i * ROW;
             hits.add(new Hit(left + WIDTH - 132, y, 40, 14, () -> command("run " + name)));
             hits.add(new Hit(left + WIDTH - 88, y, 40, 14, () -> action("open", name, "")));
@@ -88,17 +73,13 @@ public class CrtScreen extends Screen {
         hits.add(new Hit(left + 306, top + 4, 44, 14, () -> action("display_list", "", "")));
         hits.add(new Hit(left + 356, top + 4, 58, 14, () -> ClientPacketDistributor.sendToServer(
                 new TerminalActionPayload(pos, "auto", "", ""))));
-    }
 
-    @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
-        if (files.size() > MAX_ROWS) {
-            fileScroll = Math.max(0, Math.min(files.size() - MAX_ROWS,
-                    fileScroll + (scrollY < 0 ? 1 : -1)));
-            rebuildHits();
-            return true;
-        }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        this.newName = new EditBox(this.font, left + 52, footer, 120, 16,
+                Component.translatable("computera.gui.crt.filename"));
+        this.newName.setMaxLength(64);
+        this.newName.setValue("program.py");
+        this.addRenderableWidget(this.newName);
+        this.setInitialFocus(this.newName);
     }
 
     private void command(String command) {
@@ -159,43 +140,38 @@ public class CrtScreen extends Screen {
         graphics.fill(left + WIDTH - 2, top, left + WIDTH, top + HEIGHT, 0xFF2A4A34);
 
         graphics.fill(left + 2, top + 2, left + WIDTH - 2, top + 30, 0xFF16241A);
-        graphics.text(this.font, Component.translatable("cpera.gui.crt.title"),
+        graphics.text(this.font, Component.translatable("computera.gui.crt.title"),
                 left + 10, top + 10, 0xFF8FE0A8, false);
-        graphics.text(this.font, Component.translatable("cpera.gui.crt.threads", used, threads),
+        graphics.text(this.font, Component.translatable("computera.gui.crt.threads", used, threads),
                 left + 100, top + 10, 0xFF7FB090, false);
         Component state = running
-                ? Component.translatable("cpera.gui.crt.running", runningFile)
-                : Component.translatable("cpera.gui.crt.idle");
+                ? Component.translatable("computera.gui.crt.running", runningFile)
+                : Component.translatable("computera.gui.crt.idle");
         graphics.text(this.font, trim(state.getString(), 20), left + 172, top + 10,
                 running ? 0xFFE0C86A : 0xFF7FB090, false);
 
-        graphics.text(this.font, Component.translatable("cpera.gui.crt.files"),
+        graphics.text(this.font, Component.translatable("computera.gui.crt.files"),
                 left + 10, top + 36, 0xFF5F8A6A, false);
-        if (files.size() > MAX_ROWS) {
-            int maxScroll = files.size() - MAX_ROWS;
-            graphics.text(this.font, Component.literal((fileScroll + 1) + "/" + (maxScroll + 1)),
-                    left + WIDTH - 42, top + 36, 0xFF5F8A6A, false);
-        }
         if (files.isEmpty()) {
-            graphics.text(this.font, Component.translatable("cpera.gui.crt.empty"),
+            graphics.text(this.font, Component.translatable("computera.gui.crt.empty"),
                     left + 12, top + 52, 0xFF4F6A58, false);
         }
-        int shown = Math.min(files.size() - fileScroll, MAX_ROWS);
+        int shown = Math.min(files.size(), MAX_ROWS);
         for (int i = 0; i < shown; i++) {
             int y = top + 48 + i * ROW;
             graphics.fill(left + 8, y, left + WIDTH - 136, y + 14, i % 2 == 0 ? 0xFF18261C : 0xFF141F18);
-            graphics.text(this.font, trim(files.get(fileScroll + i), 34), left + 12, y + 3, 0xFFC8E8D0, false);
+            graphics.text(this.font, trim(files.get(i), 34), left + 12, y + 3, 0xFFC8E8D0, false);
             drawButton(graphics, left + WIDTH - 132, y, 40, 14,
-                    Component.translatable("cpera.gui.crt.run"), mouseX, mouseY);
+                    Component.translatable("computera.gui.crt.run"), mouseX, mouseY);
             drawButton(graphics, left + WIDTH - 88, y, 40, 14,
-                    Component.translatable("cpera.gui.crt.edit"), mouseX, mouseY);
+                    Component.translatable("computera.gui.crt.edit"), mouseX, mouseY);
             drawButton(graphics, left + WIDTH - 44, y, 36, 14,
-                    Component.translatable("cpera.gui.crt.delete"), mouseX, mouseY);
+                    Component.translatable("computera.gui.crt.delete"), mouseX, mouseY);
         }
 
         int outTop = top + 152;
         graphics.fill(left + 8, outTop - 4, left + WIDTH - 8, top + HEIGHT - 34, 0xFF0C140F);
-        graphics.text(this.font, Component.translatable("cpera.gui.crt.output"),
+        graphics.text(this.font, Component.translatable("computera.gui.crt.output"),
                 left + 10, outTop, 0xFF5F8A6A, false);
         int start = Math.max(0, output.size() - 5);
         for (int i = start; i < output.size(); i++) {
@@ -204,22 +180,22 @@ public class CrtScreen extends Screen {
         }
 
         int footer = top + HEIGHT - 26;
-        graphics.text(this.font, Component.translatable("cpera.gui.crt.newname"),
+        graphics.text(this.font, Component.translatable("computera.gui.crt.newname"),
                 left + 10, footer + 4, 0xFF5F8A6A, false);
         drawButton(graphics, left + 176, footer, 40, 16,
-                Component.translatable("cpera.gui.crt.create"), mouseX, mouseY);
+                Component.translatable("computera.gui.crt.create"), mouseX, mouseY);
         drawButton(graphics, left + 220, footer, 40, 16,
-                Component.translatable("cpera.gui.crt.stop"), mouseX, mouseY);
+                Component.translatable("computera.gui.crt.stop"), mouseX, mouseY);
         drawButton(graphics, left + 264, footer, 48, 16,
-                Component.translatable("cpera.gui.crt.refresh"), mouseX, mouseY);
+                Component.translatable("computera.gui.crt.refresh"), mouseX, mouseY);
         drawButton(graphics, left + 316, footer, 44, 16,
-                Component.translatable("cpera.gui.crt.logistics"), mouseX, mouseY);
+                Component.translatable("computera.gui.crt.logistics"), mouseX, mouseY);
         drawButton(graphics, left + 364, footer, 44, 16,
-                Component.translatable("cpera.gui.crt.text"), mouseX, mouseY);
+                Component.translatable("computera.gui.crt.text"), mouseX, mouseY);
         drawButton(graphics, left + 306, top + 4, 44, 14,
-                Component.translatable("cpera.gui.crt.displays"), mouseX, mouseY);
+                Component.translatable("computera.gui.crt.displays"), mouseX, mouseY);
         drawButton(graphics, left + 356, top + 4, 58, 14,
-                Component.translatable("cpera.gui.auto.title"), mouseX, mouseY);
+                Component.translatable("computera.gui.auto.title"), mouseX, mouseY);
 
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }

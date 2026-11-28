@@ -28,7 +28,7 @@ public class DisplayListScreen extends Screen {
     private int scroll;
 
     public DisplayListScreen(BlockPos terminalPos, List<String> raw) {
-        super(Component.translatable("cpera.gui.displays.title"));
+        super(Component.translatable("computera.gui.displays.title"));
         this.terminalPos = terminalPos;
         for (String line : raw) {
             String[] parts = line.split("\\|", 4);
@@ -106,13 +106,13 @@ public class DisplayListScreen extends Screen {
         graphics.fill(left, top, left + WIDTH, top + 2, 0xFF3E7A52);
         graphics.fill(left, top + HEIGHT - 2, left + WIDTH, top + HEIGHT, 0xFF3E7A52);
 
-        graphics.text(this.font, Component.translatable("cpera.gui.displays.title"),
+        graphics.text(this.font, Component.translatable("computera.gui.displays.title"),
                 left + 10, top + 9, 0xFF8FE0A8, false);
-        graphics.text(this.font, Component.translatable("cpera.gui.displays.hint"),
+        graphics.text(this.font, Component.translatable("computera.gui.displays.hint"),
                 left + 130, top + 9, 0xFF5F8A6A, false);
 
         if (walls.isEmpty()) {
-            graphics.text(this.font, Component.translatable("cpera.gui.displays.empty"),
+            graphics.text(this.font, Component.translatable("computera.gui.displays.empty"),
                     left + 12, top + 40, 0xFF4F6A58, false);
         }
         for (int row = 0; row < MAX_ROWS; row++) {
@@ -140,9 +140,9 @@ public class DisplayListScreen extends Screen {
         }
 
         drawButton(graphics, left + 10, top + HEIGHT - 26, 56, 16,
-                Component.translatable("cpera.gui.displays.refresh"), mouseX, mouseY);
+                Component.translatable("computera.gui.displays.refresh"), mouseX, mouseY);
         drawButton(graphics, left + 70, top + HEIGHT - 26, 56, 16,
-                Component.translatable("cpera.gui.displays.back"), mouseX, mouseY);
+                Component.translatable("computera.gui.displays.back"), mouseX, mouseY);
 
         super.extractRenderState(graphics, mouseX, mouseY, partialTick);
     }
@@ -158,12 +158,12 @@ public class DisplayListScreen extends Screen {
 
     private Component modeLabel(String mode) {
         if ("ITEMS".equalsIgnoreCase(mode)) {
-            return Component.translatable("cpera.gui.display.mode.items");
+            return Component.translatable("computera.gui.display.mode.items");
         }
         if ("DEVICES".equalsIgnoreCase(mode)) {
-            return Component.translatable("cpera.gui.display.mode.devices");
+            return Component.translatable("computera.gui.display.mode.devices");
         }
-        return Component.translatable("cpera.gui.display.mode.overview");
+        return Component.translatable("computera.gui.display.mode.overview");
     }
 
     private void drawButton(GuiGraphicsExtractor graphics, int x, int y, int w, int h,
@@ -173,12 +173,6 @@ public class DisplayListScreen extends Screen {
         graphics.fill(x, y, x + w, y + 1, 0xFF3E7A52);
         int tx = x + (w - this.font.width(label)) / 2;
         graphics.text(this.font, label, tx, y + (h - 8) / 2, 0xFFC8E8D0, false);
-    }
-
-    @Override
-    public void onClose() {
-        send("close", "", "");
-        super.onClose();
     }
 
     @Override

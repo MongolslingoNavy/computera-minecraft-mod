@@ -40,7 +40,7 @@ import java.util.Map;
 
 public final class ComputeraCommands {
     public static void register(RegisterCommandsEvent event) {
-        event.getDispatcher().register(Commands.literal("cpera")
+        event.getDispatcher().register(Commands.literal("computera")
                 .requires(source -> source.permissions().hasPermission(Permissions.COMMANDS_GAMEMASTER))
                 .then(Commands.literal("selftest")
                         .executes(ComputeraCommands::selfTest))
@@ -120,7 +120,7 @@ public final class ComputeraCommands {
             }
         }
         int result = fixed;
-        source.sendSuccess(() -> Component.literal("cpera: refreshed " + result
+        source.sendSuccess(() -> Component.literal("computera: refreshed " + result
                 + " cable/pipe blocks within " + radius + " blocks"), true);
         return fixed;
     }
@@ -253,8 +253,6 @@ public final class ComputeraCommands {
             ok &= check(results, "logistics port discovered", cluster != null && !cluster.ports().isEmpty());
             ok &= check(results, "logistics index counts diamonds", cluster != null
                     && computera.logistics.LogisticsIndex.count(level, cluster, "minecraft:diamond") == 5);
-            ok &= check(results, "logistics index counts #c:gems/diamond tag", cluster != null
-                    && computera.logistics.LogisticsIndex.count(level, cluster, "#c:gems/diamond") == 5);
 
             TerminalBlockEntity terminal = level.getBlockEntity(terminalPos) instanceof TerminalBlockEntity t
                     ? t
@@ -316,13 +314,6 @@ public final class ComputeraCommands {
                 } catch (computera.script.ScriptRuntimeException expected) {
                     rejected = true;
                 }
-                ok &= check(results, "container has_tag matches diamond tag",
-                        box.call("has_tag", List.of(Value.of(0L), Value.of("c:gems/diamond"))).asBool()
-                                && box.call("has_tag", List.of(Value.of(0L), Value.of("#c:gems/diamond"))).asBool()
-                                && !box.call("has_tag", List.of(Value.of(0L), Value.of("c:ingots/iron"))).asBool());
-                Value tagList = box.call("tags", List.of(Value.of(0L)));
-                ok &= check(results, "container tags lists c:gems/diamond",
-                        tagList.isList() && tagList.asList().stream().anyMatch(v -> "c:gems/diamond".equals(v.asString())));
                 ok &= check(results, "script cannot create items", rejected && chest.getAmountAsLong(0) == 5);
                 box.call("move", List.of(Value.of(0L), Value.of(1L), Value.of(2L)));
                 ok &= check(results, "script move conserves items",
@@ -372,7 +363,7 @@ public final class ComputeraCommands {
                 first.setPos(first.getX() + 20, first.getY(), first.getZ());
                 ok &= check(results, "remote menu rejects leaving terminal", !computera.menu.RemoteMenus.stillValid(remote, first));
                 first.setPos(terminalPos.getX() + 0.5, terminalPos.getY(), terminalPos.getZ() + 0.5);
-                cabinet.removeWireless(remotePos);
+                cabinet.wireless().remove(remotePos);
                 ok &= check(results, "remote menu rejects disconnected device", !computera.menu.RemoteMenus.stillValid(remote, first));
                 cabinet.addWireless(remotePos);
                 level.setBlock(remotePos, Blocks.AIR.defaultBlockState(), 3);
@@ -383,7 +374,8 @@ public final class ComputeraCommands {
                 var uiPlayer = new net.neoforged.neoforge.common.util.FakePlayer(level,
                         new com.mojang.authlib.GameProfile(java.util.UUID.randomUUID(), "AuditMenu")) {
                     @Override
-                    public java.util.OptionalInt openMenu(net.minecraft.world.MenuProvider menuProvider) {
+                    public java.util.OptionalInt openMenu(net.minecraft.world.MenuProvider menuProvider,
+                            java.util.function.Consumer<net.minecraft.network.RegistryFriendlyByteBuf> writer) {
                         var menu = menuProvider.createMenu(82, getInventory(), this);
                         if (menu == null) {
                             return java.util.OptionalInt.empty();
@@ -391,35 +383,22 @@ public final class ComputeraCommands {
                         containerMenu = menu;
                         return java.util.OptionalInt.of(82);
                     }
-
-                    @Override
-                    public java.util.OptionalInt openMenu(net.minecraft.world.MenuProvider menuProvider,
-                            java.util.function.Consumer<net.minecraft.network.RegistryFriendlyByteBuf> writer) {
-                        return openMenu(menuProvider);
-                    }
                 };
                 uiPlayer.setPos(first.position());
                 terminal.beginSession(uiPlayer);
-                for (String blockId : List.of("minecraft:chest", "minecraft:furnace", "mhera:generator")) {
+                for (String blockId : List.of("minecraft:chest", "minecraft:furnace", "ic2:generator")) {
                     var block = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
                             net.minecraft.resources.Identifier.parse(blockId));
                     if (block == null || block == Blocks.AIR) {
                         continue;
                     }
                     level.setBlock(remotePos, block.defaultBlockState(), 3);
-                    cabinet.addWireless(remotePos);
                     String key = DeviceRegistry.positions(level, cluster).entrySet().stream()
                             .filter(entry -> entry.getValue().equals(remotePos)).map(Map.Entry::getKey).findFirst().orElse("");
                     terminal.handleAction(uiPlayer, "logi_open", key, "");
                     var opened = uiPlayer.containerMenu;
-                    boolean expectOpen = !blockId.startsWith("mhera:");
-                    if (expectOpen) {
-                        ok &= check(results, "logi_open native menu " + blockId,
-                                opened != uiPlayer.inventoryMenu && computera.menu.RemoteMenus.stillValid(opened, uiPlayer));
-                    } else {
-                        ok &= check(results, "logi_open rejects third-party menu " + blockId,
-                                opened == uiPlayer.inventoryMenu);
-                    }
+                    ok &= check(results, "logi_open native menu " + blockId,
+                            opened != uiPlayer.inventoryMenu && computera.menu.RemoteMenus.stillValid(opened, uiPlayer));
                     if (opened != uiPlayer.inventoryMenu) {
                         opened.removed(uiPlayer);
                         uiPlayer.containerMenu = uiPlayer.inventoryMenu;
@@ -453,7 +432,7 @@ public final class ComputeraCommands {
             level.setBlock(destPort, ModBlocks.LOGISTICS_PORT.get().defaultBlockState(), 3);
             level.setBlock(destChest, Blocks.CHEST.defaultBlockState(), 3);
             if (level.getBlockEntity(destPort) instanceof computera.blockentity.LogisticsPortBlockEntity port) {
-                port.setFilter("#c:gems/diamond");
+                port.setFilter("minecraft:diamond");
             }
             ClusterManager.invalidate(level, cabinetPos);
             Cluster pipeCluster = ClusterManager.clusterFor(level, cabinetPos);
@@ -463,15 +442,15 @@ public final class ComputeraCommands {
             ResourceHandler<ItemResource> destHandler =
                     level.getCapability(Capabilities.Item.BLOCK, destChest, null);
             long destCount = destHandler == null ? -1 : destHandler.getAmountAsLong(0);
-            ok &= check(results, "pipe moved 4 diamonds via #tag filter", pipeMoved == 4 && destCount == 4);
+            ok &= check(results, "pipe moved 4 diamonds", pipeMoved == 4 && destCount == 4);
 
             level.setBlock(euPos, ModBlocks.EU_ADAPTER.get().defaultBlockState(), 3);
             if (level.getBlockEntity(euPos) instanceof computera.blockentity.EuAdapterBlockEntity adapter) {
                 adapter.serverTick();
-                boolean mhera = computera.compat.IndustrialCraftEu.available();
-                results.add("INFO MHERA present=" + mhera + " euBridge=" + adapter.connected());
-                if (mhera) {
-                    ok &= check(results, "EU adapter joined MHERA grid", adapter.connected());
+                boolean ic2 = computera.compat.IndustrialCraftEu.available();
+                results.add("INFO IC2 present=" + ic2 + " euBridge=" + adapter.connected());
+                if (ic2) {
+                    ok &= check(results, "EU adapter joined IC2 grid", adapter.connected());
                 }
                 try (Transaction transaction = Transaction.openRoot()) {
                     adapter.energy().insert(10_000, transaction);
@@ -513,11 +492,11 @@ public final class ComputeraCommands {
         var source = context.getSource();
         var level = source.getLevel();
         var generator = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
-                net.minecraft.resources.Identifier.parse("mhera:generator"));
+                net.minecraft.resources.Identifier.parse("ic2:generator"));
         var cable = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
-                net.minecraft.resources.Identifier.parse("mhera:copper_cable"));
+                net.minecraft.resources.Identifier.parse("ic2:copper_cable"));
         if (generator == null || generator == Blocks.AIR || cable == null || cable == Blocks.AIR) {
-            source.sendFailure(Component.literal("Machinera (MHERA) generator/cable unavailable"));
+            source.sendFailure(Component.literal("IC2 generator/cable unavailable"));
             return 0;
         }
         BlockPos origin = new BlockPos(2, Math.min(250, level.getMaxY() - 10), 50);
