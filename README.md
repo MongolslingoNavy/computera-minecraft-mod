@@ -8,11 +8,11 @@
 
 ## 下载与安装
 
-**当前版本为 2.0.0。** 从 Releases 下载 `cpera-neoforge-26.1.2-2.0.0.jar`，放入对应 NeoForge 实例的 `mods/` 目录。联机时客户端与专服需安装同一份 JAR。升级版本前请备份存档。 [中文使用说明](docs/README_zh.md) · [当前实现规格](docs/DESIGN.md)
+**当前版本为 2.1.0。** 从 Releases 下载 `cpera-neoforge-26.1.2-2.1.0.jar`，放入对应 NeoForge 实例的 `mods/` 目录。联机时客户端与专服需安装同一份 JAR。升级版本前请备份存档。 [中文使用说明](docs/README_zh.md) · [当前实现规格](docs/DESIGN.md)
 
 | Minecraft | 加载器 | Java | 可选联动 | 构建产物 |
 | --- | --- | ---: | --- | --- |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | Machinera (`mhera`) 2.0.0+ | `cpera-neoforge-26.1.2-2.0.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | Machinera (`mhera`) 2.1.0+ | `cpera-neoforge-26.1.2-2.1.0.jar` |
 
 算力集群从计算机机柜开始搭建。单台机柜提供 8 个计算卡槽与 2 个硬盘槽，装入 I 至 V 级计算卡可分别提供 2/4/8/16/32 线程；同维度内的设备通过面贴或数据线缆相连，即可组成同一集群，线缆搜索距离不超过 64 格，单集群最多容纳 32 台机柜（上限 8192 线程）。电传打字机终端采用纯文本命令行，需装入纸带（8192 行/卷）并按输出行数消耗；CRT 显示终端在有人查看或运行程序时从主机柜扣除 3 FE/t，提供图形调度界面（支持多人同时打开，共用同一线程与输出）并可切回命令行。终端内置 Python 风格脚本子集，代码经词法与语法分析编译为字节码，每集群每 tick 共有 200,000 指令预算，由运行中的终端均分执行。程序保存在机柜或硬盘（每块 16 个文件，通过 `hd1:` 与 `hd2:` 访问）中，可用闪存模块或贴靠终端的打孔机配合打孔卡迁移。游戏内合成《计算纪元手册》可随时查阅 11 页入门指南。 [玩家指南与终端命令](docs/README_zh.md)
 
@@ -38,6 +38,6 @@
 # Linux / macOS，编译打包并运行 70 项脚本自测
 ./gradlew build
 
-# Windows PowerShell，产物位于 build/libs/cpera-neoforge-26.1.2-2.0.0.jar
+# Windows PowerShell，产物位于 build/libs/cpera-neoforge-26.1.2-2.1.0.jar
 .\gradlew.bat build
 ```
