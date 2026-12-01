@@ -1,0 +1,16 @@
+{
+  "id": "cpera",
+  "required_mod": "cpera",
+  "order": 50,
+  "icon": "cpera:terminal_crt",
+  "accent_color": "#10B981",
+  "title": {
+    "zh_cn": "计算纪元",
+    "en_us": "Computera"
+  },
+  "subtitle": {
+    "zh_cn": "算力集群、Python 子集编程、网络物流与机电纪元联动指南",
+    "en_us": "Compute Clusters, Python Scripting, Network Logistics & Machinera Power Guide"
+  },
+  "landing_entry": "cpera:cluster"
+}

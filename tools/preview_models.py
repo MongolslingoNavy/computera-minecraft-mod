@@ -16,7 +16,7 @@ import os
 from PIL import Image, ImageDraw
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "computera")
+ASSETS = os.path.join(ROOT, "src", "main", "resources", "assets", "cpera")
 MODELS = os.path.join(ASSETS, "models", "block")
 TEXTURES = os.path.join(ASSETS, "textures")
 

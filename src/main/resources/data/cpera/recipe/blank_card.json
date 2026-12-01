@@ -1,0 +1,13 @@
+{
+  "type": "minecraft:crafting_shapeless",
+  "ingredients": [
+    "minecraft:paper",
+    "minecraft:paper",
+    "minecraft:paper",
+    "#c:dusts/redstone"
+  ],
+  "result": {
+    "id": "cpera:blank_card",
+    "count": 4
+  }
+}

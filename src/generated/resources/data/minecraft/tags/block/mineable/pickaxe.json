@@ -1,0 +1,14 @@
+{
+  "values": [
+    "cpera:cabinet",
+    "cpera:cable",
+    "cpera:terminal_teletype",
+    "cpera:terminal_crt",
+    "cpera:punch_machine",
+    "cpera:logistics_port",
+    "cpera:logistics_pipe",
+    "cpera:eu_adapter",
+    "cpera:crate",
+    "cpera:display_panel"
+  ]
+}

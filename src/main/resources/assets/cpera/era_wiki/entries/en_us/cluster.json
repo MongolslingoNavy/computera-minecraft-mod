@@ -1,0 +1,108 @@
+{
+  "id": "cluster",
+  "category": "computing",
+  "order": 10,
+  "title": "Building a Compute Cluster",
+  "summary": "Computer Cabinets, Tier I–V Compute Card thread table, 64-block Data Cable networking, 32-cabinet cap, and Hard Drive / Punched Card transfer.",
+  "icon": "cpera:cabinet",
+  "tags": ["cpera", "cabinet", "compute_card", "cable", "hard_drive", "punch_card", "cluster"],
+  "item_bindings": [
+    "cpera:cabinet",
+    "cpera:cable",
+    "cpera:compute_card_1",
+    "cpera:compute_card_2",
+    "cpera:compute_card_3",
+    "cpera:compute_card_4",
+    "cpera:compute_card_5",
+    "cpera:hard_drive",
+    "cpera:flash_drive",
+    "cpera:punch_machine",
+    "cpera:blank_card",
+    "cpera:punched_card",
+    "cpera:copper_wire",
+    "cpera:guide_book"
+  ],
+  "sections": [
+    {
+      "id": "cabinet_cards",
+      "title": "Computer Cabinet & Compute Cards",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every cluster starts with a §<item;cpera:cabinet>, providing §e8 compute card slots§r, §e2 hard drive slots§r, up to 64 stored scripts, and a §e1,000,000 FE§r power buffer. Right-click empty-handed to open the GUI, right-click with a card or drive to insert it, or sneak-right-click empty-handed to pull the last card."
+        },
+        {
+          "type": "item_showcase",
+          "title": "Core Cluster Hardware",
+          "items": [
+            { "item": "cpera:cabinet", "label": "Computer Cabinet" },
+            { "item": "cpera:cable", "label": "Data Cable" },
+            { "item": "cpera:compute_card_1", "label": "Compute Card I" },
+            { "item": "cpera:compute_card_3", "label": "Compute Card III" },
+            { "item": "cpera:compute_card_5", "label": "Compute Card V" }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Card Tier", "Item ID", "Threads / Card", "Full Cabinet (8 Cards)"],
+          "rows": [
+            ["Compute Card I", "cpera:compute_card_1", "2 threads", "16 threads"],
+            ["Compute Card II", "cpera:compute_card_2", "4 threads", "32 threads"],
+            ["Compute Card III", "cpera:compute_card_3", "8 threads", "64 threads"],
+            ["Compute Card IV", "cpera:compute_card_4", "16 threads", "128 threads"],
+            ["Compute Card V", "cpera:compute_card_5", "32 threads", "256 threads"]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:cabinet",
+          "title": "Computer Cabinet Recipe"
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "64-Block Data Cables & 32-Cabinet Cap",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§eCluster Topology§r: Cabinets, terminals, logistics ports, and display panels connected face-to-face or via §<item;cpera:cable> in the same dimension merge into one cluster.",
+            "§eCluster Limits§r: Cable search extends up to §b64 blocks§r, and each cluster holds up to §b32 cabinets§r for a theoretical maximum of §e8,192 threads§r (32 × 8 × 32).",
+            "§eThread Allocation§r: Each connected terminal reserves §e1 thread§r, plus §e1 extra thread§r while actively running a script."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:cable",
+          "title": "Data Cable Recipe"
+        }
+      ]
+    },
+    {
+      "id": "storage_migration",
+      "title": "Hard Drives, Flash & Punched Cards",
+      "blocks": [
+        {
+          "type": "item_showcase",
+          "title": "Portable Storage Media",
+          "items": [
+            { "item": "cpera:hard_drive", "label": "Hard Drive" },
+            { "item": "cpera:flash_drive", "label": "Flash Module" },
+            { "item": "cpera:punch_machine", "label": "Card Punch" },
+            { "item": "cpera:blank_card", "label": "Blank Punched Card" },
+            { "item": "cpera:punched_card", "label": "Programmed Card" }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§eHard Drives (hd1: / hd2:)§r: Each §<item;cpera:hard_drive> stores §e16 files§r. Once slotted into a cabinet, access files directly with ls, cat hd1:demo.py, edit hd1:demo.py, and run hd1:demo.py; files stay on the item when removed.",
+            "§eFlash Transfer§r: Hold a Hard Drive or §<item;cpera:flash_drive> and run export <file>, import <file>, or drive in a terminal.",
+            "§eCard Punch§r: Place a §<item;cpera:punch_machine> adjacent to a terminal. Right-click with a §<item;cpera:blank_card> to punch the terminal's current file onto a §<item;cpera:punched_card>, or right-click with a Programmed Card to load it into another cabinet."
+          ]
+        }
+      ]
+    }
+  ]
+}

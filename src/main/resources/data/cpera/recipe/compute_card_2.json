@@ -1,0 +1,17 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "GQG",
+    "QCQ",
+    "GQG"
+  ],
+  "key": {
+    "G": "#c:ingots/gold",
+    "Q": "#c:storage_blocks/redstone",
+    "C": "cpera:compute_card_1"
+  },
+  "result": {
+    "id": "cpera:compute_card_2",
+    "count": 1
+  }
+}

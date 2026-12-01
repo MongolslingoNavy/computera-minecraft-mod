@@ -1,0 +1,58 @@
+{
+  "id": "power_compat",
+  "category": "network_power",
+  "order": 20,
+  "title": "电力与机电纪元联动",
+  "summary": "使用 EU 适配器（1 EU = 4 FE，最高 1,000 FE/t）通过直连机柜或数据线缆为集群供电，以及机电纪元机器物品/流体联动。",
+  "icon": "cpera:eu_adapter",
+  "tags": ["cpera", "eu_adapter", "power", "mhera", "eu", "fe", "EU适配器", "供电", "联动"],
+  "item_bindings": [
+    "cpera:eu_adapter"
+  ],
+  "sections": [
+    {
+      "id": "eu_adapter",
+      "title": "EU 适配器参数与无损转换",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<link;cpera:cluster#cabinet_cards;计算机机柜> 自身不发电，使用标准 FE 电力为集群内的 CRT 终端供电（每台活跃终端 3 FE/t）。安装机电纪元（Machinera）后，可通过 §<item;cpera:eu_adapter> 直接把机电纪元的 EU 电网无损桥接为 FE 供电。"
+        },
+        {
+          "type": "table",
+          "headers": ["参数", "数值 / 规格"],
+          "rows": [
+            ["换算比例", "1 EU = 4 FE（无损转换，满缓存时不吞电）"],
+            ["EU 输入等级", "LV 单包上限 32 EU"],
+            ["内部储能缓存", "25,000 EU（100,000 FE）"],
+            ["最高 FE 输出", "1,000 FE/t（每台适配器）"]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "无机电纪元环境兼容",
+          "text": "未安装机电纪元时，EU 适配器仍可正常合成与放置，空手右键查看状态会显示未安装，并可作为 100,000 FE 的标准 FE 缓存块使用。"
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:eu_adapter",
+          "title": "EU 适配器合成"
+        }
+      ]
+    },
+    {
+      "id": "wiring_mhera",
+      "title": "直连机柜/线缆供电与机电纪元机器联动",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§e两种供电接法§r：将 EU 适配器紧贴机电纪元导线或发电机后，既可以§b直接贴靠计算机机柜§r输电，也可以§b紧贴数据线缆§r向同一集群内的机柜跨线缆输电（最高 1,000 FE/t，拆断线缆后供电立即停止）。",
+            "§e机电纪元机器自动化联动§r：机电纪元的打粉机、电炉、压缩机与发电机等均注册了标准物品与流体能力，可直接连接数据线缆或物流端口，在网络显示屏上查看实时加工状态，并由脚本、物流管道或 CRT 自动化规则按物理接触面安全读写槽位。"
+          ]
+        }
+      ]
+    }
+  ]
+}

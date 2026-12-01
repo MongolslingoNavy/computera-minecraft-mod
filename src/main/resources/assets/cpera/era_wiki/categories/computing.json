@@ -1,0 +1,10 @@
+{
+  "id": "computing",
+  "parent": "",
+  "order": 10,
+  "icon": "cpera:cabinet",
+  "title": {
+    "zh_cn": "集群与编程",
+    "en_us": "Clusters & Scripting"
+  }
+}

@@ -1,0 +1,98 @@
+{
+  "id": "logistics_display",
+  "category": "network_power",
+  "order": 10,
+  "title": "Logistics & Display Walls",
+  "summary": "Filtered Logistics Ports and Pipes, wireless Network Connectors, 64-block merging Crates (1,728 slots), and multi-block Network Display walls.",
+  "icon": "cpera:logistics_port",
+  "tags": ["cpera", "logistics", "port", "pipe", "wireless", "crate", "display"],
+  "item_bindings": [
+    "cpera:logistics_port",
+    "cpera:logistics_pipe",
+    "cpera:network_connector",
+    "cpera:crate",
+    "cpera:display_panel"
+  ],
+  "sections": [
+    {
+      "id": "ports_pipes",
+      "title": "Logistics Ports & Pipes",
+      "blocks": [
+        {
+          "type": "item_showcase",
+          "title": "Logistics & Telemetry Blocks",
+          "items": [
+            { "item": "cpera:logistics_port", "label": "Logistics Port" },
+            { "item": "cpera:logistics_pipe", "label": "Logistics Pipe" },
+            { "item": "cpera:network_connector", "label": "Network Connector" },
+            { "item": "cpera:crate", "label": "Crate" },
+            { "item": "cpera:display_panel", "label": "Network Display" }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§eLogistics Ports (Source & Filter)§r: Attach a §<item;cpera:logistics_port> to any container in the cluster to index its contents. Unfiltered ports act as §bitem sources§r; right-click with an item to set a §edestination filter§r (right-click empty-handed to inspect, sneak-right-click empty-handed to clear).",
+            "§eLogistics Pipes§r: Connecting §<item;cpera:logistics_pipe> blocks moves matching items atomically from unfiltered source ports to filtered destinations at §e4 items/tick per pipe§r.",
+            "§eCRT Logistics & Automation§r: Manage stacks/halves/singles, even distribution, per-chest batch delivery, timed move rules with an icon picker, and remote Native GUIs for standard vanilla containers and Computera blocks (anchored within 8 blocks of the terminal or display)."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:logistics_port",
+          "title": "Logistics Port Recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:logistics_pipe",
+          "title": "Logistics Pipe Recipe"
+        }
+      ]
+    },
+    {
+      "id": "wireless_crates",
+      "title": "Wireless Connectors & Merging Crates",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§eNetwork Connector§r: Right-click a cabinet with a §<item;cpera:network_connector> to set it as a hub, then right-click distant containers to bind them wirelessly without cables (up to §e64 containers§r per cabinet; sneak-right-click a bound container to unlink).",
+            "§eMerging Crates (up to 64 / 1,728 slots)§r: Each §<item;cpera:crate> holds 27 slots. Face-adjacent Crates automatically merge into a single container of up to §e64 blocks (1,728 slots)§r, paged at 54 slots per page and exposed as one container on the network. Breaking one Crate drops only its own 27 slots and regroups the rest."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:network_connector",
+          "title": "Network Connector Recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:crate",
+          "title": "Crate Recipe"
+        }
+      ]
+    },
+    {
+      "id": "displays",
+      "title": "Multi-Block Network Display Walls",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Mount §<item;cpera:display_panel> blocks on cluster-connected faces; adjacent panels facing the same direction merge into a glowing wall (up to 512 panels) that refreshes every §b3 seconds (60 ticks)§r regardless of light level."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§eThree Display Modes§r: Switch each wall independently in the CRT Screens tab between §bOverview§r (items, containers, cabinets, threads, FE), §bItems§r (sorted localized totals), and §bChests§r (per-container counts and run/full/idle status).",
+            "§eQuick Actions§r: Right-click a display wall to open the cluster terminal GUI; §bsneak-right-click§r to inspect wall telemetry."
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:display_panel",
+          "title": "Network Display Recipe"
+        }
+      ]
+    }
+  ]
+}

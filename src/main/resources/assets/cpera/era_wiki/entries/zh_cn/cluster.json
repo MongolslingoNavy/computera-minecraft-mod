@@ -1,0 +1,108 @@
+{
+  "id": "cluster",
+  "category": "computing",
+  "order": 10,
+  "title": "算力集群搭建",
+  "summary": "计算机机柜、I–V 级计算卡线程表、数据线缆 64 格组网与 32 机柜上限，以及硬盘与打孔卡程序迁移。",
+  "icon": "cpera:cabinet",
+  "tags": ["cpera", "cabinet", "compute_card", "cable", "hard_drive", "punch_card", "机柜", "计算卡", "数据线缆", "硬盘", "打孔卡"],
+  "item_bindings": [
+    "cpera:cabinet",
+    "cpera:cable",
+    "cpera:compute_card_1",
+    "cpera:compute_card_2",
+    "cpera:compute_card_3",
+    "cpera:compute_card_4",
+    "cpera:compute_card_5",
+    "cpera:hard_drive",
+    "cpera:flash_drive",
+    "cpera:punch_machine",
+    "cpera:blank_card",
+    "cpera:punched_card",
+    "cpera:copper_wire",
+    "cpera:guide_book"
+  ],
+  "sections": [
+    {
+      "id": "cabinet_cards",
+      "title": "计算机机柜与计算卡线程表",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "算力集群以 §<item;cpera:cabinet> 为核心。单台机柜内置 §e8 个计算卡槽§r、§e2 个硬盘槽§r、最多 64 个内置程序文件与 §e1,000,000 FE§r 电力缓存。空手右键机柜打开界面，手持计算卡或硬盘可直接右键插入，潜行空手右键可取出最后一张计算卡。"
+        },
+        {
+          "type": "item_showcase",
+          "title": "集群核心硬件",
+          "items": [
+            { "item": "cpera:cabinet", "label": "计算机机柜" },
+            { "item": "cpera:cable", "label": "数据线缆" },
+            { "item": "cpera:compute_card_1", "label": "计算卡 I" },
+            { "item": "cpera:compute_card_3", "label": "计算卡 III" },
+            { "item": "cpera:compute_card_5", "label": "计算卡 V" }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["计算卡等级", "物品 ID", "单卡提供线程", "单台满槽 (8 张)"],
+          "rows": [
+            ["计算卡 I", "cpera:compute_card_1", "2 线程", "16 线程"],
+            ["计算卡 II", "cpera:compute_card_2", "4 线程", "32 线程"],
+            ["计算卡 III", "cpera:compute_card_3", "8 线程", "64 线程"],
+            ["计算卡 IV", "cpera:compute_card_4", "16 线程", "128 线程"],
+            ["计算卡 V", "cpera:compute_card_5", "32 线程", "256 线程"]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:cabinet",
+          "title": "计算机机柜合成"
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "数据线缆 64 格组网与 32 机柜上限",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§e组网方式§r：同维度内通过方块面贴或 §<item;cpera:cable> 相连的机柜、终端、物流端口与网络显示屏会自动汇入同一算力集群。",
+            "§e规模上限§r：数据线缆最大搜索距离为 §b64 格§r，单个集群最多容纳 §b32 台机柜§r，理论算力上限高达 §e8,192 线程§r（32 机柜 × 8 槽 × 32 线程）。",
+            "§e线程占用§r：每台接入集群的终端固定占用 §e1 线程§r，运行脚本程序期间额外占用 §e1 线程§r。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:cable",
+          "title": "数据线缆合成"
+        }
+      ]
+    },
+    {
+      "id": "storage_migration",
+      "title": "硬盘、闪存与打孔卡迁移",
+      "blocks": [
+        {
+          "type": "item_showcase",
+          "title": "存储与程序迁移介质",
+          "items": [
+            { "item": "cpera:hard_drive", "label": "硬盘" },
+            { "item": "cpera:flash_drive", "label": "闪存模块" },
+            { "item": "cpera:punch_machine", "label": "打孔机" },
+            { "item": "cpera:blank_card", "label": "空白打孔卡" },
+            { "item": "cpera:punched_card", "label": "程序打孔卡" }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§e硬盘槽（hd1: / hd2:）§r：每块 §<item;cpera:hard_drive> 可存 §e16 个§r 程序文件。插入机柜硬盘槽后，可在终端用 ls、cat hd1:demo.py、edit hd1:demo.py、run hd1:demo.py 直接读写，拔出硬盘后文件随物品保留。",
+            "§e闪存导入导出§r：手持硬盘或 §<item;cpera:flash_drive>，在终端输入 export <文件> 写出、import <文件> 读回、drive 查看介质内文件。",
+            "§e打孔机与打孔卡§r：将 §<item;cpera:punch_machine> 紧贴终端放置。在终端编辑或保存文件后，手持 §<item;cpera:blank_card> 右键打孔机可打出 §<item;cpera:punched_card>；手持程序打孔卡右键另一台终端旁的打孔机即可把程序写回新机柜。"
+          ]
+        }
+      ]
+    }
+  ]
+}
