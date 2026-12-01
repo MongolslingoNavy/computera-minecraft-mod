@@ -1,0 +1,98 @@
+{
+  "id": "logistics_display",
+  "category": "network_power",
+  "order": 10,
+  "title": "网络物流与显示屏",
+  "summary": "物流端口过滤与管道搬运、无线网络连接器、最多 64 箱合并的集装箱，以及多块自动拼接的网络显示屏。",
+  "icon": "cpera:logistics_port",
+  "tags": ["cpera", "logistics", "port", "pipe", "wireless", "crate", "display", "物流端口", "物流管道", "网络连接器", "集装箱", "显示屏"],
+  "item_bindings": [
+    "cpera:logistics_port",
+    "cpera:logistics_pipe",
+    "cpera:network_connector",
+    "cpera:crate",
+    "cpera:display_panel"
+  ],
+  "sections": [
+    {
+      "id": "ports_pipes",
+      "title": "物流端口过滤与管道搬运",
+      "blocks": [
+        {
+          "type": "item_showcase",
+          "title": "物流与屏显设备",
+          "items": [
+            { "item": "cpera:logistics_port", "label": "物流端口" },
+            { "item": "cpera:logistics_pipe", "label": "物流管道" },
+            { "item": "cpera:network_connector", "label": "网络连接器" },
+            { "item": "cpera:crate", "label": "集装箱" },
+            { "item": "cpera:display_panel", "label": "网络显示屏" }
+          ]
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§e物流端口（源与目标）§r：将 §<item;cpera:logistics_port> 贴在容器上并连入集群即可建立全网物品索引。未设过滤的端口作为§b物品源§r；手持物品右键可设定§e目标过滤§r（空手右键查看，潜行空手右键清除过滤）。",
+            "§e物流管道搬运§r：在集群中接入 §<item;cpera:logistics_pipe> 后，系统会以原子事务自动将无过滤源端口中的物品瞬时搬运至过滤匹配的目标端口，每条管道提供 §e4 物品/tick§r 吞吐量。",
+            "§eCRT 物流与自动化§r：在 CRT 物流页可进行整组/半组/单件存取、多箱平均分配、按每箱指定数量批量发放、配置带图标选择器的定时搬运规则，并支持远程打开原版标准容器与本模组方块的「原界面」（锚定在终端/显示屏 8 格内）。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:logistics_port",
+          "title": "物流端口合成"
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:logistics_pipe",
+          "title": "物流管道合成"
+        }
+      ]
+    },
+    {
+      "id": "wireless_crates",
+      "title": "无线网络连接器与可合并集装箱",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§e无线网络连接器§r：手持 §<item;cpera:network_connector> 先§b右键机柜§r设为主节点，再§b右键远端容器§r即可免线缆完成无线绑定（每台机柜最多绑定 §e64 个§r，潜行右键已绑定容器解绑），绑定后可直接出现在物流页与 devices 中。",
+            "§e可合并集装箱（最多 64 箱 / 1,728 格）§r：单个 §<item;cpera:crate> 提供 27 格；面贴相邻放置会自动合并为一个整体容器，最多合并 §e64 个（共 1,728 格）§r，按每页 54 格翻页显示，全网物流与脚本将其视为单个容器。拆除其中任意一箱仅掉落该箱自身的 27 格物品，其余箱体自动重分组。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:network_connector",
+          "title": "网络连接器合成"
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:crate",
+          "title": "集装箱合成"
+        }
+      ]
+    },
+    {
+      "id": "displays",
+      "title": "自动拼接网络显示屏",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "将 §<item;cpera:display_panel> 贴在接入集群的方块侧面，多块§e同朝向且相邻§r的屏幕会自动拼接成一整面大屏（最多 512 块），不受环境光照影响，每 §b3 秒（60 tick）§r 自动刷新一次状态。"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "§e三种显示模式§r：在 CRT 界面的「屏显」页可为每面大屏独立切换§b总览§r（物品/容器/机柜/线程/电力）、§b物品§r（按存量排序的本地化清单）或§b容器§r（逐个显示名称、数量与 运行/有货/空闲 状态）。",
+            "§e快捷交互§r：普通右键大屏可就近唤起集群终端界面；§b潜行右键§r 可打开屏幕状态详情页。"
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:display_panel",
+          "title": "网络显示屏合成"
+        }
+      ]
+    }
+  ]
+}

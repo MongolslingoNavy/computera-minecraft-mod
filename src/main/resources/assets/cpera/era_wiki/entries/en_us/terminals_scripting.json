@@ -1,0 +1,125 @@
+{
+  "id": "terminals_scripting",
+  "category": "computing",
+  "order": 20,
+  "title": "Terminals & Scripting",
+  "summary": "Teletype (Paper Tape) vs. CRT Terminal (3 FE/t), Python-subset scripting rules, and two practical inventory audit & auto-move scripts.",
+  "icon": "cpera:terminal_crt",
+  "tags": ["cpera", "terminal", "crt", "teletype", "python", "script", "code"],
+  "item_bindings": [
+    "cpera:terminal_teletype",
+    "cpera:terminal_crt",
+    "cpera:paper_tape"
+  ],
+  "sections": [
+    {
+      "id": "terminals",
+      "title": "Teletype vs. CRT Terminal",
+      "blocks": [
+        {
+          "type": "item_showcase",
+          "title": "Terminals & Media",
+          "items": [
+            { "item": "cpera:terminal_teletype", "label": "Teletype Terminal" },
+            { "item": "cpera:paper_tape", "label": "Paper Tape" },
+            { "item": "cpera:terminal_crt", "label": "CRT Terminal" }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": ["Feature", "Teletype Terminal", "CRT Terminal"],
+          "rows": [
+            ["Running Cost", "Zero power; consumes Paper Tape (8,192 lines/roll, 1 line per output)", "Draws 3 FE/t from primary cabinet while viewed or running a script"],
+            ["Interface", "Text-only CLI (help/ls/edit/run/stop)", "Graphical scheduler (Programs, Logistics, Automation, Screens) + Text mode"],
+            ["Multiplayer", "Single text console", "Multiple players can open simultaneously, sharing one thread & output"],
+            ["Power Loss", "Unaffected by power", "Immediately halts running programs without auto-resume"]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:terminal_teletype",
+          "title": "Teletype Terminal Recipe"
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:terminal_crt",
+          "title": "CRT Terminal Recipe"
+        }
+      ]
+    },
+    {
+      "id": "syntax",
+      "title": "Python Subset & Conservation Rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Scripts compile to bytecode on a custom VM supporting indentation blocks, conditionals (if/elif/else), loops (for/while), functions (def), lists, dictionaries, and built-ins such as print, log, sleep, time, len, and range. Each cluster shares a budget of §e200,000 instructions per tick§r across active terminals."
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Language & Item-Conservation Boundaries",
+          "text": "No import, classes, try/except, or third-party Python libraries. To conserve items, container devices expose only size(), get(i), id(i), count(i), has_tag(i, tag), and intra-container move(from, to, n); legacy put/take calls are disabled. Use Logistics Pipes or CRT Automation rules for cross-container transfers."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Practical Script Examples",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Run edit audit.py or edit compact.py in a terminal, press Esc to save, then execute run <filename>. Check exact device names in the CRT Logistics tab."
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "title": "Example 1: Container & Network Inventory Audit (audit.py)",
+          "lines": [
+            "# Audit a linked container and check network-wide iron stock",
+            "box = devices.chest_1",
+            "totals = {}",
+            "for i in range(box.size()):",
+            "    item_id = box.id(i)",
+            "    if item_id != \"\":",
+            "        cnt = box.count(i)",
+            "        if item_id in totals:",
+            "            totals[item_id] = totals[item_id] + cnt",
+            "        else:",
+            "            totals[item_id] = cnt",
+            "log(\"=== Container Audit ===\")",
+            "for k in totals:",
+            "    log(k + \": \" + str(totals[k]))",
+            "iron_all = logistics.count(\"minecraft:iron_ingot\")",
+            "log(\"Network Iron Ingots: \" + str(iron_all))"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "title": "Example 2: Periodic Auto-Compacting Mover (compact.py)",
+          "lines": [
+            "# Periodically pack items into the earliest empty slots",
+            "box = devices.chest_1",
+            "def compact_slots(dev):",
+            "    moved = 0",
+            "    n = dev.size()",
+            "    for src in range(n):",
+            "        cnt = dev.count(src)",
+            "        if cnt > 0:",
+            "            for dst in range(src):",
+            "                if dev.count(dst) == 0:",
+            "                    moved = moved + dev.move(src, dst, cnt)",
+            "                    break",
+            "    return moved",
+            "while True:",
+            "    n_moved = compact_slots(box)",
+            "    if n_moved > 0:",
+            "        log(\"Compacted items: \" + str(n_moved))",
+            "    sleep(60)"
+          ]
+        }
+      ]
+    }
+  ]
+}

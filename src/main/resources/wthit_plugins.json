@@ -1,8 +1,8 @@
 {
   "cpera:devices": {
     "entrypoints": {
-      "common": "computera.compat.ComputeraWthitCommonPlugin",
-      "client": "computera.compat.ComputeraWthitClientPlugin"
+      "common": "com.computera.cpera.compat.ComputeraWthitCommonPlugin",
+      "client": "com.computera.cpera.compat.ComputeraWthitClientPlugin"
     },
     "side": "*",
     "required": []

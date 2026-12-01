@@ -1,0 +1,58 @@
+{
+  "id": "power_compat",
+  "category": "network_power",
+  "order": 20,
+  "title": "Power & Machinera Integration",
+  "summary": "Power clusters via the EU Adapter (1 EU = 4 FE, up to 1,000 FE/t) directly or over Data Cables, plus Machinera machine item/fluid integration.",
+  "icon": "cpera:eu_adapter",
+  "tags": ["cpera", "eu_adapter", "power", "mhera", "eu", "fe", "compat"],
+  "item_bindings": [
+    "cpera:eu_adapter"
+  ],
+  "sections": [
+    {
+      "id": "eu_adapter",
+      "title": "EU Adapter Specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<link;cpera:cluster#cabinet_cards;Computer Cabinet> stores FE to power active CRT Terminals (3 FE/t each). Alongside Machinera, place an §<item;cpera:eu_adapter> to bridge Machinera's EU grid directly into FE with zero conversion loss."
+        },
+        {
+          "type": "table",
+          "headers": ["Parameter", "Specification"],
+          "rows": [
+            ["Conversion Rate", "1 EU = 4 FE (lossless; stops drawing EU when buffer is full)"],
+            ["EU Input Limit", "LV 32 EU per packet"],
+            ["Internal Buffer", "25,000 EU (100,000 FE)"],
+            ["Max FE Output", "1,000 FE/t per adapter"]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "Standalone Behavior",
+          "text": "When Machinera is not installed, the EU Adapter still crafts and places normally, reports 'not installed' on right-click, and functions as a standard 100,000 FE buffer."
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:eu_adapter",
+          "title": "EU Adapter Recipe"
+        }
+      ]
+    },
+    {
+      "id": "wiring_mhera",
+      "title": "Direct / Cable Power & Machinera Machines",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "§eTwo Wiring Options§r: Connect Machinera cables or generators to the EU Adapter, then mount the adapter either §bdirectly against a Computer Cabinet§r or §badjacent to a Data Cable§r to feed cabinets across the cluster (up to 1,000 FE/t; breaking the cable stops power immediately).",
+            "§eMachinera Machine Integration§r: Machinera Macerators, Electric Furnaces, Compressors, and Generators expose standard item and fluid capabilities, so Data Cables, Logistics Ports, Display Walls, and scripts can monitor and automate them respecting each contact face."
+          ]
+        }
+      ]
+    }
+  ]
+}

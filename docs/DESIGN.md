@@ -1,6 +1,6 @@
-# Computera / 电算纪元 — 当前实现规格
+# Computera / 计算纪元 — 当前实现规格
 
-目标：Minecraft 26.1.2 / NeoForge 26.1.2.128，Java 25；Mod ID 为 `cpera`，内部 Java 主包为 `computera`。
+目标：Minecraft 26.1.2 / NeoForge 26.1.2.128，Java 25；Mod ID 为 `cpera`，内部 Java 根包为 `com.computera.cpera`。
 
 ## 核心系统
 
@@ -22,7 +22,7 @@
 - 集装箱：每个 27 格，相邻合并最多 64 个；界面每页 54 格，拆除只掉落本箱物品。
 - 网络显示屏：相邻同朝向拼屏，支持总览/物品/容器模式，每 60 tick 刷新。
 - 机柜暴露 FE 能力，不自带发电。当前没有机柜待机费或每活跃线程电费。
-- EU 适配器通过反射尝试接入可选 Machinera (`mhera`) 私有电网，1 EU=4 FE，单包 32 EU；实际兼容性取决于 MHERA 版本。
+- EU 适配器通过反射尝试接入可选机电纪元（Machinera / `mhera`）私有电网，1 EU=4 FE，单包 32 EU；实际兼容性取决于机电纪元版本。
 - 无人机未实现，不提供无人机命令或 API。
 
 ## 网络与会话

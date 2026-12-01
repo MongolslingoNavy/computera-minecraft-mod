@@ -184,6 +184,13 @@ publishing {
     }
 }
 
+tasks.named('jar', Jar).configure {
+    from(rootProject.file('LICENSE'))
+    from(rootProject.file('COPYING'))
+    from(rootProject.file('LICENSE-ASSETS'))
+    from(rootProject.file('NOTICE.md'))
+}
+
 tasks.named('runAuditServer', JavaExec) {
     standardInput = System.in
 }
@@ -191,7 +198,7 @@ tasks.named('runAuditServer', JavaExec) {
 tasks.register('scriptSelfTest', JavaExec) {
     dependsOn tasks.named('classes')
     classpath = sourceSets.main.runtimeClasspath
-    mainClass = 'computera.script.selftest.ScriptSelfTest'
+    mainClass = 'com.computera.cpera.script.selftest.ScriptSelfTest'
 }
 
 tasks.named('check') {
