@@ -3,7 +3,7 @@
   "category": "computing",
   "order": 20,
   "title": "终端与脚本编程",
-  "summary": "电传打字机（纸带）与 CRT 终端（3 FE/t）对比、Python 子集语法规则，以及容器盘点与自动整理搬运实用脚本示例。",
+  "summary": "电传打字机（纸带）与 CRT 终端（3 FE/t）对比、Python 子集语法规则，以及容器盘点与槽位整理脚本示例。",
   "icon": "cpera:terminal_crt",
   "tags": ["cpera", "terminal", "crt", "teletype", "python", "script", "终端", "电传打字机", "脚本", "编程"],
   "item_bindings": [
@@ -29,10 +29,10 @@
           "type": "table",
           "headers": ["对比项", "电传打字机终端 (terminal_teletype)", "CRT 显示终端 (terminal_crt)"],
           "rows": [
-            ["运行消耗", "无需电力，消耗纸带（8,192 行/卷，每输出 1 行耗 1 行）", "有人查看或运行程序时从主机柜扣除 3 FE/t"],
-            ["操作界面", "纯文本命令行（help/ls/edit/run/stop 等）", "图形调度界面（程序列表、物流页、自动化、屏显）+ 可切回文本模式"],
-            ["多人协作", "单终端命令行", "支持多人同时打开，共享同一线程与输出流"],
-            ["断电行为", "不受电力影响", "断电立即中断正在运行的程序且不自动续跑"]
+            ["运行消耗", "无需电力，消耗纸带（8,192 行/卷，每输出 1 行耗 1 行）", "打开界面或运行程序时从主机柜扣除 3 FE/t"],
+            ["操作界面", "纯文本命令行（help/ls/edit/run/stop 等）", "图形界面（程序、物流、自动化与屏显页）+ 文本模式"],
+            ["多人协作", "单终端命令行", "多人同时打开，共享同一线程与输出流"],
+            ["断电行为", "不受电力影响", "断电立即停止运行中的程序且不自动续跑"]
           ]
         },
         {
@@ -53,23 +53,23 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "终端内置自研字节码虚拟机，支持 Python 风格缩进块、条件分支（if/elif/else）、循环（for/while）、函数定义（def）、列表与字典，并提供 print、log、sleep、time、len、range 等内置函数。每集群每 tick 拥有 §e200,000 指令预算§r，由活跃终端均分。"
+          "text": "终端内置字节码虚拟机，支持 Python 风格缩进块、条件分支（if/elif/else）与循环（for/while），以及函数定义（def）、列表和字典，内置 print、log 与 sleep，还有 time、len 和 range 等函数。每集群每 tick 共 §e200,000 指令预算§r，由活跃终端均分。"
         },
         {
           "type": "callout",
           "style": "warning",
           "title": "语法与物品守恒边界",
-          "text": "不支持 import、类定义、try/except 或第三方 Python 库。为保证物品守恒，容器设备只开放 size()、get(i)、id(i)、count(i)、has_tag(i, tag) 与同容器 move(from, to, n)；旧版无来源 put/take 已禁用并会在运行时报错。跨容器搬运请使用物流管道或 CRT 自动化规则。"
+          "text": "不支持 import、类定义与 try/except 或第三方 Python 库。为保证物品守恒，容器设备仅开放 size()、get(i) 与 id(i)，以及 count(i)、has_tag(i, tag) 和同容器 move(from, to, n)；直接增删物品的 put/take 已禁用并会在运行时报错。跨容器搬运请用物流管道或 CRT 自动化规则。"
         }
       ]
     },
     {
       "id": "examples",
-      "title": "实用脚本示例",
+      "title": "脚本示例",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "在终端执行 edit audit.py 或 edit sort.py 输入下方代码，按 Esc 保存后执行 run <文件名> 即可运行（devices 中的设备名可在 CRT 物流页查看）。"
+          "text": "在终端执行 edit audit.py 或 edit compact.py 输入代码，按 Esc 保存后执行 run <文件名> 即可运行（devices 中的设备名可在 CRT 物流页查看）。"
         },
         {
           "type": "code",

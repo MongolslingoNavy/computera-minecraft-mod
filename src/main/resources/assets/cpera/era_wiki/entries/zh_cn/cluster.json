@@ -3,7 +3,7 @@
   "category": "computing",
   "order": 10,
   "title": "算力集群搭建",
-  "summary": "计算机机柜、I–V 级计算卡线程表、数据线缆 64 格组网与 32 机柜上限，以及硬盘与打孔卡程序迁移。",
+  "summary": "计算机机柜与 I–V 级计算卡线程表，数据线缆 64 格组网与 32 机柜上限，以及硬盘和打孔卡迁移。",
   "icon": "cpera:cabinet",
   "tags": ["cpera", "cabinet", "compute_card", "cable", "hard_drive", "punch_card", "机柜", "计算卡", "数据线缆", "硬盘", "打孔卡"],
   "item_bindings": [
@@ -29,7 +29,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "算力集群以 §<item;cpera:cabinet> 为核心。单台机柜内置 §e8 个计算卡槽§r、§e2 个硬盘槽§r、最多 64 个内置程序文件与 §e1,000,000 FE§r 电力缓存。空手右键机柜打开界面，手持计算卡或硬盘可直接右键插入，潜行空手右键可取出最后一张计算卡。"
+          "text": "算力集群以 §<item;cpera:cabinet> 为核心。单台机柜内置 §e8 个计算卡槽§r与 §e2 个硬盘槽§r，最多存储 64 个程序文件并提供 §e1,000,000 FE§r 电力缓存。空手右键打开界面，手持计算卡或硬盘右键可直接插入，潜行空手右键取出最后一张计算卡。"
         },
         {
           "type": "item_showcase",
@@ -67,9 +67,9 @@
         {
           "type": "bullets",
           "items": [
-            "§e组网方式§r：同维度内通过方块面贴或 §<item;cpera:cable> 相连的机柜、终端、物流端口与网络显示屏会自动汇入同一算力集群。",
-            "§e规模上限§r：数据线缆最大搜索距离为 §b64 格§r，单个集群最多容纳 §b32 台机柜§r，理论算力上限高达 §e8,192 线程§r（32 机柜 × 8 槽 × 32 线程）。",
-            "§e线程占用§r：每台接入集群的终端固定占用 §e1 线程§r，运行脚本程序期间额外占用 §e1 线程§r。"
+            "§e组网方式§r：同维度内面贴相连或经 §<item;cpera:cable> 连接的机柜与终端，以及物流端口和网络显示屏会自动并入同一集群。",
+            "§e规模上限§r：数据线缆搜索距离上限为 §b64 格§r，单集群最多容纳 §b32 台机柜§r，最高 §e8,192 线程§r（32 机柜 × 8 槽 × 32 线程）。",
+            "§e线程占用§r：每台接入终端固定占 §e1 线程§r，运行脚本期间额外占 §e1 线程§r。"
           ]
         },
         {
@@ -85,7 +85,7 @@
       "blocks": [
         {
           "type": "item_showcase",
-          "title": "存储与程序迁移介质",
+          "title": "存储与迁移介质",
           "items": [
             { "item": "cpera:hard_drive", "label": "硬盘" },
             { "item": "cpera:flash_drive", "label": "闪存模块" },
@@ -97,9 +97,9 @@
         {
           "type": "bullets",
           "items": [
-            "§e硬盘槽（hd1: / hd2:）§r：每块 §<item;cpera:hard_drive> 可存 §e16 个§r 程序文件。插入机柜硬盘槽后，可在终端用 ls、cat hd1:demo.py、edit hd1:demo.py、run hd1:demo.py 直接读写，拔出硬盘后文件随物品保留。",
-            "§e闪存导入导出§r：手持硬盘或 §<item;cpera:flash_drive>，在终端输入 export <文件> 写出、import <文件> 读回、drive 查看介质内文件。",
-            "§e打孔机与打孔卡§r：将 §<item;cpera:punch_machine> 紧贴终端放置。在终端编辑或保存文件后，手持 §<item;cpera:blank_card> 右键打孔机可打出 §<item;cpera:punched_card>；手持程序打孔卡右键另一台终端旁的打孔机即可把程序写回新机柜。"
+            "§e硬盘槽（hd1: / hd2:）§r：每块 §<item;cpera:hard_drive> 可存 §e16 个§r 程序文件。装入机柜后可在终端用 ls 与 cat hd1:demo.py，以及 edit hd1:demo.py、run hd1:demo.py 读写运行，取下后文件随硬盘保留。",
+            "§e闪存导入导出§r：手持硬盘或 §<item;cpera:flash_drive>，在终端执行 export <文件> 写出、import <文件> 读入，或用 drive 查看介质文件。",
+            "§e打孔机与打孔卡§r：将 §<item;cpera:punch_machine> 紧贴终端放置。保存当前文件后，手持 §<item;cpera:blank_card> 右键打孔机生成 §<item;cpera:punched_card>；持程序打孔卡右键另一终端旁的打孔机即可导入新机柜。"
           ]
         }
       ]
