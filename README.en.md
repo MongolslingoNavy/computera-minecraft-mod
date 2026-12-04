@@ -8,11 +8,11 @@
 
 ## Download and install
 
-**The current release is 2.2.1.** Download `cpera-neoforge-26.1.2-2.2.1.jar` from Releases and place it in your NeoForge instance's `mods/` directory. In multiplayer, install the same JAR on both the client and the dedicated server. Back up your worlds before upgrading. [Player guide (Chinese)](docs/README_zh.md) · [Implementation spec (Chinese)](docs/DESIGN.md)
+**The current release is 2.2.2.** Download `cpera-neoforge-26.1.2-2.2.2.jar` from Releases and place it in your NeoForge instance's `mods/` directory. In multiplayer, install the same JAR on both the client and the dedicated server. Back up your worlds before upgrading. [Player guide (Chinese)](docs/README_zh.md) · [Implementation spec (Chinese)](docs/DESIGN.md)
 
 | Minecraft | Mod loader | Java | Optional integration | Artifact |
 | --- | --- | ---: | --- | --- |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | Machinera (`mhera`) 2.2.0+ | `cpera-neoforge-26.1.2-2.2.1.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | Machinera (`mhera`) 2.2.0+ | `cpera-neoforge-26.1.2-2.2.2.jar` |
 
 A computer cluster starts with a Computer Cabinet. Each cabinet holds 8 compute card slots and 2 hard drive slots, and Compute Cards from tier I to V provide 2, 4, 8, 16, or 32 threads. Blocks connected by direct face contact or Data Cables in the same dimension form a single cluster, with a 64-block cable search range and a cap of 32 cabinets (up to 8,192 threads). Teletype Terminals run a text-only console that consumes Paper Tape at one line per output line (8,192 lines per roll). CRT Terminals draw 3 FE/t from the primary cabinet while viewed or running a program, and provide a multi-user scheduling screen where several players can share one thread and output stream or switch back to the text console. Terminals run a built-in Python-style scripting subset compiled to bytecode and share a cluster budget of 200,000 instructions per tick across active terminals. Programs live in cabinet memory or on Hard Drives (16 files per drive under `hd1:` and `hd2:`), and can be copied with Flash Modules or a Card Punch using Punched Cards. Craft the in-game Computera Manual for an 11-page walkthrough. [Player guide and terminal commands](docs/README_zh.md)
 
@@ -38,6 +38,6 @@ Use `runClient` and `runServer` for development runs, or `runAuditClient` and `r
 # Linux / macOS: build JAR and run the 70-case scriptSelfTest suite
 ./gradlew build
 
-# Windows PowerShell: output is written to build/libs/cpera-neoforge-26.1.2-2.2.1.jar
+# Windows PowerShell: output is written to build/libs/cpera-neoforge-26.1.2-2.2.2.jar
 .\gradlew.bat build
 ```

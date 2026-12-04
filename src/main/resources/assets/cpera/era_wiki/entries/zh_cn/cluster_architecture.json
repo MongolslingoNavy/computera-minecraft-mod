@@ -1,0 +1,130 @@
+{
+  "id": "cluster_architecture",
+  "category": "overview",
+  "order": 10,
+  "title": "计算机集群架构",
+  "summary": "同维度 64 格线缆组网规则与 32 台机柜上限，以及线程分配和指令预算。",
+  "icon": "cpera:cabinet",
+  "tags": [
+    "cpera",
+    "cluster",
+    "architecture",
+    "threads",
+    "cable",
+    "集群",
+    "架构",
+    "线程",
+    "组网"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "集群组网规则",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "计算纪元的硬件围绕计算机集群运作。同一维度内彼此面贴相连，或经 §<item;cpera:cable> 与 §<item;cpera:logistics_pipe> 连接的 §<item;cpera:cabinet> 会自动并入同一个集群，外围紧贴的终端与 §<item;cpera:logistics_port> 及 §<item;cpera:display_panel> 随之共享算力与设备列表。"
+        },
+        {
+          "type": "item_showcase",
+          "title": "集群主要组件",
+          "items": [
+            {
+              "item": "cpera:cabinet",
+              "label": "计算机机柜",
+              "target": "cpera:cabinet#overview"
+            },
+            {
+              "item": "cpera:cable",
+              "label": "数据线缆",
+              "target": "cpera:cable#overview"
+            },
+            {
+              "item": "cpera:terminal_crt",
+              "label": "CRT 显示终端",
+              "target": "cpera:terminal_crt#overview"
+            },
+            {
+              "item": "cpera:terminal_teletype",
+              "label": "电传打字机终端",
+              "target": "cpera:terminal_teletype#overview"
+            },
+            {
+              "item": "cpera:eu_adapter",
+              "label": "EU 适配器",
+              "target": "cpera:eu_adapter#overview"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "集群参数",
+            "数值上限与规则"
+          ],
+          "rows": [
+            [
+              "必需核心方块",
+              "至少 1 台已加载的计算机机柜"
+            ],
+            [
+              "线缆搜索距离",
+              "最长 64 格（超出部分不并入当前集群）"
+            ],
+            [
+              "机柜数量上限",
+              "单集群最多 32 台计算机机柜"
+            ],
+            [
+              "主机柜选举",
+              "集群内压缩方块坐标最小的已加载机柜"
+            ],
+            [
+              "总线程上限",
+              "最高 8,192 线程（32 台机柜装满计算卡 V）"
+            ],
+            [
+              "每 tick 指令预算",
+              "每集群 200,000 条字节码指令，由运行中的终端均分"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threads_and_power",
+      "title": "线程分配与电力供给",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "机柜本身不提供线程，需插入计算卡 I 至 V 解锁算力。集群总线程等于全部已加载机柜内计算卡线程之和。每台连入集群的终端固定占用 1 个基础线程；终端正在执行脚本期间，会额外占用 1 个运行线程。"
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "主机柜统一保存集群内部脚本文件与容器别名，以及容器分组标签；活跃的 §<item;cpera:terminal_crt> 每 tick 从主机柜扣除 3 FE。",
+            "§<item;cpera:terminal_teletype> 不消耗电力，仅在打印输出行时扣除 §<item;cpera:paper_tape> 余量。",
+            "供电可通过其他模组的 FE 线缆直接输入机柜，或使用 §<item;cpera:eu_adapter> 接入机电纪元低压电网并经相邻线缆向集群机柜输电。"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devices_and_wrench",
+      "title": "外设发现与扳手拆卸",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "凡是紧贴机柜、数据线缆与物流管道，或紧贴终端与物流端口的物品容器和流体储罐，都会按接触面自动注册到集群设备表中（如 chest_1 或 tank_fluid_1）。远端容器可通过 §<item;cpera:network_connector> 绑定至指定机柜。"
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "通用扳手交互",
+          "text": "手持带有 c:tools/wrench 或 c:wrenches 标签的扳手潜行右键任意计算纪元方块，可安全拆卸并保留内部电量与程序文件，以及端口过滤、屏幕模式和纸带余量，机柜内的计算卡与硬盘会单独弹出。普通右键 §<item;cpera:display_panel> 可旋转屏幕朝向。"
+        }
+      ]
+    }
+  ]
+}

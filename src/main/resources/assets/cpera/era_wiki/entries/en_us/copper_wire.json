@@ -1,0 +1,74 @@
+{
+  "id": "copper_wire",
+  "category": "materials",
+  "order": 10,
+  "title": "Copper Wire",
+  "summary": "Basic wiring component crafted shapelessly from 2 copper ingots and used across Computera hardware recipes.",
+  "icon": "cpera:copper_wire",
+  "tags": [
+    "cpera",
+    "copper_wire",
+    "wire",
+    "copper",
+    "component"
+  ],
+  "item_bindings": [
+    "cpera:copper_wire"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:copper_wire> is Computera's base wiring ingredient. It crafts directly on a crafting table from any #c:ingots/copper ingot without requiring external processing machines and carries the #c:wires and #c:wires/copper item tags."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:copper_wire"
+            ],
+            [
+              "Craft output",
+              "8 Copper Wires (from 2 copper ingots)"
+            ],
+            [
+              "Item tags",
+              "#c:wires, #c:wires/copper"
+            ],
+            [
+              "Max stack size",
+              "64"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:copper_wire",
+          "title": "Copper Wire recipe"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "Crafting uses",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Crafts cluster and power hardware including §<item;cpera:cabinet>, §<item;cpera:terminal_crt>, §<item;cpera:terminal_teletype>, §<item;cpera:cable>, and §<item;cpera:eu_adapter>.",
+            "Crafts compute and storage items including §<item;cpera:compute_card_1>, §<item;cpera:hard_drive>, §<item;cpera:flash_drive>, and §<item;cpera:punch_machine>.",
+            "Crafts logistics and display equipment including §<item;cpera:logistics_port>, §<item;cpera:logistics_pipe>, §<item;cpera:network_connector>, and §<item;cpera:display_panel>."
+          ]
+        }
+      ]
+    }
+  ]
+}

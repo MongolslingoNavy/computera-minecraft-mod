@@ -1,0 +1,76 @@
+{
+  "id": "copper_wire",
+  "category": "materials",
+  "order": 10,
+  "title": "铜导线",
+  "summary": "由 2 块铜锭无序合成的基础导电线材，广泛用于计算纪元各类硬件、线缆与存储介质配方。",
+  "icon": "cpera:copper_wire",
+  "tags": [
+    "cpera",
+    "copper_wire",
+    "wire",
+    "copper",
+    "铜导线",
+    "导线",
+    "基础材料"
+  ],
+  "item_bindings": [
+    "cpera:copper_wire"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "材料定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:copper_wire> 是计算纪元的基础电路原料，无需前置机器，在工作台用任意带有 #c:ingots/copper 标签的铜锭即可直接合成，同时自身注册有 #c:wires 与 #c:wires/copper 通用标签。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:copper_wire"
+            ],
+            [
+              "单次合成产出",
+              "8 根铜导线（消耗 2 块铜锭）"
+            ],
+            [
+              "通用物品标签",
+              "#c:wires、#c:wires/copper"
+            ],
+            [
+              "最大堆叠数",
+              "64"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:copper_wire",
+          "title": "铜导线合成配方"
+        }
+      ]
+    },
+    {
+      "id": "uses",
+      "title": "主要合成用途",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "在集群与供电设备中用于合成 §<item;cpera:cabinet> 与 §<item;cpera:cable>，以及 §<item;cpera:terminal_crt>、§<item;cpera:terminal_teletype> 和 §<item;cpera:eu_adapter>。",
+            "在算力与存储介质中用于合成 §<item;cpera:compute_card_1> 与 §<item;cpera:punch_machine>，以及 §<item;cpera:hard_drive> 和 §<item;cpera:flash_drive>。",
+            "在网络物流与屏显中用于合成 §<item;cpera:logistics_port> 与 §<item;cpera:logistics_pipe>，以及 §<item;cpera:network_connector> 和 §<item;cpera:display_panel>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

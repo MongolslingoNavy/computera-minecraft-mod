@@ -1,0 +1,76 @@
+{
+  "id": "paper_tape",
+  "category": "storage_media",
+  "order": 60,
+  "title": "Paper Tape",
+  "summary": "Consumable print roll for Teletype Terminals providing 8,192 output lines per roll.",
+  "icon": "cpera:paper_tape",
+  "tags": [
+    "cpera",
+    "paper_tape",
+    "tape",
+    "teletype"
+  ],
+  "item_bindings": [
+    "cpera:paper_tape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:paper_tape> is crafted shapelessly from 3 Paper and 1 Slimeball and supplies printable line capacity to unpowered §<item;cpera:terminal_teletype> blocks."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:paper_tape"
+            ],
+            [
+              "Craft output",
+              "4 Paper Tape rolls"
+            ],
+            [
+              "Lines per roll",
+              "8,192 lines"
+            ],
+            [
+              "Max stack size",
+              "64"
+            ],
+            [
+              "Used on",
+              "Teletype Terminal (cpera:terminal_teletype)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:paper_tape",
+          "title": "Paper Tape recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Loading and consumption",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click a §<item;cpera:terminal_teletype> while holding Paper Tape to add 8,192 lines per roll; multiple rolls stack into the terminal's counter.",
+            "Lines are deducted one-for-one when commands or script print and log calls emit output. Dismantling the terminal with a wrench preserves its remaining line count."
+          ]
+        }
+      ]
+    }
+  ]
+}

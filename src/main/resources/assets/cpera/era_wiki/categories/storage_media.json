@@ -1,0 +1,10 @@
+{
+  "id": "storage_media",
+  "parent": "",
+  "order": 30,
+  "icon": "cpera:hard_drive",
+  "title": {
+    "zh_cn": "存储介质与打孔机",
+    "en_us": "Storage media and card punch"
+  }
+}

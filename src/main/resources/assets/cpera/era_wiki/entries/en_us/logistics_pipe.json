@@ -1,0 +1,82 @@
+{
+  "id": "logistics_pipe",
+  "category": "logistics_display",
+  "order": 20,
+  "title": "Logistics Pipe",
+  "summary": "Cluster conduit that routes items from unfiltered source ports to filtered destinations and adds 4 items/tick of throughput per block.",
+  "icon": "cpera:logistics_pipe",
+  "tags": [
+    "cpera",
+    "logistics_pipe",
+    "pipe",
+    "throughput",
+    "logistics"
+  ],
+  "item_bindings": [
+    "cpera:logistics_pipe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:logistics_pipe> links cluster hardware while driving automated item routing between §<item;cpera:logistics_port> endpoints. Each Logistics Pipe block in a cluster adds 4 items/tick to that cluster's transfer budget."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:logistics_pipe"
+            ],
+            [
+              "Craft output",
+              "8 Logistics Pipes"
+            ],
+            [
+              "Throughput bonus",
+              "4 items/tick per pipe block in the cluster"
+            ],
+            [
+              "Per-slot cap",
+              "Up to 64 items per slot check within the tick budget"
+            ],
+            [
+              "Max cluster path",
+              "64 blocks (shared with Data Cables)"
+            ],
+            [
+              "Power draw",
+              "0 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:logistics_pipe",
+          "title": "Logistics Pipe recipe"
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "Transfer logic and cluster connectivity",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Every server tick, the cluster scans inventories attached to unfiltered source ports and moves stacks matching exact item IDs or #tags into filtered destination ports up to pipe_count × 4 items.",
+            "Transfers skip pairs pointing to the same block position or the same merged §<item;cpera:crate> group.",
+            "Logistics Pipe belongs to #cpera:cables, so it links cabinets, terminals, Network Displays, and §<item;cpera:eu_adapter> power in the same way as §<item;cpera:cable>."
+          ]
+        }
+      ]
+    }
+  ]
+}

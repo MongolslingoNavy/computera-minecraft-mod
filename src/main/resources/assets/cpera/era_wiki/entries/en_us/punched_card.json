@@ -1,0 +1,76 @@
+{
+  "id": "punched_card",
+  "category": "storage_media",
+  "order": 50,
+  "title": "Programmed Card",
+  "summary": "Single-script punched card encoded on a Card Punch for offline backup, sharing, and repeatable cabinet deployment.",
+  "icon": "cpera:punched_card",
+  "tags": [
+    "cpera",
+    "punched_card",
+    "programmed_card",
+    "backup"
+  ],
+  "item_bindings": [
+    "cpera:punched_card"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "A §<item;cpera:punched_card> is produced by encoding a §<item;cpera:blank_card> on a §<item;cpera:punch_machine>. Each card holds 1 script file for archival storage or sharing programs across clusters and players."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:punched_card"
+            ],
+            [
+              "File limit",
+              "1 script file"
+            ],
+            [
+              "Max file size",
+              "16,384 bytes (file name up to 64 chars)"
+            ],
+            [
+              "Import wear",
+              "Not consumed on load (reusable)"
+            ],
+            [
+              "Max stack size",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:punched_card",
+          "title": "Programmed Card recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Loading scripts from a card",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click a §<item;cpera:punch_machine> adjacent to a cluster terminal while holding the card to save its script into the primary cabinet without consuming the card.",
+            "Because Programmed Card belongs to #cpera:program_storage, holding it in your main hand also lets you run drive and import <file> at any terminal."
+          ]
+        }
+      ]
+    }
+  ]
+}

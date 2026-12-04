@@ -1,0 +1,10 @@
+{
+  "id": "logistics_display",
+  "parent": "",
+  "order": 40,
+  "icon": "cpera:logistics_port",
+  "title": {
+    "zh_cn": "网络物流与显示屏",
+    "en_us": "Network logistics and displays"
+  }
+}

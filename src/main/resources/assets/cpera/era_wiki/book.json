@@ -9,8 +9,8 @@
     "en_us": "Computera"
   },
   "subtitle": {
-    "zh_cn": "算力集群与 Python 脚本编程，网络物流及机电纪元联动指南",
-    "en_us": "Compute clusters, Python scripting, network logistics, and Machinera power"
+    "zh_cn": "计算机集群与 Python 脚本自动化参考手册",
+    "en_us": "Reference manual for computer clusters, Python scripting, and network logistics"
   },
-  "landing_entry": "cpera:cluster"
+  "landing_entry": "cpera:cluster_architecture"
 }

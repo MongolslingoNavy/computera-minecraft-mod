@@ -1,0 +1,86 @@
+{
+  "id": "eu_adapter",
+  "category": "cluster_hardware",
+  "order": 50,
+  "title": "EU 适配器",
+  "summary": "电力转换方块，接收机电纪元低压 EU 并按 1 EU = 4 FE 向机柜或线缆集群供电。",
+  "icon": "cpera:eu_adapter",
+  "tags": [
+    "cpera",
+    "eu_adapter",
+    "mhera",
+    "eu",
+    "fe",
+    "power",
+    "EU适配器",
+    "供电",
+    "机电纪元"
+  ],
+  "item_bindings": [
+    "cpera:eu_adapter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:eu_adapter> 用于将机电纪元（§<link;mhera:getting_started#overview;机电纪元入门>）电网输出的 EU 转换为 FE 并供给集群机柜。未安装机电纪元时，该方块仍可正常合成并作为独立的 100,000 FE 储能缓存块使用。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "方块 ID",
+              "cpera:eu_adapter"
+            ],
+            [
+              "能量换算比例",
+              "1 EU = 4 FE（满缓存时停止从电网抽电）"
+            ],
+            [
+              "EU 输入等级",
+              "LV 低压（单包上限 32 EU，每 tick 1 包）"
+            ],
+            [
+              "内部储能缓存",
+              "25,000 EU（折合 100,000 FE）"
+            ],
+            [
+              "主动推送速率",
+              "最高 1,000 FE/t（向相邻目标及同集群机柜输出）"
+            ],
+            [
+              "FE 接口充放上限",
+              "10,000 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:eu_adapter",
+          "title": "EU 适配器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "wiring",
+      "title": "接线方式与状态查询",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "接入中压或更高电压电网前，需先通过 §<link;mhera:lv_transformer#overview;低压变压器> 降压至 32 EU/t 等级后再连入 EU 适配器。",
+            "输出端可直接贴靠 §<item;cpera:cabinet>，也可紧贴 §<item;cpera:cable> 或 §<item;cpera:logistics_pipe> 向同一集群内的全部机柜分发电力（单台适配器最高 1,000 FE/t，不会向相邻的其他 EU 适配器倒灌）。",
+            "空手右键方块可在聊天栏查看当前缓存的 FE 数值及机电纪元电网连接状态；潜行右键扳手拆卸会保留内部已存电量。"
+          ]
+        }
+      ]
+    }
+  ]
+}

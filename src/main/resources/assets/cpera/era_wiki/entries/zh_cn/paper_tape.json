@@ -1,0 +1,78 @@
+{
+  "id": "paper_tape",
+  "category": "storage_media",
+  "order": 60,
+  "title": "纸带",
+  "summary": "电传打字机终端专用的打印卷材耗材，每卷提供 8,192 行输出额度。",
+  "icon": "cpera:paper_tape",
+  "tags": [
+    "cpera",
+    "paper_tape",
+    "tape",
+    "teletype",
+    "纸带",
+    "电传打字机"
+  ],
+  "item_bindings": [
+    "cpera:paper_tape"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "物品定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:paper_tape> 由 3 张纸与 1 个粘液球无序合成，专供无电运行的 §<item;cpera:terminal_teletype> 装填打印行数。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:paper_tape"
+            ],
+            [
+              "单次合成产出",
+              "4 卷纸带"
+            ],
+            [
+              "单卷可用行数",
+              "8,192 行"
+            ],
+            [
+              "最大堆叠数",
+              "64"
+            ],
+            [
+              "适用设备",
+              "电传打字机终端（cpera:terminal_teletype）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:paper_tape",
+          "title": "纸带合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "装填与消耗说明",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手持纸带右键 §<item;cpera:terminal_teletype> 即可装入，每消耗 1 卷纸带增加 8,192 行余量，可多次右键叠加。",
+            "终端仅在命令行回显或脚本调用 print 与 log 实际输出文本行时按行扣减余量；扳手潜行拆卸终端会完整保留剩余行数。"
+          ]
+        }
+      ]
+    }
+  ]
+}

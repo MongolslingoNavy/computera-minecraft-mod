@@ -1,0 +1,73 @@
+{
+  "id": "blank_card",
+  "category": "storage_media",
+  "order": 40,
+  "title": "空白打孔卡",
+  "summary": "由纸与红石粉合成的未编码卡片耗材，配合打孔机将单个脚本录制成程序打孔卡。",
+  "icon": "cpera:blank_card",
+  "tags": [
+    "cpera",
+    "blank_card",
+    "card",
+    "空白打孔卡",
+    "打孔卡"
+  ],
+  "item_bindings": [
+    "cpera:blank_card"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "物品定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:blank_card> 是供 §<item;cpera:punch_machine> 使用的基础纸质卡片耗材，用于将终端中已编辑好的脚本固化为单文件 §<item;cpera:punched_card>。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:blank_card"
+            ],
+            [
+              "单次合成产出",
+              "4 张空白打孔卡"
+            ],
+            [
+              "最大堆叠数",
+              "64"
+            ],
+            [
+              "配套设备",
+              "打孔机（cpera:punch_machine）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:blank_card",
+          "title": "空白打孔卡合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "写入使用方法",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "确保 §<item;cpera:punch_machine> 紧贴一台已打开并保存过脚本文件的终端。",
+            "手持空白打孔卡右键打孔机，生存模式下会消耗 1 张空白卡并返还 1 张写有该脚本的 §<item;cpera:punched_card>（若主手整叠多张，新生成的程序打孔卡会放入背包或掉落在脚下）。"
+          ]
+        }
+      ]
+    }
+  ]
+}

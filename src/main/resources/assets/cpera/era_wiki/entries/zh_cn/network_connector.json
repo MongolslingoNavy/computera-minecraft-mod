@@ -1,0 +1,80 @@
+{
+  "id": "network_connector",
+  "category": "logistics_display",
+  "order": 30,
+  "title": "网络连接器",
+  "summary": "手持无线配对工具，无需铺设线缆即可将最多 64 个同维度容器绑定至计算机机柜。",
+  "icon": "cpera:network_connector",
+  "tags": [
+    "cpera",
+    "network_connector",
+    "wireless",
+    "hub",
+    "网络连接器",
+    "无线",
+    "远端容器"
+  ],
+  "item_bindings": [
+    "cpera:network_connector"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "工具定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:network_connector> 是手持式无线配对工具。通过记录目标 §<item;cpera:cabinet> 的坐标与维度，可将远处的箱子、集装箱或机器特定朝向的物品槽位直接挂载进集群。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:network_connector"
+            ],
+            [
+              "单台机柜绑定上限",
+              "最多 64 个无线容器"
+            ],
+            [
+              "跨维度限制",
+              "主节点机柜与目标容器必须处于同一维度"
+            ],
+            [
+              "接触面记录",
+              "按右键点击的方块朝向绑定对应侧面的物品槽位"
+            ],
+            [
+              "最大堆叠数",
+              "1（耐久无损耗）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:network_connector",
+          "title": "网络连接器合成配方"
+        }
+      ]
+    },
+    {
+      "id": "binding",
+      "title": "配对与解绑步骤",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "先手持网络连接器右键一台已加载的 §<item;cpera:cabinet>，将其设为主节点机柜。",
+            "随后在同一维度内右键任意物品容器（如箱子或机器的输入输出面）完成绑定，绑定后的容器在脚本与物流页中以 <方块名>_wireless_<序号> 命名显示。",
+            "对已绑定的容器手持连接器执行潜行右键即可解绑；目标容器被拆除后，区块加载时会自动清理失效记录。"
+          ]
+        }
+      ]
+    }
+  ]
+}

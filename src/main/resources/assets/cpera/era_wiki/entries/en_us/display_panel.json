@@ -1,0 +1,82 @@
+{
+  "id": "display_panel",
+  "category": "logistics_display",
+  "order": 50,
+  "title": "Network Display",
+  "summary": "Wall-mounted telemetry panel that merges same-facing rectangles up to 512 panels and refreshes cluster stats every 3 seconds.",
+  "icon": "cpera:display_panel",
+  "tags": [
+    "cpera",
+    "display_panel",
+    "display",
+    "screen",
+    "wall"
+  ],
+  "item_bindings": [
+    "cpera:display_panel"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:display_panel> mounts on sturdy horizontal block faces. Adjacent panels facing the same direction that form a filled rectangle merge into one shared display wall; touching any single panel in the wall to a cabinet, cable, or pipe links the whole wall to that cluster."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:display_panel"
+            ],
+            [
+              "Craft output",
+              "4 Network Displays"
+            ],
+            [
+              "Max merged wall",
+              "Up to 512 panels in a complete same-facing rectangle"
+            ],
+            [
+              "Refresh interval",
+              "Every 60 ticks (3 seconds)"
+            ],
+            [
+              "Display modes",
+              "Overview, Items (top 64), and Chests (up to 64)"
+            ],
+            [
+              "Power draw",
+              "0 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:display_panel",
+          "title": "Network Display recipe"
+        }
+      ]
+    },
+    {
+      "id": "modes_and_controls",
+      "title": "Display modes and interaction",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Switch each wall's mode in CRT Terminal under Screens: Overview shows total items and kinds, containers and active machines, cabinets and terminals, thread load, and stored FE; Items lists top stacks by count; Chests lists container names, item totals, and run, full, or idle state.",
+            "Right-click a linked wall empty-handed to open a session on the nearest cluster terminal (preferring CRT), or sneak-right-click to inspect the wall's read-only status screen.",
+            "Right-click with a wrench to rotate the panel across valid support faces; sneak-right-clicking with a wrench preserves the saved display mode."
+          ]
+        }
+      ]
+    }
+  ]
+}

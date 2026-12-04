@@ -1,0 +1,74 @@
+{
+  "id": "logistics_port",
+  "category": "logistics_display",
+  "order": 10,
+  "title": "Logistics Port",
+  "summary": "Container interface block that indexes adjacent inventories on the cluster and defines source or filtered destination roles.",
+  "icon": "cpera:logistics_port",
+  "tags": [
+    "cpera",
+    "logistics_port",
+    "port",
+    "filter",
+    "logistics"
+  ],
+  "item_bindings": [
+    "cpera:logistics_port"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Attach a §<item;cpera:logistics_port> to any chest, Crate, or machine inventory and connect it to a cluster. It exposes adjacent containers to network commands (count, find, store, and take) and sets source or destination routing for §<item;cpera:logistics_pipe> transfers."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:logistics_port"
+            ],
+            [
+              "Unfiltered role",
+              "Source port (supplies items matching destination filters)"
+            ],
+            [
+              "Filtered role",
+              "Destination port (accepts an exact item ID or #tag)"
+            ],
+            [
+              "Power draw",
+              "0 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:logistics_port",
+          "title": "Logistics Port recipe"
+        }
+      ]
+    },
+    {
+      "id": "filtering",
+      "title": "Assigning item and tag filters",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click the port with any non-wrench item to set an exact item ID filter. Right-click empty-handed to check the active filter, or sneak-right-click empty-handed to clear it back to source mode.",
+            "To filter by item tag (such as #c:ingots/iron), run ports in a terminal to find the port number and run portfilter <port#> #c:ingots/iron (or clear).",
+            "Wrench clicks never overwrite the port filter, and dismantling with a wrench on sneak-right-click preserves the configured filter."
+          ]
+        }
+      ]
+    }
+  ]
+}

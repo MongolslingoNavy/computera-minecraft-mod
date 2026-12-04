@@ -1,0 +1,79 @@
+{
+  "id": "crate",
+  "category": "logistics_display",
+  "order": 40,
+  "title": "集装箱",
+  "summary": "单块提供 27 格存储槽位，面贴相邻放置时最多 64 块自动合并为 1,728 格的单一翻页容器。",
+  "icon": "cpera:crate",
+  "tags": [
+    "cpera",
+    "crate",
+    "storage",
+    "chest",
+    "集装箱",
+    "模块化容器",
+    "仓储"
+  ],
+  "item_bindings": [
+    "cpera:crate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:crate> 是专为集群仓储设计的模块化存储方块。单个集装箱拥有与原版木箱相同的 27 个槽位；多个集装箱六面紧贴放置时，会按坐标顺序实时拼接为一个共享大容器。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "方块 ID",
+              "cpera:crate"
+            ],
+            [
+              "单块容量",
+              "27 格"
+            ],
+            [
+              "最大合并规模",
+              "64 块集装箱（共 1,728 格，禁止紧贴放置第 65 块）"
+            ],
+            [
+              "界面每页显示",
+              "54 格（超出后通过翻页按钮切换）"
+            ],
+            [
+              "最大堆叠数",
+              "64"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:crate",
+          "title": "集装箱合成配方"
+        }
+      ]
+    },
+    {
+      "id": "merging",
+      "title": "动态合并、拆分与网络接入",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "整组集装箱只需在任意一块表面贴装 1 个 §<item;cpera:logistics_port>、紧贴 1 节线缆或用 §<item;cpera:network_connector> 绑定一次，全组 1,728 格在 CRT 物流页与脚本中均作为同一个容器访问。",
+            "每个集装箱方块各自独立持久化自身的 27 格物品：挖掉其中一块只会掉落该方块自己的物品，剩余相邻方块立即重新分组，断开成两堆则各自保留原有库存。"
+          ]
+        }
+      ]
+    }
+  ]
+}

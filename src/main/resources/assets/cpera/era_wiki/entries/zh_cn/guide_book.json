@@ -1,0 +1,75 @@
+{
+  "id": "guide_book",
+  "category": "materials",
+  "order": 20,
+  "title": "计算纪元手册",
+  "summary": "由铁锭与纸无序合成的 11 页便携速查手册，未安装百科纪元时亦可独立翻阅。",
+  "icon": "cpera:guide_book",
+  "tags": [
+    "cpera",
+    "guide_book",
+    "manual",
+    "book",
+    "计算纪元手册",
+    "手册",
+    "指南"
+  ],
+  "item_bindings": [
+    "cpera:guide_book"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "物品定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:guide_book> 是计算纪元内置的独立阅读手册，共收录 11 页入门摘要，涵盖机柜组网与终端命令，介绍 Python 子集语法和设备接口，并说明物流端口、集装箱及显示屏操作。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:guide_book"
+            ],
+            [
+              "内置页数",
+              "11 页"
+            ],
+            [
+              "通用物品标签",
+              "#c:books"
+            ],
+            [
+              "最大堆叠数",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:guide_book",
+          "title": "计算纪元手册合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "阅读方式与百科纪元配合",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手持《计算纪元手册》右键即可打开翻页阅读界面，适合在仅安装计算纪元的独立环境下查阅命令与接口速记。",
+            "同时安装百科纪元时，也可使用 §<item;wikiera:era_handbook> 或按 §<key;key.wikiera.open_wiki> 检索本模组全部 23 种物品的详细参数与实时合成配方。"
+          ]
+        }
+      ]
+    }
+  ]
+}

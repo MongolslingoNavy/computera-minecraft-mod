@@ -1,0 +1,83 @@
+{
+  "id": "eu_adapter",
+  "category": "cluster_hardware",
+  "order": 50,
+  "title": "EU Adapter",
+  "summary": "Power converter that draws Machinera LV EU at 1 EU = 4 FE and feeds adjacent Computer Cabinets or cable clusters.",
+  "icon": "cpera:eu_adapter",
+  "tags": [
+    "cpera",
+    "eu_adapter",
+    "mhera",
+    "eu",
+    "fe",
+    "power"
+  ],
+  "item_bindings": [
+    "cpera:eu_adapter"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:eu_adapter> converts EU from a Machinera (§<link;mhera:getting_started#overview;Machinera getting started>) power grid into Forge Energy for Computera clusters. When Machinera is not installed, the block can still be crafted and placed as a standalone 100,000 FE energy buffer."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:eu_adapter"
+            ],
+            [
+              "Conversion ratio",
+              "1 EU = 4 FE (stops drawing EU when full)"
+            ],
+            [
+              "EU input tier",
+              "LV (32 EU packet limit, 1 packet/t)"
+            ],
+            [
+              "Internal buffer",
+              "25,000 EU (100,000 FE)"
+            ],
+            [
+              "Active FE push rate",
+              "Up to 1,000 FE/t to neighbors and cluster cabinets"
+            ],
+            [
+              "FE capability I/O",
+              "10,000 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:eu_adapter",
+          "title": "EU Adapter recipe"
+        }
+      ]
+    },
+    {
+      "id": "wiring",
+      "title": "Grid wiring and inspection",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Step higher-tier Machinera lines down through an §<link;mhera:lv_transformer#overview;LV Transformer> so packets stay within the 32 EU LV limit.",
+            "Place the adapter directly against a §<item;cpera:cabinet> or adjacent to a §<item;cpera:cable> or §<item;cpera:logistics_pipe> to push up to 1,000 FE/t across all cabinets in that cluster (adapters skip other EU Adapters to prevent loops).",
+            "Right-click empty-handed to check stored FE and Machinera grid connection state; sneak-right-clicking with a wrench preserves buffered energy."
+          ]
+        }
+      ]
+    }
+  ]
+}

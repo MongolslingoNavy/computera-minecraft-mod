@@ -1,0 +1,10 @@
+{
+  "id": "compute_cards",
+  "parent": "cluster_hardware",
+  "order": 10,
+  "icon": "cpera:compute_card_3",
+  "title": {
+    "zh_cn": "计算卡",
+    "en_us": "Compute cards"
+  }
+}

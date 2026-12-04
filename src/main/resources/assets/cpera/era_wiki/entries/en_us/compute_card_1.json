@@ -1,0 +1,82 @@
+{
+  "id": "compute_card_1",
+  "category": "compute_cards",
+  "order": 10,
+  "title": "Compute Card I",
+  "summary": "Tier I compute module for Computer Cabinets providing 2 threads per card and 16 threads per full cabinet.",
+  "icon": "cpera:compute_card_1",
+  "tags": [
+    "cpera",
+    "compute_card_1",
+    "compute_card",
+    "threads",
+    "tier_1"
+  ],
+  "item_bindings": [
+    "cpera:compute_card_1"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:compute_card_1> is a Tier I processor card for the §<item;cpera:cabinet>, crafted from Copper Wire, Nether Quartz, Redstone Dust, and Paper. Provides 2 threads per card, enough to attach 1 terminal and run 1 script concurrently on a starter cabinet."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:compute_card_1"
+            ],
+            [
+              "Card tier",
+              "Tier I (1)"
+            ],
+            [
+              "Threads per card",
+              "2 threads"
+            ],
+            [
+              "Full cabinet (8 cards)",
+              "16 threads"
+            ],
+            [
+              "32-cabinet cluster total",
+              "512 threads"
+            ],
+            [
+              "Max stack size",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:compute_card_1",
+          "title": "Compute Card I recipe"
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "Installation and upgrade path",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click a §<item;cpera:cabinet> while holding the card to insert it into the first free slot, or manage cards inside the cabinet GUI. Sneak-right-click empty-handed to pop the last card.",
+            "Each attached terminal reserves 1 thread and uses 1 more thread while executing a script. Removing cards below active demand prevents extra terminals from opening new sessions.",
+            "Can be upgraded further into §<item;cpera:compute_card_2> on a crafting table."
+          ]
+        }
+      ]
+    }
+  ]
+}

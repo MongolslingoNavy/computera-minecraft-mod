@@ -1,0 +1,78 @@
+{
+  "id": "network_connector",
+  "category": "logistics_display",
+  "order": 30,
+  "title": "Network Connector",
+  "summary": "Handheld pairing tool that binds up to 64 same-dimension item containers wirelessly to a Computer Cabinet.",
+  "icon": "cpera:network_connector",
+  "tags": [
+    "cpera",
+    "network_connector",
+    "wireless",
+    "connector",
+    "hub"
+  ],
+  "item_bindings": [
+    "cpera:network_connector"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:network_connector> pairs remote item containers to a §<item;cpera:cabinet> without running physical cables, recording the clicked block face so sided machine inventories remain accessible."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:network_connector"
+            ],
+            [
+              "Wireless limit",
+              "Up to 64 containers per Computer Cabinet"
+            ],
+            [
+              "Dimension rule",
+              "Hub cabinet and target container must share the same dimension"
+            ],
+            [
+              "Sided access",
+              "Stores the clicked block face when exposing item slots"
+            ],
+            [
+              "Max stack size",
+              "1 (no durability wear)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:network_connector",
+          "title": "Network Connector recipe"
+        }
+      ]
+    },
+    {
+      "id": "binding",
+      "title": "Pairing and unlinking containers",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click a loaded §<item;cpera:cabinet> first to store it on the connector as the hub.",
+            "Right-click the desired face of an item container in the same dimension to link it; wireless containers appear in devices and CRT Logistics as <block>_wireless_<n>.",
+            "Sneak-right-click a linked container with the connector to unlink it. Removed containers are pruned automatically when their chunk is loaded."
+          ]
+        }
+      ]
+    }
+  ]
+}

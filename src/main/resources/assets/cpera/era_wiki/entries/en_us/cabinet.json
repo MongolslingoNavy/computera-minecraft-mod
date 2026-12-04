@@ -1,0 +1,91 @@
+{
+  "id": "cabinet",
+  "category": "cluster_hardware",
+  "order": 10,
+  "title": "Computer Cabinet",
+  "summary": "Core cluster host with 8 Compute Card slots, 2 Hard Drive bays, 64 internal script slots, and a 1,000,000 FE buffer.",
+  "icon": "cpera:cabinet",
+  "tags": [
+    "cpera",
+    "cabinet",
+    "computer",
+    "fe",
+    "rack"
+  ],
+  "item_bindings": [
+    "cpera:cabinet"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:cabinet> is the required host block of every Computera cluster. It holds Compute Cards and Hard Drives, stores internal scripts, container aliases, wireless container bindings, and periodic automation rules, and buffers FE power for §<item;cpera:terminal_crt> consoles."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:cabinet"
+            ],
+            [
+              "Compute Card slots",
+              "8 slots (up to 256 threads per cabinet)"
+            ],
+            [
+              "Hard Drive bays",
+              "2 bays (mounted as hd1: and hd2:)"
+            ],
+            [
+              "Internal file storage",
+              "Up to 64 files (max 16,384 bytes per file)"
+            ],
+            [
+              "FE buffer",
+              "1,000,000 FE (10,000 FE/t max input and output)"
+            ],
+            [
+              "Wireless bindings",
+              "Up to 64 same-dimension containers per cabinet"
+            ],
+            [
+              "Aliases and groups",
+              "Up to 256 aliases (32 chars) and 256 groups (16 chars)"
+            ],
+            [
+              "Cluster limit",
+              "Up to 32 cabinets per cluster"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:cabinet",
+          "title": "Computer Cabinet recipe"
+        }
+      ]
+    },
+    {
+      "id": "interaction",
+      "title": "Slot interaction and automation rules",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click empty-handed to open the cabinet slot screen, or right-click while holding a Compute Card or §<item;cpera:hard_drive> to insert it into the first open slot.",
+            "Sneak-right-click empty-handed to pop out the last installed Compute Card.",
+            "Periodic Move rules created in the CRT Terminal Automation screen run directly on the cabinet every configured tick interval, transferring up to 64 matching items per cycle without using a script thread.",
+            "Breaking the block drops installed cards and drives. Dismantling with a wrench on sneak-right-click also preserves stored FE, internal files, wireless bindings, and automation rules on the dropped block item."
+          ]
+        }
+      ]
+    }
+  ]
+}

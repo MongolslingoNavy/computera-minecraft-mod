@@ -1,0 +1,99 @@
+{
+  "id": "punch_machine",
+  "category": "storage_media",
+  "order": 30,
+  "title": "Card Punch",
+  "summary": "Unpowered peripheral placed next to a terminal to punch the open script onto a Blank Punched Card or load a Programmed Card back.",
+  "icon": "cpera:punch_machine",
+  "tags": [
+    "cpera",
+    "punch_machine",
+    "card_punch",
+    "punched_card"
+  ],
+  "item_bindings": [
+    "cpera:punch_machine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:punch_machine> is an unpowered card reader and writer. When placed face-adjacent to a §<item;cpera:terminal_crt> or §<item;cpera:terminal_teletype>, it encodes the terminal's active script onto a card or loads a punched program into the cluster's primary cabinet."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:punch_machine"
+            ],
+            [
+              "Placement rule",
+              "Must touch a CRT or Teletype Terminal on one of 6 faces"
+            ],
+            [
+              "Power draw",
+              "0 FE/t"
+            ],
+            [
+              "Punching input / output",
+              "Consumes 1 Blank Punched Card to produce 1 Programmed Card"
+            ],
+            [
+              "Max encoded script",
+              "16,384 bytes (strips hd1:/hd2: prefixes automatically)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:punch_machine",
+          "title": "Card Punch recipe"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "cpera:punch_machine",
+          "machine_name": "Card Punch encoding",
+          "inputs": [
+            {
+              "item": "cpera:blank_card",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "cpera:punched_card",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 0,
+          "duration_ticks": 0,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "arrow"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Punching and loading cards",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Open and save the target script in the adjacent terminal first, then right-click the Card Punch while holding a §<item;cpera:blank_card> to convert 1 blank card into a §<item;cpera:punched_card>.",
+            "Right-click a Card Punch next to a connected terminal while holding a §<item;cpera:punched_card> to copy its script into the primary cabinet without consuming the card.",
+            "Right-click empty-handed for usage instructions; HUD probes (Jade, WTHIT, or TOP) show which open terminal file is queued for punching."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,80 @@
+{
+  "id": "hard_drive",
+  "category": "storage_media",
+  "order": 10,
+  "title": "硬盘",
+  "summary": "可装入计算机机柜 hd1:/hd2: 插槽或主手读写的移动存储介质，单盘最多保存 16 个脚本文件。",
+  "icon": "cpera:hard_drive",
+  "tags": [
+    "cpera",
+    "hard_drive",
+    "hd1",
+    "hd2",
+    "storage",
+    "硬盘",
+    "存储"
+  ],
+  "item_bindings": [
+    "cpera:hard_drive"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "介质定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:hard_drive> 是计算纪元容量最大的可移动程序存储介质，既可插入 §<item;cpera:cabinet> 的两个专用硬盘槽长期挂载，也可拿在主手通过终端命令导入导出脚本。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:hard_drive"
+            ],
+            [
+              "文件数量上限",
+              "16 个脚本文件"
+            ],
+            [
+              "单文件体积上限",
+              "16,384 字节（文件名最长 64 字符）"
+            ],
+            [
+              "机柜挂载前缀",
+              "1 号槽为 hd1:，2 号槽为 hd2:"
+            ],
+            [
+              "最大堆叠数",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:hard_drive",
+          "title": "硬盘合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "机柜挂载与主手传输",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手持硬盘右键 §<item;cpera:cabinet> 或放入机柜界面右侧槽位后，可在终端直接执行 edit hd1:main.py 与 run hd1:main.py，也可执行 cat 或 rm 管理盘上文件。",
+            "将硬盘拿在玩家主手时，可在终端输入 drive 查看盘内文件清单，用 export <文件名> 将主机柜文件拷入硬盘，或用 import <文件名> 将盘内文件拷回当前主机柜。",
+            "程序内容保存在硬盘物品组件中，拆机或跨维度携带不会丢失数据。"
+          ]
+        }
+      ]
+    }
+  ]
+}

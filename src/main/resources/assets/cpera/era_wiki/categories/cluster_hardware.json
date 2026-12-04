@@ -1,0 +1,10 @@
+{
+  "id": "cluster_hardware",
+  "parent": "",
+  "order": 20,
+  "icon": "cpera:cabinet",
+  "title": {
+    "zh_cn": "机柜、终端与供电",
+    "en_us": "Cabinets, terminals, and power"
+  }
+}

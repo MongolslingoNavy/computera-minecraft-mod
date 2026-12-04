@@ -1,0 +1,84 @@
+{
+  "id": "terminal_crt",
+  "category": "cluster_hardware",
+  "order": 30,
+  "title": "CRT Terminal",
+  "summary": "Graphical cluster workstation drawing 3 FE/t while active, with script editing, visual logistics, automation rules, and display controls.",
+  "icon": "cpera:terminal_crt",
+  "tags": [
+    "cpera",
+    "terminal_crt",
+    "crt",
+    "terminal",
+    "logistics",
+    "automation"
+  ],
+  "item_bindings": [
+    "cpera:terminal_crt"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:terminal_crt> is the graphical operator console for a Computera cluster. Multiple players can view the same terminal session at once while sharing 1 terminal thread and output feed, switching between script management, network logistics, periodic automation rules, display wall settings, and the Text command console."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:terminal_crt"
+            ],
+            [
+              "Active power draw",
+              "3 FE/t from the primary cabinet while viewed or running a script"
+            ],
+            [
+              "Idle power draw",
+              "0 FE/t when closed with no script running"
+            ],
+            [
+              "Thread usage",
+              "1 base thread + 1 thread while running a script"
+            ],
+            [
+              "Remote native GUI reach",
+              "Within 8 blocks of the terminal or clicked Network Display"
+            ],
+            [
+              "Output scrollback",
+              "200 lines"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:terminal_crt",
+          "title": "CRT Terminal recipe"
+        }
+      ]
+    },
+    {
+      "id": "screens",
+      "title": "Interface tabs and power loss behavior",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "The Programs view lists scripts on the primary cabinet and hd1:/hd2: drives so you can create, edit, run, stop, or delete files, while clicking Text switches to the CLI prompt.",
+            "The Logistics view browses network containers in 54-slot pages, transfers full or half stacks, splits stacks evenly across ticked tabs in Distribute mode, sends fixed counts per chest in Give mode, assigns aliases and groups, and opens vanilla or Computera block GUIs within 8 blocks via Native.",
+            "The Automation and Screens buttons schedule recurring cross-container Move rules by tick interval and assign Overview, Items, or Chests mode to each §<item;cpera:display_panel> wall.",
+            "If the primary cabinet drops below 3 FE, any running script halts immediately and stays stopped until started again after power returns."
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "id": "overview",
+  "parent": "",
+  "order": 10,
+  "icon": "cpera:guide_book",
+  "title": {
+    "zh_cn": "系统架构与脚本语法",
+    "en_us": "Architecture and scripting"
+  }
+}

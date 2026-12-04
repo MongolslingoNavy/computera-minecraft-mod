@@ -1,0 +1,79 @@
+{
+  "id": "hard_drive",
+  "category": "storage_media",
+  "order": 10,
+  "title": "Hard Drive",
+  "summary": "Removable program storage drive holding up to 16 scripts, mountable in cabinet bays hd1:/hd2: or accessed from the main hand.",
+  "icon": "cpera:hard_drive",
+  "tags": [
+    "cpera",
+    "hard_drive",
+    "hd1",
+    "hd2",
+    "storage",
+    "drive"
+  ],
+  "item_bindings": [
+    "cpera:hard_drive"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:hard_drive> is Computera's highest-capacity removable script medium. It mounts directly inside the two drive bays of a §<item;cpera:cabinet> or transfers files from the player's main hand through terminal commands."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:hard_drive"
+            ],
+            [
+              "File limit",
+              "16 script files"
+            ],
+            [
+              "Max file size",
+              "16,384 bytes (file name up to 64 chars)"
+            ],
+            [
+              "Cabinet bay prefixes",
+              "hd1: (bay 1) and hd2: (bay 2)"
+            ],
+            [
+              "Max stack size",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:hard_drive",
+          "title": "Hard Drive recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Bay mounting and handheld transfer",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click a §<item;cpera:cabinet> with the drive or place it in the cabinet GUI to mount it as hd1: or hd2:, then access files directly with edit hd1:main.py, run hd1:main.py, cat, or rm.",
+            "Hold the drive in your main hand while using a terminal to list stored scripts with drive, copy a cabinet file onto the drive with export <file>, or copy a file into the primary cabinet with import <file>.",
+            "Stored scripts persist on the item stack across removal and travel between dimensions."
+          ]
+        }
+      ]
+    }
+  ]
+}

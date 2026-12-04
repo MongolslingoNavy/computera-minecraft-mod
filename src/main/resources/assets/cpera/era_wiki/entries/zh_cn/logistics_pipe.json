@@ -1,0 +1,84 @@
+{
+  "id": "logistics_pipe",
+  "category": "logistics_display",
+  "order": 20,
+  "title": "物流管道",
+  "summary": "兼具集群组网与自动物品搬运功能的管道方块，每接入 1 节可为整个集群增加每 tick 4 个物品的传输吞吐量。",
+  "icon": "cpera:logistics_pipe",
+  "tags": [
+    "cpera",
+    "logistics_pipe",
+    "pipe",
+    "throughput",
+    "物流管道",
+    "管道",
+    "搬运"
+  ],
+  "item_bindings": [
+    "cpera:logistics_pipe"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:logistics_pipe> 同时承担集群通信连接与端口间自动传物两项职责。集群每 tick 可自动搬运的物品总数取决于并入当前集群的物流管道方块数量。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "方块 ID",
+              "cpera:logistics_pipe"
+            ],
+            [
+              "单次合成产出",
+              "8 节物流管道"
+            ],
+            [
+              "吞吐量加成",
+              "每节管道为整个集群增加 4 物品/tick 搬运配额"
+            ],
+            [
+              "单次单格上限",
+              "每次事务最多提取 64 个同槽位物品（受当 tick 剩余配额限制）"
+            ],
+            [
+              "最大组网路径",
+              "64 格（与数据线缆共用集群图）"
+            ],
+            [
+              "自身能耗",
+              "0 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:logistics_pipe",
+          "title": "物流管道合成配方"
+        }
+      ]
+    },
+    {
+      "id": "routing",
+      "title": "搬运调度与组网规则",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "每 tick 结算时，集群汇总全部未设过滤的 §<item;cpera:logistics_port> 相邻源容器，将其内匹配精确物品 ID 或 #标签的物品转入对应的过滤目标端口。",
+            "同一容器或同一个合并 §<item;cpera:crate> 组不会被当作自身的搬运目标，避免原地循环空转。",
+            "由于物流管道属于 #cpera:cables 标签方块，它与 §<item;cpera:cable> 一样能连通机柜与终端，也能连接显示屏和 §<item;cpera:eu_adapter>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

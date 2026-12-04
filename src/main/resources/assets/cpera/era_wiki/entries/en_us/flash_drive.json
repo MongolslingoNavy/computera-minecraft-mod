@@ -1,0 +1,79 @@
+{
+  "id": "flash_drive",
+  "category": "storage_media",
+  "order": 20,
+  "title": "Flash Module",
+  "summary": "Handheld solid-state medium storing up to 4 scripts for copying code between clusters via export and import.",
+  "icon": "cpera:flash_drive",
+  "tags": [
+    "cpera",
+    "flash_drive",
+    "flash",
+    "export",
+    "import",
+    "storage"
+  ],
+  "item_bindings": [
+    "cpera:flash_drive"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:flash_drive> is a portable script carrier crafted shapelessly from Copper Wire, Redstone Dust, and an Amethyst Shard. It transfers programs through terminal CLI commands while held in the player's main hand without opening a cabinet."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:flash_drive"
+            ],
+            [
+              "File limit",
+              "4 script files"
+            ],
+            [
+              "Max file size",
+              "16,384 bytes (file name up to 64 chars)"
+            ],
+            [
+              "Access method",
+              "Hold in main hand and run drive, export, or import"
+            ],
+            [
+              "Max stack size",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:flash_drive",
+          "title": "Flash Module recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Copying scripts between clusters",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Flash Modules do not fit into §<item;cpera:cabinet> drive bays and must be held in the main hand (offhand items are ignored by terminal drive commands).",
+            "Open a Teletype Terminal or CRT Text console with the module in your main hand, run export audit.py to save a script onto it, then run import audit.py at another cluster to copy it into that primary cabinet.",
+            "Run drive to view stored file names and byte sizes; exporting an existing file name overwrites the previous copy."
+          ]
+        }
+      ]
+    }
+  ]
+}

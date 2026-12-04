@@ -1,0 +1,127 @@
+{
+  "id": "cluster_architecture",
+  "category": "overview",
+  "order": 10,
+  "title": "Cluster architecture",
+  "summary": "Networking rules across 64 blocks of cable, the 32-cabinet limit, thread allocation, and instruction budgets.",
+  "icon": "cpera:cabinet",
+  "tags": [
+    "cpera",
+    "cluster",
+    "architecture",
+    "threads",
+    "cable",
+    "networking"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Cluster networking rules",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Computera hardware runs inside multi-block clusters. §<item;cpera:cabinet> blocks placed face-to-face or joined through §<item;cpera:cable> and §<item;cpera:logistics_pipe> in the same dimension form a single cluster, sharing compute threads and peripheral access with adjacent terminals, §<item;cpera:logistics_port> blocks, and §<item;cpera:display_panel> walls."
+        },
+        {
+          "type": "item_showcase",
+          "title": "Core cluster blocks",
+          "items": [
+            {
+              "item": "cpera:cabinet",
+              "label": "Computer Cabinet",
+              "target": "cpera:cabinet#overview"
+            },
+            {
+              "item": "cpera:cable",
+              "label": "Data Cable",
+              "target": "cpera:cable#overview"
+            },
+            {
+              "item": "cpera:terminal_crt",
+              "label": "CRT Terminal",
+              "target": "cpera:terminal_crt#overview"
+            },
+            {
+              "item": "cpera:terminal_teletype",
+              "label": "Teletype Terminal",
+              "target": "cpera:terminal_teletype#overview"
+            },
+            {
+              "item": "cpera:eu_adapter",
+              "label": "EU Adapter",
+              "target": "cpera:eu_adapter#overview"
+            }
+          ]
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Cluster parameter",
+            "Limit and behavior"
+          ],
+          "rows": [
+            [
+              "Required core block",
+              "At least 1 loaded Computer Cabinet"
+            ],
+            [
+              "Maximum cable path",
+              "64 blocks from the origin block"
+            ],
+            [
+              "Cabinet limit",
+              "Up to 32 Computer Cabinets per cluster"
+            ],
+            [
+              "Primary cabinet",
+              "Loaded cabinet with the lowest packed BlockPos value"
+            ],
+            [
+              "Thread cap",
+              "Up to 8,192 threads (32 cabinets filled with Compute Card V)"
+            ],
+            [
+              "Tick instruction budget",
+              "200,000 bytecode instructions per tick split across running terminals"
+            ]
+          ]
+        }
+      ]
+    },
+    {
+      "id": "threads_and_power",
+      "title": "Thread allocation and power",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "An empty cabinet provides 0 threads until Compute Cards I through V are installed. Total cluster capacity equals the sum of card threads across all loaded cabinets. Every attached terminal reserves 1 thread, and running a script on a terminal uses 1 additional thread until the program stops."
+        },
+        {
+          "type": "bullets",
+          "items": [
+            "The primary cabinet stores internal script files, container aliases, and group tags, and supplies 3 FE/t to each open or running §<item;cpera:terminal_crt>.",
+            "A §<item;cpera:terminal_teletype> draws 0 FE/t and consumes 1 line of §<item;cpera:paper_tape> per printed output line.",
+            "Cabinets accept Forge Energy directly on any face or receive converted Machinera LV power from an §<item;cpera:eu_adapter> placed on the cabinet or cluster cable."
+          ]
+        }
+      ]
+    },
+    {
+      "id": "devices_and_wrench",
+      "title": "Peripheral discovery and wrench support",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Any item container or fluid tank touching a cabinet, Data Cable, Logistics Pipe, terminal, or Logistics Port is indexed on its contacting face under devices (such as chest_1 or tank_fluid_1). Remote item containers can also join a cabinet through a §<item;cpera:network_connector>."
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "Wrench dismantling",
+          "text": "Sneak-right-clicking any Computera block with a tool tagged c:tools/wrench or c:wrenches dismantles it while keeping stored FE, saved scripts, port filters, display modes, and loaded paper tape. Installed Compute Cards and Hard Drives drop as separate items. Right-clicking a §<item;cpera:display_panel> with a wrench rotates its facing."
+        }
+      ]
+    }
+  ]
+}

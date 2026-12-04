@@ -1,0 +1,182 @@
+{
+  "id": "python_scripting",
+  "category": "overview",
+  "order": 20,
+  "title": "Python scripting",
+  "summary": "Bytecode VM syntax, terminal commands, the item-conserving device API, and sample audit.py and compact.py scripts.",
+  "icon": "cpera:terminal_crt",
+  "tags": [
+    "cpera",
+    "python",
+    "script",
+    "vm",
+    "api",
+    "devices",
+    "cli"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "VM syntax and execution limits",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Every terminal compiles programs to a custom bytecode VM running an indentation-based Python subset. The server steps active VMs in batches within the cluster's 200,000-instruction tick budget so scripts never stall the main server thread."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Feature",
+            "Supported syntax and limits"
+          ],
+          "rows": [
+            [
+              "Control flow and functions",
+              "if / elif / else, for / while (with break and continue), def functions (max recursion depth 256)"
+            ],
+            [
+              "Data types",
+              "int, float, bool, str (up to 65,536 chars), list, and string-keyed dict (up to 10,000 entries)"
+            ],
+            [
+              "Built-in functions",
+              "print, log, len, range (up to 10,000 steps), int, float, str, bool, sleep(ms), and time()"
+            ],
+            [
+              "File size limit",
+              "File names up to 64 characters; script source up to 16,384 bytes"
+            ],
+            [
+              "Unsupported syntax",
+              "No import statements, class definitions, try / except blocks, or external libraries"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "Reading dictionary entries",
+          "text": "Dictionaries accept string keys and use bracket indexing. Read slot dictionaries returned by get(slot) with cell[\"id\"] and cell[\"count\"] instead of dot syntax."
+        }
+      ]
+    },
+    {
+      "id": "cli_and_api",
+      "title": "Terminal commands and item-conservation API",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Both the Teletype Terminal and the CRT Terminal's Text mode accept the same command-line commands. Inside scripts, peripherals appear under devices.<name> while cluster-wide queries run on logistics."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Command or method",
+            "Behavior"
+          ],
+          "rows": [
+            [
+              "ls / cat / edit / rm",
+              "List cabinet and hd1:/hd2: drive files, print contents, open the editor, or delete a file"
+            ],
+            [
+              "run <file> / stop",
+              "Compile and start a script (uses 1 thread) or halt the running program"
+            ],
+            [
+              "drive / export / import",
+              "Inspect a main-hand Hard Drive, Flash Module, or Programmed Card and copy files"
+            ],
+            [
+              "devices / ports / portfilter",
+              "List peripheral coordinates, inspect Logistics Ports, or assign an item or #tag filter"
+            ],
+            [
+              "count / find / store / take",
+              "Count or locate items and #tags on the network, or transfer between inventory and ports"
+            ],
+            [
+              "dev.size() / get(i) / id(i) / count(i)",
+              "Read slot or tank count, {id, count} dictionary, registry ID, or stored amount"
+            ],
+            [
+              "dev.has_tag(i, tag) / tags(i)",
+              "Check whether an item slot matches a tag or list all tags on that stack"
+            ],
+            [
+              "dev.move(from, to, n)",
+              "Move up to n items between two slots of the same container, returning the moved count"
+            ],
+            [
+              "logistics.count(spec) / find(spec) / ports()",
+              "Query network totals, slot locations, or port filters by item ID or #tag"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "Item and fluid conservation",
+          "text": "Container and tank devices block put and take with a runtime error so scripts cannot spawn or delete items and fluids. To transfer items between separate containers, connect §<item;cpera:logistics_port> blocks with §<item;cpera:logistics_pipe> or add periodic Move rules in the §<item;cpera:terminal_crt> Automation tab."
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "Sample scripts: audit.py and compact.py",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "Run edit audit.py or edit compact.py in a terminal, press Esc to save, and run the file by name. Replace chest_1 with a device identifier shown by the devices command."
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "title": "audit.py: summarize one container and network iron",
+          "lines": [
+            "box = devices.chest_1",
+            "totals = {}",
+            "for i in range(box.size()):",
+            "    item_id = box.id(i)",
+            "    if item_id != \"\":",
+            "        cnt = box.count(i)",
+            "        if item_id in totals:",
+            "            totals[item_id] = totals[item_id] + cnt",
+            "        else:",
+            "            totals[item_id] = cnt",
+            "log(\"--- Container summary ---\")",
+            "for k in totals:",
+            "    log(k + \": \" + str(totals[k]))",
+            "iron_all = logistics.count(\"minecraft:iron_ingot\")",
+            "log(\"Network iron ingots: \" + str(iron_all))"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "title": "compact.py: pack trailing stacks into earlier empty slots",
+          "lines": [
+            "box = devices.chest_1",
+            "def compact_slots(dev):",
+            "    moved = 0",
+            "    n = dev.size()",
+            "    for src in range(n):",
+            "        cnt = dev.count(src)",
+            "        if cnt > 0:",
+            "            for dst in range(src):",
+            "                if dev.count(dst) == 0:",
+            "                    moved = moved + dev.move(src, dst, cnt)",
+            "                    break",
+            "    return moved",
+            "while True:",
+            "    n_moved = compact_slots(box)",
+            "    if n_moved > 0:",
+            "        log(\"Compacted items: \" + str(n_moved))",
+            "    sleep(1000)"
+          ]
+        }
+      ]
+    }
+  ]
+}

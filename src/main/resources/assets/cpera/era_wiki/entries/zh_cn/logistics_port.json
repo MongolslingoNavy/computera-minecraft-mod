@@ -1,0 +1,76 @@
+{
+  "id": "logistics_port",
+  "category": "logistics_display",
+  "order": 10,
+  "title": "物流端口",
+  "summary": "贴靠容器接入集群的物流收发接口，无过滤时作为物品源，设过滤后作为自动搬运目标。",
+  "icon": "cpera:logistics_port",
+  "tags": [
+    "cpera",
+    "logistics_port",
+    "port",
+    "filter",
+    "物流端口",
+    "端口",
+    "过滤"
+  ],
+  "item_bindings": [
+    "cpera:logistics_port"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:logistics_port> 贴在箱子、集装箱或机器侧面并连入集群后，会将其相邻容器纳入全网库存索引（供 count / find 与 store / take 命令及 CRT 物流页访问），同时定义 §<item;cpera:logistics_pipe> 的源与目标路由角色。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "方块 ID",
+              "cpera:logistics_port"
+            ],
+            [
+              "未设过滤状态",
+              "作为物品源（允许管道从中抽出匹配目标端口的物品）"
+            ],
+            [
+              "已设过滤状态",
+              "作为目标端口（接收精确物品 ID 或 #标签匹配的物品）"
+            ],
+            [
+              "自身能耗",
+              "0 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:logistics_port",
+          "title": "物流端口合成配方"
+        }
+      ]
+    },
+    {
+      "id": "filtering",
+      "title": "手持过滤与标签过滤设置",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手持任意非扳手物品右键物流端口，可将该物品的注册表 ID 设为目标过滤；空手右键查看当前过滤，潜行空手右键清除过滤恢复为物品源。",
+            "需要按通用物品标签分类（如 #c:ingots/iron 或 #c:ores）时，可在终端先执行 ports 查出端口序号，再执行 portfilter <序号> #c:ingots/iron 设置标签过滤（输入 clear 清除）。",
+            "手持扳手点击不会误改过滤条件，使用扳手潜行右键拆卸端口会保留已设定的过滤规则。"
+          ]
+        }
+      ]
+    }
+  ]
+}

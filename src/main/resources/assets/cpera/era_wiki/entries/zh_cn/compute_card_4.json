@@ -1,0 +1,84 @@
+{
+  "id": "compute_card_4",
+  "category": "compute_cards",
+  "order": 40,
+  "title": "计算卡 IV",
+  "summary": "装入计算机机柜的 IV 级算力模块，单卡提供 16 线程，单台满槽 128 线程。",
+  "icon": "cpera:compute_card_4",
+  "tags": [
+    "cpera",
+    "compute_card_4",
+    "compute_card",
+    "threads",
+    "计算卡IV",
+    "计算卡",
+    "线程"
+  ],
+  "item_bindings": [
+    "cpera:compute_card_4"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "模块定位与线程规格",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:compute_card_4> 是装入 §<item;cpera:cabinet> 的 IV 级算力扩展卡，由计算卡 III、下界合金锭与红石块合成。单张由计算卡 III 升级而来并提供 16 个线程，单台机柜装满 8 张共可提供 128 个线程。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:compute_card_4"
+            ],
+            [
+              "算力等级",
+              "IV 级（Tier 4）"
+            ],
+            [
+              "单卡提供线程",
+              "16 线程"
+            ],
+            [
+              "单台机柜装满 8 张",
+              "128 线程"
+            ],
+            [
+              "32 台机柜全部装满",
+              "4,096 线程"
+            ],
+            [
+              "最大堆叠数",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:compute_card_4",
+          "title": "计算卡 IV 合成配方"
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "安装拆卸与升级路线",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手持计算卡直接右键 §<item;cpera:cabinet> 即可插入空槽，也可打开机柜界面手动放入；潜行空手右键机柜可弹出最后一张计算卡。",
+            "每台接入集群的终端固定占用 1 线程，启动脚本期间额外占用 1 线程；拔卡导致可用线程低于终端数时，超出部分的终端将暂时无法建立新会话。",
+            "可在工作台继续升级为 §<item;cpera:compute_card_5>。"
+          ]
+        }
+      ]
+    }
+  ]
+}
