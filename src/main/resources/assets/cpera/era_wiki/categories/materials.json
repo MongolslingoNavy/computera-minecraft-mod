@@ -1,0 +1,10 @@
+{
+  "id": "materials",
+  "parent": "",
+  "order": 50,
+  "icon": "cpera:copper_wire",
+  "title": {
+    "zh_cn": "基础材料与手册",
+    "en_us": "Components and manual"
+  }
+}

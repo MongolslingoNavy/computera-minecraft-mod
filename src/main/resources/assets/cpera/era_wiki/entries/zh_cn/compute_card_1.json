@@ -1,0 +1,84 @@
+{
+  "id": "compute_card_1",
+  "category": "compute_cards",
+  "order": 10,
+  "title": "计算卡 I",
+  "summary": "装入计算机机柜的 I 级算力模块，单卡提供 2 线程，单台满槽 16 线程。",
+  "icon": "cpera:compute_card_1",
+  "tags": [
+    "cpera",
+    "compute_card_1",
+    "compute_card",
+    "threads",
+    "计算卡I",
+    "计算卡",
+    "线程"
+  ],
+  "item_bindings": [
+    "cpera:compute_card_1"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "模块定位与线程规格",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:compute_card_1> 是装入 §<item;cpera:cabinet> 的 I 级算力扩展卡，由铜导线与下界石英，配合红石粉和纸合成。单张提供 2 个线程，刚好满足 1 台终端接入并在后台运行 1 个脚本，适合首台单机柜入门搭建。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:compute_card_1"
+            ],
+            [
+              "算力等级",
+              "I 级（Tier 1）"
+            ],
+            [
+              "单卡提供线程",
+              "2 线程"
+            ],
+            [
+              "单台机柜装满 8 张",
+              "16 线程"
+            ],
+            [
+              "32 台机柜全部装满",
+              "512 线程"
+            ],
+            [
+              "最大堆叠数",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:compute_card_1",
+          "title": "计算卡 I 合成配方"
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "安装拆卸与升级路线",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手持计算卡直接右键 §<item;cpera:cabinet> 即可插入空槽，也可打开机柜界面手动放入；潜行空手右键机柜可弹出最后一张计算卡。",
+            "每台接入集群的终端固定占用 1 线程，启动脚本期间额外占用 1 线程；拔卡导致可用线程低于终端数时，超出部分的终端将暂时无法建立新会话。",
+            "可在工作台继续升级为 §<item;cpera:compute_card_2>。"
+          ]
+        }
+      ]
+    }
+  ]
+}

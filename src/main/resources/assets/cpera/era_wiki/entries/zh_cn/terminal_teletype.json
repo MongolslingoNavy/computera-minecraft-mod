@@ -1,0 +1,84 @@
+{
+  "id": "terminal_teletype",
+  "category": "cluster_hardware",
+  "order": 20,
+  "title": "电传打字机终端",
+  "summary": "无需电力的纯文本命令行终端，依靠装入纸带打印命令回显与脚本日志。",
+  "icon": "cpera:terminal_teletype",
+  "tags": [
+    "cpera",
+    "terminal_teletype",
+    "teletype",
+    "paper_tape",
+    "电传打字机终端",
+    "纸带",
+    "命令行"
+  ],
+  "item_bindings": [
+    "cpera:terminal_teletype"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:terminal_teletype> 是早期无电环境下的集群命令行操作台。它不消耗任何 FE 或 EU 电力，依靠消耗 §<item;cpera:paper_tape> 记录每一行输出，可执行文件编辑、脚本调度与命令行物资存取。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "方块 ID",
+              "cpera:terminal_teletype"
+            ],
+            [
+              "电力消耗",
+              "0 FE/t（无需供电）"
+            ],
+            [
+              "打印耗材",
+              "纸带（每卷补充 8,192 行，每输出 1 行扣 1 行）"
+            ],
+            [
+              "线程占用",
+              "接入占 1 线程，运行脚本时额外占 1 线程"
+            ],
+            [
+              "屏幕历史缓存",
+              "保留最近 200 行输出（单行最长 512 字符）"
+            ],
+            [
+              "有效操作距离",
+              "玩家距终端中心 8 格以内"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:terminal_teletype",
+          "title": "电传打字机终端合成配方"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "装纸操作与缺纸停机规则",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "首次打开终端前，需手持 §<item;cpera:paper_tape> 右键终端装纸，每卷增加 8,192 行可用余量，可连续装入多卷累加。",
+            "使用扳手潜行右键拆卸终端时，内部剩余的纸带行数会保存在掉落物中。",
+            "脚本运行期间若纸带余量归零且继续调用 print 或 log 输出，虚拟机会以 out of paper tape 状态立即停止该脚本；不产生新输出的循环不会扣减纸带。"
+          ]
+        }
+      ]
+    }
+  ]
+}

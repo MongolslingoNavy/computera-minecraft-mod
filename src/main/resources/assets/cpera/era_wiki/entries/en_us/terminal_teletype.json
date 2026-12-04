@@ -1,0 +1,83 @@
+{
+  "id": "terminal_teletype",
+  "category": "cluster_hardware",
+  "order": 20,
+  "title": "Teletype Terminal",
+  "summary": "Unpowered command-line cluster terminal that prints command output and script logs onto Paper Tape.",
+  "icon": "cpera:terminal_teletype",
+  "tags": [
+    "cpera",
+    "terminal_teletype",
+    "teletype",
+    "paper_tape",
+    "terminal",
+    "cli"
+  ],
+  "item_bindings": [
+    "cpera:terminal_teletype"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:terminal_teletype> is a command-line console for operating a Computera cluster without electrical power. It draws 0 FE/t and instead consumes §<item;cpera:paper_tape> whenever commands or scripts print output lines."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:terminal_teletype"
+            ],
+            [
+              "Power draw",
+              "0 FE/t"
+            ],
+            [
+              "Consumable",
+              "Paper Tape (8,192 lines per roll, 1 line used per printed line)"
+            ],
+            [
+              "Thread usage",
+              "1 base thread + 1 thread while running a script"
+            ],
+            [
+              "Output scrollback",
+              "200 lines (clamped to 512 characters per line)"
+            ],
+            [
+              "Interaction range",
+              "Within 8 blocks of the terminal"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:terminal_teletype",
+          "title": "Teletype Terminal recipe"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "Loading paper tape and halt behavior",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click the terminal with §<item;cpera:paper_tape> before opening it. Each roll adds 8,192 lines to the internal counter, and multiple rolls stack.",
+            "Dismantling the terminal with a wrench on sneak-right-click preserves remaining paper tape lines on the dropped block.",
+            "If paper tape runs out while a running script attempts to print a line, the VM halts the script with an out of paper tape message. Silent loops that do not print consume no tape."
+          ]
+        }
+      ]
+    }
+  ]
+}

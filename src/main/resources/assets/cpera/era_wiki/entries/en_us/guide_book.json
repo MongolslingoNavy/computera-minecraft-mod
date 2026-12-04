@@ -1,0 +1,73 @@
+{
+  "id": "guide_book",
+  "category": "materials",
+  "order": 20,
+  "title": "Computera Manual",
+  "summary": "Standalone 11-page pocket reference book crafted from an iron ingot and paper.",
+  "icon": "cpera:guide_book",
+  "tags": [
+    "cpera",
+    "guide_book",
+    "manual",
+    "book",
+    "guide"
+  ],
+  "item_bindings": [
+    "cpera:guide_book"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:guide_book> is Computera's built-in 11-page pocket guide covering cluster rules, terminal commands, Python subset syntax, device methods, Logistics Ports, Crates, and Network Displays."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:guide_book"
+            ],
+            [
+              "Page count",
+              "11 pages"
+            ],
+            [
+              "Item tag",
+              "#c:books"
+            ],
+            [
+              "Max stack size",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:guide_book",
+          "title": "Computera Manual recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Reading the manual",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click while holding the Computera Manual to open its standalone paged reader, available even when Wikiera is not installed.",
+            "When Wikiera is installed, you can also open the §<item;wikiera:era_handbook> or press §<key;key.wikiera.open_wiki> for full-text search, live crafting grids, and per-item specifications."
+          ]
+        }
+      ]
+    }
+  ]
+}

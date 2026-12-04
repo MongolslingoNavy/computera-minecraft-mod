@@ -1,0 +1,78 @@
+{
+  "id": "cable",
+  "category": "cluster_hardware",
+  "order": 40,
+  "title": "Data Cable",
+  "summary": "Six-way cluster bus block that connects cabinets, terminals, ports, and displays up to 64 blocks away.",
+  "icon": "cpera:cable",
+  "tags": [
+    "cpera",
+    "cable",
+    "data_cable",
+    "network",
+    "wiring"
+  ],
+  "item_bindings": [
+    "cpera:cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:cable> connects Computer Cabinets, terminals, Logistics Ports, and Network Displays into one shared cluster. Its shapeless recipe accepts either leather or rubber (including Machinera rubber) under the insulation tag."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:cable"
+            ],
+            [
+              "Craft output",
+              "8 Data Cables"
+            ],
+            [
+              "Insulation tag",
+              "#cpera:cable_insulation (#c:leathers or #c:rubbers)"
+            ],
+            [
+              "Max cluster path",
+              "64 blocks (shared with Logistics Pipes)"
+            ],
+            [
+              "Power draw",
+              "0 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:cable",
+          "title": "Data Cable recipe"
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "Peripheral contact and adapter power routing",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Item containers and fluid tanks touching any face of a Data Cable register automatically in devices and the CRT Logistics screen using that contact side.",
+            "An §<item;cpera:eu_adapter> touching a Data Cable can distribute up to 1,000 FE/t into all cabinets in that cluster; breaking the cable stops delivery immediately.",
+            "Data Cable carries cluster data and EU Adapter power without moving items on its own. Add §<item;cpera:logistics_pipe> blocks to the network when automated port-to-port item transfer is needed."
+          ]
+        }
+      ]
+    }
+  ]
+}

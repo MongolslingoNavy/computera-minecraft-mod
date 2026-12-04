@@ -1,0 +1,84 @@
+{
+  "id": "compute_card_5",
+  "category": "compute_cards",
+  "order": 50,
+  "title": "计算卡 V",
+  "summary": "装入计算机机柜的 V 级算力模块，单卡提供 32 线程，单台满槽 256 线程。",
+  "icon": "cpera:compute_card_5",
+  "tags": [
+    "cpera",
+    "compute_card_5",
+    "compute_card",
+    "threads",
+    "计算卡V",
+    "计算卡",
+    "线程"
+  ],
+  "item_bindings": [
+    "cpera:compute_card_5"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "模块定位与线程规格",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:compute_card_5> 是装入 §<item;cpera:cabinet> 的 V 级算力扩展卡，由计算卡 IV、下界之星与回响碎片合成。最高等级算力模块，单张提供 32 个线程；32 台机柜全部装满 8 张计算卡 V 时正好达到单集群 8,192 线程上限。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:compute_card_5"
+            ],
+            [
+              "算力等级",
+              "V 级（Tier 5）"
+            ],
+            [
+              "单卡提供线程",
+              "32 线程"
+            ],
+            [
+              "单台机柜装满 8 张",
+              "256 线程"
+            ],
+            [
+              "32 台机柜全部装满",
+              "8,192 线程"
+            ],
+            [
+              "最大堆叠数",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:compute_card_5",
+          "title": "计算卡 V 合成配方"
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "安装拆卸与升级路线",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手持计算卡直接右键 §<item;cpera:cabinet> 即可插入空槽，也可打开机柜界面手动放入；潜行空手右键机柜可弹出最后一张计算卡。",
+            "每台接入集群的终端固定占用 1 线程，启动脚本期间额外占用 1 线程；拔卡导致可用线程低于终端数时，超出部分的终端将暂时无法建立新会话。",
+            "已达计算卡最高等级，不可继续向上合成。"
+          ]
+        }
+      ]
+    }
+  ]
+}

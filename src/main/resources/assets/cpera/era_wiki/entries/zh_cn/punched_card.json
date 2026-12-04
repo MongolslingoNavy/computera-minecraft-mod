@@ -1,0 +1,79 @@
+{
+  "id": "punched_card",
+  "category": "storage_media",
+  "order": 50,
+  "title": "程序打孔卡",
+  "summary": "记录单个脚本文件的离线备份卡片，可通过打孔机不消耗卡片地重复导入任意集群主机柜。",
+  "icon": "cpera:punched_card",
+  "tags": [
+    "cpera",
+    "punched_card",
+    "card",
+    "backup",
+    "程序打孔卡",
+    "打孔卡",
+    "备份"
+  ],
+  "item_bindings": [
+    "cpera:punched_card"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "物品定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:punched_card> 由 §<item;cpera:blank_card> 在 §<item;cpera:punch_machine> 上压印生成，固定保存 1 个脚本文件，适合归档常用自动化脚本或在玩家之间分发程序。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:punched_card"
+            ],
+            [
+              "文件数量上限",
+              "1 个脚本文件"
+            ],
+            [
+              "单文件体积上限",
+              "16,384 字节（文件名最长 64 字符）"
+            ],
+            [
+              "导入损耗",
+              "不消耗卡片（可重复读取）"
+            ],
+            [
+              "最大堆叠数",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:punched_card",
+          "title": "程序打孔卡获取方式"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "两种读取与覆盖方式",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "手持程序打孔卡右键紧邻终端的 §<item;cpera:punch_machine>，卡内脚本会直接写入该集群的主机柜，卡片保留在手中。",
+            "由于程序打孔卡同样带有 #cpera:program_storage 标签，将其拿在主手时也可在终端执行 drive 查看卡内文件名，执行 import <文件名> 读入机柜，或在空卡容量内用 export 覆盖单文件。"
+          ]
+        }
+      ]
+    }
+  ]
+}

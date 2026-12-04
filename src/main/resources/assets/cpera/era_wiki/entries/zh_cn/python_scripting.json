@@ -1,0 +1,185 @@
+{
+  "id": "python_scripting",
+  "category": "overview",
+  "order": 20,
+  "title": "Python 脚本与设备接口",
+  "summary": "内置字节码虚拟机的语法范围与命令行指令，以及遵循物品守恒的设备接口和脚本示例。",
+  "icon": "cpera:terminal_crt",
+  "tags": [
+    "cpera",
+    "python",
+    "script",
+    "vm",
+    "api",
+    "devices",
+    "脚本",
+    "编程",
+    "虚拟机",
+    "命令"
+  ],
+  "item_bindings": [],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "虚拟机语法范围与运行限制",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "终端内置独立的字节码编译器与虚拟机，采用缩进分块的 Python 子集语法。代码在服务端按每集群每 tick 共 200,000 条指令的配额分批步进，不会阻塞世界主线程。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "语法类别",
+            "支持内容与配额"
+          ],
+          "rows": [
+            [
+              "控制流与函数",
+              "if / elif / else，for / while（含 break 与 continue），以及 def 函数（最大递归深度 256）"
+            ],
+            [
+              "数据类型与运算",
+              "整数与浮点数，布尔值与字符串（最长 65,536 字符），以及列表和字符串键字典（上限 10,000 项）"
+            ],
+            [
+              "内置函数",
+              "print 与 log，len 与 range（最多 10,000 步），int / float / str / bool，以及 sleep(毫秒) 和 time()"
+            ],
+            [
+              "单文件体积上限",
+              "文件名最长 64 字符，源码最大 16,384 字节"
+            ],
+            [
+              "未开放语法",
+              "不支持 import 与 class 类定义，也不支持 try / except 异常捕获及第三方库"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "info",
+          "title": "字典键值访问写法",
+          "text": "脚本中的字典仅支持字符串键，读取槽位字典时需使用方括号写法 cell[\"id\"] 与 cell[\"count\"]，不能写成属性点号 cell.id。"
+        }
+      ]
+    },
+    {
+      "id": "cli_and_api",
+      "title": "终端命令与物品守恒接口",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "电传打字机终端与 CRT 文本模式共用同一套命令行指令。脚本通过全局对象 devices.<设备名> 读写相邻或无线容器，并通过 logistics 对象统计全网库存。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "命令或接口",
+            "用途说明"
+          ],
+          "rows": [
+            [
+              "ls / cat / edit / rm",
+              "列出主机柜与 hd1:/hd2: 硬盘文件，查看、打开编辑器或删除指定文件"
+            ],
+            [
+              "run <文件> / stop",
+              "编译启动脚本（占用 1 个运行线程）或强制终止当前终端脚本"
+            ],
+            [
+              "drive / export / import",
+              "查看主手所持硬盘、闪存或程序打孔卡，并在主机柜与手持介质间复制文件"
+            ],
+            [
+              "devices / ports / portfilter",
+              "列出已接入设备坐标、查看物流端口编号，或按物品 ID 与 #标签设置端口过滤"
+            ],
+            [
+              "count / find / store / take",
+              "按物品 ID 或 #标签统计全网数量、定位容器槽位，或在玩家背包与端口间存取"
+            ],
+            [
+              "dev.size() / get(i) / id(i) / count(i)",
+              "读取物品容器或流体储罐的槽位数与键值字典，以及注册表 ID 和数量"
+            ],
+            [
+              "dev.has_tag(i, tag) / tags(i)",
+              "判断物品槽位是否匹配指定标签，或返回该槽位物品的全部标签列表"
+            ],
+            [
+              "dev.move(from, to, n)",
+              "在同一物品容器内部将最多 n 个物品从源槽位移至目标槽位，返回实际移动数"
+            ],
+            [
+              "logistics.count(spec) / find(spec) / ports()",
+              "在脚本中查询全网指定物品或 #标签的总量、分布列表与端口状态"
+            ]
+          ]
+        },
+        {
+          "type": "callout",
+          "style": "warning",
+          "title": "物品与流体守恒限制",
+          "text": "为防止脚本凭空生成或销毁物资，容器与储罐上的 put 和 take 方法已禁用，调用时直接抛出运行时错误。跨容器自动搬运请使用 §<item;cpera:logistics_pipe> 搭配 §<item;cpera:logistics_port>，或在 §<item;cpera:terminal_crt> 的自动化页配置定时搬运规则。"
+        }
+      ]
+    },
+    {
+      "id": "examples",
+      "title": "脚本示例：库存盘点与槽位归并",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "在终端输入 edit audit.py 或 edit compact.py 进入编辑器，按 Esc 保存后输入 run audit.py 即可运行。代码中的 chest_1 可替换为 devices 命令列出的实际容器名。"
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "title": "audit.py：盘点单个容器与全网铁锭库存",
+          "lines": [
+            "box = devices.chest_1",
+            "totals = {}",
+            "for i in range(box.size()):",
+            "    item_id = box.id(i)",
+            "    if item_id != \"\":",
+            "        cnt = box.count(i)",
+            "        if item_id in totals:",
+            "            totals[item_id] = totals[item_id] + cnt",
+            "        else:",
+            "            totals[item_id] = cnt",
+            "log(\"--- Container summary ---\")",
+            "for k in totals:",
+            "    log(k + \": \" + str(totals[k]))",
+            "iron_all = logistics.count(\"minecraft:iron_ingot\")",
+            "log(\"Network iron ingots: \" + str(iron_all))"
+          ]
+        },
+        {
+          "type": "code",
+          "language": "python",
+          "title": "compact.py：定时将后部槽位物品向前归并",
+          "lines": [
+            "box = devices.chest_1",
+            "def compact_slots(dev):",
+            "    moved = 0",
+            "    n = dev.size()",
+            "    for src in range(n):",
+            "        cnt = dev.count(src)",
+            "        if cnt > 0:",
+            "            for dst in range(src):",
+            "                if dev.count(dst) == 0:",
+            "                    moved = moved + dev.move(src, dst, cnt)",
+            "                    break",
+            "    return moved",
+            "while True:",
+            "    n_moved = compact_slots(box)",
+            "    if n_moved > 0:",
+            "        log(\"Compacted items: \" + str(n_moved))",
+            "    sleep(1000)"
+          ]
+        }
+      ]
+    }
+  ]
+}

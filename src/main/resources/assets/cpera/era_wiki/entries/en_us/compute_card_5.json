@@ -1,0 +1,82 @@
+{
+  "id": "compute_card_5",
+  "category": "compute_cards",
+  "order": 50,
+  "title": "Compute Card V",
+  "summary": "Tier V compute module for Computer Cabinets providing 32 threads per card and 256 threads per full cabinet.",
+  "icon": "cpera:compute_card_5",
+  "tags": [
+    "cpera",
+    "compute_card_5",
+    "compute_card",
+    "threads",
+    "tier_5"
+  ],
+  "item_bindings": [
+    "cpera:compute_card_5"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:compute_card_5> is a Tier V processor card for the §<item;cpera:cabinet>, crafted from Compute Card IV, Nether Stars, and Echo Shards. Top-tier compute module providing 32 threads per card; 32 cabinets filled with 8 cards each reach the 8,192-thread cluster cap."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:compute_card_5"
+            ],
+            [
+              "Card tier",
+              "Tier V (5)"
+            ],
+            [
+              "Threads per card",
+              "32 threads"
+            ],
+            [
+              "Full cabinet (8 cards)",
+              "256 threads"
+            ],
+            [
+              "32-cabinet cluster total",
+              "8,192 threads"
+            ],
+            [
+              "Max stack size",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:compute_card_5",
+          "title": "Compute Card V recipe"
+        }
+      ]
+    },
+    {
+      "id": "installation",
+      "title": "Installation and upgrade path",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Right-click a §<item;cpera:cabinet> while holding the card to insert it into the first free slot, or manage cards inside the cabinet GUI. Sneak-right-click empty-handed to pop the last card.",
+            "Each attached terminal reserves 1 thread and uses 1 more thread while executing a script. Removing cards below active demand prevents extra terminals from opening new sessions.",
+            "Highest Compute Card tier in Computera."
+          ]
+        }
+      ]
+    }
+  ]
+}

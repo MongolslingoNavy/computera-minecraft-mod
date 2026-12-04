@@ -1,0 +1,85 @@
+{
+  "id": "display_panel",
+  "category": "logistics_display",
+  "order": 50,
+  "title": "网络显示屏",
+  "summary": "壁挂式自发光状态屏幕，同朝向矩形排布时最多 512 块自动拼接为一面大屏，每 3 秒刷新集群监控数据。",
+  "icon": "cpera:display_panel",
+  "tags": [
+    "cpera",
+    "display_panel",
+    "display",
+    "screen",
+    "wall",
+    "网络显示屏",
+    "显示屏",
+    "大屏"
+  ],
+  "item_bindings": [
+    "cpera:display_panel"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:display_panel> 贴装在完整方块的水平侧面上。朝向相同且排成完整矩形的多块屏幕会自动隐去内边框合并为整面大屏；整面屏墙只需任意一角紧贴机柜或线缆即可连入集群。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "方块 ID",
+              "cpera:display_panel"
+            ],
+            [
+              "单次合成产出",
+              "4 块网络显示屏"
+            ],
+            [
+              "大屏拼接上限",
+              "最多 512 块（需构成无缺口的同向平面矩形）"
+            ],
+            [
+              "数据刷新周期",
+              "每 60 tick（3 秒）同步一次"
+            ],
+            [
+              "可选显示模式",
+              "总览、物品（前 64 种）、容器（前 64 个）"
+            ],
+            [
+              "自身能耗",
+              "0 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:display_panel",
+          "title": "网络显示屏合成配方"
+        }
+      ]
+    },
+    {
+      "id": "modes_and_controls",
+      "title": "显示模式与右键交互",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "在 §<item;cpera:terminal_crt> 的「屏显」页可单独设置每面大屏的内容：总览模式汇总全网物品数与容器数，同时显示机柜终端数、线程占用及总 FE；物品模式按库存降序列出物品；容器模式列出容器别名、存量与运行/有货/空闲状态。",
+            "直接空手右键已连网的大屏，会就近调用集群内的终端打开操作界面（优先选择 CRT 终端）；潜行空手右键打开只读的大屏状态详情页。",
+            "手持扳手右键屏幕可切换有效水平朝向，潜行右键扳手拆卸会保留屏幕当前设定的显示模式。"
+          ]
+        }
+      ]
+    }
+  ]
+}

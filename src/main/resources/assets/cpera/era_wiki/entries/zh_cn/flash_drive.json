@@ -1,0 +1,81 @@
+{
+  "id": "flash_drive",
+  "category": "storage_media",
+  "order": 20,
+  "title": "闪存模块",
+  "summary": "主手持握使用的便携脚本传输介质，最多容纳 4 个程序文件，适合在不同集群间快速拷贝代码。",
+  "icon": "cpera:flash_drive",
+  "tags": [
+    "cpera",
+    "flash_drive",
+    "flash",
+    "export",
+    "import",
+    "闪存模块",
+    "闪存",
+    "便携存储"
+  ],
+  "item_bindings": [
+    "cpera:flash_drive"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "介质定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:flash_drive> 由铜导线、红石粉与紫水晶碎片无序合成，无需打开机柜插槽，由玩家拿在主手即可在任意终端上通过命令行导入或导出脚本。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "物品 ID",
+              "cpera:flash_drive"
+            ],
+            [
+              "文件数量上限",
+              "4 个脚本文件"
+            ],
+            [
+              "单文件体积上限",
+              "16,384 字节（文件名最长 64 字符）"
+            ],
+            [
+              "使用方式",
+              "玩家主手持握并在终端执行 drive / export / import"
+            ],
+            [
+              "最大堆叠数",
+              "1"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:flash_drive",
+          "title": "闪存模块合成配方"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "命令行拷贝流程",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "闪存模块不能插入 §<item;cpera:cabinet> 的硬盘槽，专门用于主手即时传输（置于副手时终端不会识别）。",
+            "主手持握闪存模块打开终端（CRT 需切至「文本」页），执行 export audit.py 将当前集群文件写入闪存，前往另一集群执行 import audit.py 即可拷入目标主机柜。",
+            "执行 drive 命令可列出当前闪存内的全部文件名及字节大小；同名再次导出会覆盖旧内容。"
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,72 @@
+{
+  "id": "blank_card",
+  "category": "storage_media",
+  "order": 40,
+  "title": "Blank Punched Card",
+  "summary": "Unencoded card stock crafted from paper and redstone dust, used on a Card Punch to record one script.",
+  "icon": "cpera:blank_card",
+  "tags": [
+    "cpera",
+    "blank_card",
+    "punched_card",
+    "card"
+  ],
+  "item_bindings": [
+    "cpera:blank_card"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:blank_card> is unencoded card stock used with a §<item;cpera:punch_machine> to record an open terminal file onto a §<item;cpera:punched_card>."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:blank_card"
+            ],
+            [
+              "Craft output",
+              "4 Blank Punched Cards"
+            ],
+            [
+              "Max stack size",
+              "64"
+            ],
+            [
+              "Used with",
+              "Card Punch (cpera:punch_machine)"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:blank_card",
+          "title": "Blank Punched Card recipe"
+        }
+      ]
+    },
+    {
+      "id": "usage",
+      "title": "Encoding a card",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Open and save a script inside a terminal placed adjacent to a §<item;cpera:punch_machine>.",
+            "Right-click the Card Punch with a Blank Punched Card to consume 1 blank card in survival mode and receive 1 §<item;cpera:punched_card> containing that file."
+          ]
+        }
+      ]
+    }
+  ]
+}

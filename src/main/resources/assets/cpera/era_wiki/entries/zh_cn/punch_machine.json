@@ -1,0 +1,101 @@
+{
+  "id": "punch_machine",
+  "category": "storage_media",
+  "order": 30,
+  "title": "打孔机",
+  "summary": "紧邻终端放置的外设方块，可将终端当前打开的脚本压印至空白打孔卡，或将程序打孔卡导回主机柜。",
+  "icon": "cpera:punch_machine",
+  "tags": [
+    "cpera",
+    "punch_machine",
+    "card_punch",
+    "punched_card",
+    "打孔机",
+    "打孔卡"
+  ],
+  "item_bindings": [
+    "cpera:punch_machine"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:punch_machine> 是无需供电的物理卡片读写设备。将其任意一面紧贴 §<item;cpera:terminal_crt> 或 §<item;cpera:terminal_teletype> 放置后，即可在终端与打孔卡之间互相导入或导出单个程序文件。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "方块 ID",
+              "cpera:punch_machine"
+            ],
+            [
+              "摆放要求",
+              "六个正交方向至少有一面紧邻终端方块"
+            ],
+            [
+              "电力消耗",
+              "0 FE/t"
+            ],
+            [
+              "打孔输入与产物",
+              "消耗 1 张空白打孔卡，产出 1 张程序打孔卡"
+            ],
+            [
+              "单卡源码上限",
+              "16,384 字节（自动剥离 hd1:/hd2: 前缀）"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:punch_machine",
+          "title": "打孔机合成配方"
+        },
+        {
+          "type": "machine_recipe",
+          "machine": "cpera:punch_machine",
+          "machine_name": "打孔机写入程序",
+          "inputs": [
+            {
+              "item": "cpera:blank_card",
+              "count": 1
+            }
+          ],
+          "outputs": [
+            {
+              "item": "cpera:punched_card",
+              "count": 1
+            }
+          ],
+          "energy_per_tick": 0,
+          "duration_ticks": 0,
+          "fluid_input": "",
+          "fluid_output": "",
+          "progress_style": "arrow"
+        }
+      ]
+    },
+    {
+      "id": "operation",
+      "title": "打孔写出与读卡导入步骤",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "先在相邻终端中用编辑器打开并保存目标文件（使终端记录当前活跃文件名），再手持 §<item;cpera:blank_card> 右键打孔机，即可消耗 1 张空白卡并生成对应的 §<item;cpera:punched_card>。",
+            "手持已有内容的 §<item;cpera:punched_card> 右键另一台终端旁的打孔机，会将卡内程序写入该集群的主机柜，卡片本身不会被消耗，可反复分发。",
+            "空手右键打孔机可在聊天栏查看操作提示；对准打孔机查看探测面板（如 Jade 或 WTHIT）可直接看到当前待打孔的文件名。"
+          ]
+        }
+      ]
+    }
+  ]
+}

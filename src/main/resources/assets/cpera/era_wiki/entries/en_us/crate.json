@@ -1,0 +1,77 @@
+{
+  "id": "crate",
+  "category": "logistics_display",
+  "order": 40,
+  "title": "Crate",
+  "summary": "Modular 27-slot storage block that merges face-adjacent Crates up to 64 blocks (1,728 slots) into one paged inventory.",
+  "icon": "cpera:crate",
+  "tags": [
+    "cpera",
+    "crate",
+    "storage",
+    "container",
+    "chest"
+  ],
+  "item_bindings": [
+    "cpera:crate"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "Overview and specifications",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "The §<item;cpera:crate> is a modular storage block holding 27 slots per block. Face-adjacent Crates merge on the fly in Y, X, Z coordinate order into one combined container."
+        },
+        {
+          "type": "table",
+          "headers": [
+            "Property",
+            "Value"
+          ],
+          "rows": [
+            [
+              "Registry ID",
+              "cpera:crate"
+            ],
+            [
+              "Slots per block",
+              "27 slots"
+            ],
+            [
+              "Max merged group",
+              "64 Crates (1,728 slots; placing a 65th adjacent block is blocked)"
+            ],
+            [
+              "Slots per GUI page",
+              "54 slots"
+            ],
+            [
+              "Max stack size",
+              "64"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:crate",
+          "title": "Crate recipe"
+        }
+      ]
+    },
+    {
+      "id": "merging",
+      "title": "Grouping, splitting, and network access",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "Touching any single block of a Crate group with a §<item;cpera:logistics_port>, §<item;cpera:cable>, or §<item;cpera:network_connector> exposes the entire merged inventory as one container in CRT Logistics and scripts.",
+            "Each Crate saves its own 27 slots independently: breaking one block drops only that block's items while the remaining Crates regroup with their contents intact."
+          ]
+        }
+      ]
+    }
+  ]
+}

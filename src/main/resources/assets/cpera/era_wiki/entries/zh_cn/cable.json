@@ -1,0 +1,79 @@
+{
+  "id": "cable",
+  "category": "cluster_hardware",
+  "order": 40,
+  "title": "数据线缆",
+  "summary": "连接计算机机柜与终端，并接入物流端口和网络显示屏的集群通信线缆，最长组网路径 64 格。",
+  "icon": "cpera:cable",
+  "tags": [
+    "cpera",
+    "cable",
+    "network",
+    "数据线缆",
+    "线缆",
+    "组网"
+  ],
+  "item_bindings": [
+    "cpera:cable"
+  ],
+  "sections": [
+    {
+      "id": "overview",
+      "title": "设备定位与技术参数",
+      "blocks": [
+        {
+          "type": "paragraph",
+          "text": "§<item;cpera:cable> 是连接计算纪元各硬件节点的标准总线方块，支持六面自动连通。合成时可使用皮革或橡胶（如机电纪元的橡胶）作为绝缘外皮。"
+        },
+        {
+          "type": "table",
+          "headers": [
+            "参数项",
+            "数值规格"
+          ],
+          "rows": [
+            [
+              "方块 ID",
+              "cpera:cable"
+            ],
+            [
+              "单次合成产出",
+              "8 根数据线缆"
+            ],
+            [
+              "绝缘材料标签",
+              "#cpera:cable_insulation（支持 #c:leathers 与 #c:rubbers）"
+            ],
+            [
+              "最大组网路径",
+              "64 格（与物流管道共享路径计数）"
+            ],
+            [
+              "自身能耗",
+              "0 FE/t"
+            ]
+          ]
+        },
+        {
+          "type": "recipe",
+          "item": "cpera:cable",
+          "title": "数据线缆合成配方"
+        }
+      ]
+    },
+    {
+      "id": "networking",
+      "title": "外设接入与跨线供电",
+      "blocks": [
+        {
+          "type": "bullets",
+          "items": [
+            "任何紧贴数据线缆放置的箱子、机器物品槽或流体储罐，都会按接触面自动加入集群的 devices 列表与 CRT 物流页。",
+            "将 §<item;cpera:eu_adapter> 紧贴任意一段已并入集群的数据线缆放置，适配器每 tick 最多可通过线缆网络向集群内的机柜输送 1,000 FE；拆断线缆后供电立即中止。",
+            "数据线缆仅负责通信与适配器馈电，本身不提供自动物品搬运吞吐量；需要自动传物时可改铺或混铺 §<item;cpera:logistics_pipe>。"
+          ]
+        }
+      ]
+    }
+  ]
+}
