@@ -28,8 +28,7 @@ public final class ModTags {
     }
 
     public static final class Items {
-        public static final TagKey<Item> C_WIRES = commonItemTag("wires");
-        public static final TagKey<Item> C_WIRES_COPPER = commonItemTag("wires/copper");
+        public static final TagKey<Item> COPPER_CONDUCTORS = modItemTag("copper_conductors");
         public static final TagKey<Item> C_RUBBERS = commonItemTag("rubbers");
         public static final TagKey<Item> C_WRENCHES = commonItemTag("wrenches");
         public static final TagKey<Item> C_BOOKS = commonItemTag("books");

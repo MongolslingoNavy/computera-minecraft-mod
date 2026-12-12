@@ -2,8 +2,8 @@
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
     "#c:ingots/iron",
-    "#c:wires/copper",
-    "#c:wires/copper"
+    "#cpera:copper_conductors",
+    "#cpera:copper_conductors"
   ],
   "result": {
     "id": "cpera:logistics_pipe",

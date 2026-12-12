@@ -2,7 +2,6 @@ package com.computera.cpera.client;
 
 import com.computera.cpera.net.DisplayActionPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
@@ -11,7 +10,7 @@ import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 import java.util.ArrayList;
 import java.util.List;
 
-public class DisplayScreen extends Screen {
+public class DisplayScreen extends PanelScreen {
     private static final int WIDTH = 340;
     private static final int HEIGHT = 214;
     private static final int MAX_VISIBLE_ROWS = 12;
@@ -24,13 +23,11 @@ public class DisplayScreen extends Screen {
     private final List<String> itemEntries = new ArrayList<>();
     private final List<String> deviceEntries = new ArrayList<>();
 
-    private int left;
-    private int top;
     private int scroll;
 
     public DisplayScreen(BlockPos pos, int wallW, int wallH, String modeText,
                          List<String> lines, List<String> items, List<String> devices) {
-        super(Component.translatable("cpera.gui.display.title"));
+        super(Component.translatable("cpera.gui.display.title"), "display", WIDTH, HEIGHT);
         this.pos = pos;
         this.wallW = wallW;
         this.wallH = wallH;
@@ -41,14 +38,8 @@ public class DisplayScreen extends Screen {
     }
 
     @Override
-    protected void init() {
-        left = (this.width - WIDTH) / 2;
-        top = (this.height - HEIGHT) / 2;
-    }
-
-    @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (super.mouseClicked(event, doubleClick)) {
+    protected boolean clickPanel(MouseButtonEvent event, boolean doubleClick) {
+        if (super.clickPanel(event, doubleClick)) {
             return true;
         }
         double mx = event.x();
@@ -65,62 +56,54 @@ public class DisplayScreen extends Screen {
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, this.width, this.height, 0xB0000000);
-        graphics.fill(left, top, left + WIDTH, top + HEIGHT, 0xF2101812);
-        graphics.fill(left, top, left + WIDTH, top + 2, 0xFF3E7A52);
-        graphics.fill(left, top + HEIGHT - 2, left + WIDTH, top + HEIGHT, 0xFF3E7A52);
-
+    protected void drawPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.text(this.font, Component.translatable("cpera.gui.display.title"),
-                left + 10, top + 9, 0xFF8FE0A8, false);
+                left + 10, top + 9, MachineGui.INK, false);
         graphics.text(this.font, Component.literal(wallW + " x " + wallH + "  " + modeLabel()),
-                left + 130, top + 9, 0xFF7FB090, false);
-        graphics.text(this.font, Component.literal(pos.toShortString()),
-                left + 210, top + 9, 0xFF4F6A58, false);
+                left + 110, top + 9, MachineGui.LABEL, false);
+        graphics.text(this.font, MachineGui.fit(font, pos.toShortString(), 120),
+                left + 210, top + 9, MachineGui.LABEL, false);
 
-        graphics.fill(left + 8, top + 28, left + WIDTH - 8, top + HEIGHT - 34, 0xFF0C140F);
         List<String> content = DisplayText.content(mode, lines, itemEntries, deviceEntries, false);
         int maxScroll = Math.max(0, content.size() - MAX_VISIBLE_ROWS);
         scroll = Math.max(0, Math.min(scroll, maxScroll));
-        int y = top + 34;
+        int y = top + 29;
         int end = Math.min(content.size(), scroll + MAX_VISIBLE_ROWS);
         for (int i = scroll; i < end; i++) {
-            int color = i == 0 ? 0xFF7FF0C8 : 0xFFB8E8C8;
+            int color = i == 0 ? MachineGui.CYAN : MachineGui.TEXT;
             String line = content.get(i);
-            if (this.font.width(line) > WIDTH - 28) {
-                line = this.font.plainSubstrByWidth(line, WIDTH - 34) + "…";
-            }
+            line = MachineGui.fit(font, line, WIDTH - 28 - (maxScroll > 0 && i == end - 1 ? 38 : 0));
             graphics.text(this.font, Component.literal(line), left + 14, y, color, false);
             y += 12;
         }
         if (content.isEmpty()) {
             graphics.text(this.font, Component.translatable("cpera.gui.display.empty"),
-                    left + 14, y, 0xFF4F6A58, false);
+                    left + 14, y, MachineGui.DIM, false);
         } else if (maxScroll > 0) {
             graphics.text(this.font, Component.literal((scroll + 1) + "/" + (maxScroll + 1)),
-                    left + WIDTH - 42, top + HEIGHT - 45, 0xFF5F8A6A, false);
+                    left + WIDTH - 44, top + HEIGHT - 51, MachineGui.DIM, false);
         }
 
         graphics.text(this.font, Component.translatable("cpera.gui.display.hint"),
-                left + 132, top + HEIGHT - 21, 0xFF5F8A6A, false);
+                left + 132, top + HEIGHT - 21, MachineGui.LABEL, false);
 
         drawButton(graphics, left + 10, top + HEIGHT - 26, 56, 16,
                 Component.translatable("cpera.gui.display.refresh"), mouseX, mouseY);
         drawButton(graphics, left + 70, top + HEIGHT - 26, 56, 16,
                 Component.translatable("cpera.gui.display.close"), mouseX, mouseY);
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.drawPanel(graphics, mouseX, mouseY, partialTick);
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    protected boolean scrollPanel(double mouseX, double mouseY, double scrollX, double scrollY) {
         List<String> content = DisplayText.content(mode, lines, itemEntries, deviceEntries, false);
         int maxScroll = Math.max(0, content.size() - MAX_VISIBLE_ROWS);
         if (maxScroll > 0) {
             scroll = Math.max(0, Math.min(maxScroll, scroll + (scrollY < 0 ? 1 : -1)));
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.scrollPanel(mouseX, mouseY, scrollX, scrollY);
     }
 
     private String modeLabel() {
@@ -129,19 +112,5 @@ public class DisplayScreen extends Screen {
             case DEVICES -> Component.translatable("cpera.gui.display.mode.devices").getString();
             default -> Component.translatable("cpera.gui.display.mode.overview").getString();
         };
-    }
-
-    private void drawButton(GuiGraphicsExtractor graphics, int x, int y, int w, int h,
-                            Component label, int mouseX, int mouseY) {
-        boolean hover = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
-        graphics.fill(x, y, x + w, y + h, hover ? 0xFF2E5E40 : 0xFF213828);
-        graphics.fill(x, y, x + w, y + 1, 0xFF3E7A52);
-        int tx = x + (w - this.font.width(label)) / 2;
-        graphics.text(this.font, label, tx, y + (h - 8) / 2, 0xFFC8E8D0, false);
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
     }
 }

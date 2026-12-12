@@ -17,29 +17,29 @@
         12
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
+        "west": {
+          "texture": "#joint"
         },
         "east": {
-          "texture": "#all"
-        },
-        "west": {
-          "texture": "#all"
-        },
-        "up": {
-          "texture": "#all"
+          "texture": "#joint"
         },
         "down": {
-          "texture": "#all"
+          "texture": "#joint"
+        },
+        "up": {
+          "texture": "#joint"
+        },
+        "north": {
+          "texture": "#joint"
+        },
+        "south": {
+          "texture": "#joint"
         }
       }
     },
     {
       "from": [
-        11,
+        12,
         4,
         4
       ],
@@ -49,22 +49,19 @@
         12
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
-        },
         "east": {
-          "texture": "#all"
+          "texture": "#joint"
         },
-        "west": {
+        "down": {
           "texture": "#all"
         },
         "up": {
           "texture": "#all"
         },
-        "down": {
+        "north": {
+          "texture": "#all"
+        },
+        "south": {
           "texture": "#all"
         }
       }
@@ -76,30 +73,46 @@
         4
       ],
       "to": [
-        5,
+        4,
         12,
         12
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
-        },
-        "east": {
-          "texture": "#all"
-        },
         "west": {
+          "texture": "#joint"
+        },
+        "down": {
           "texture": "#all"
         },
         "up": {
           "texture": "#all"
         },
-        "down": {
+        "north": {
+          "texture": "#all"
+        },
+        "south": {
           "texture": "#all"
         }
       }
     }
-  ]
+  ],
+  "display": {
+    "gui": {
+      "rotation": [
+        25,
+        215,
+        0
+      ],
+      "translation": [
+        0,
+        0,
+        0
+      ],
+      "scale": [
+        0.81,
+        0.81,
+        0.81
+      ]
+    }
+  }
 }

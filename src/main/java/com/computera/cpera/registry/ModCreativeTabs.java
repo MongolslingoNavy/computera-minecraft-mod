@@ -33,7 +33,6 @@ public final class ModCreativeTabs {
                         output.accept(ModItems.COMPUTE_CARD_4.get());
                         output.accept(ModItems.COMPUTE_CARD_5.get());
                         output.accept(ModItems.HARD_DRIVE.get());
-                        output.accept(ModItems.COPPER_WIRE.get());
                         output.accept(ModItems.BLANK_CARD.get());
                         output.accept(ModItems.PUNCHED_CARD.get());
                         output.accept(ModItems.PAPER_TAPE.get());

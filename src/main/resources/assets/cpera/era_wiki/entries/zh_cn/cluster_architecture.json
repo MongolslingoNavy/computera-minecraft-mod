@@ -105,7 +105,7 @@
           "items": [
             "主机柜统一保存集群内部脚本文件与容器别名，以及容器分组标签；活跃的 §<item;cpera:terminal_crt> 每 tick 从主机柜扣除 3 FE。",
             "§<item;cpera:terminal_teletype> 不消耗电力，仅在打印输出行时扣除 §<item;cpera:paper_tape> 余量。",
-            "供电可通过其他模组的 FE 线缆直接输入机柜，或使用 §<item;cpera:eu_adapter> 接入机电纪元低压电网并经相邻线缆向集群机柜输电。"
+            "供电可通过其他模组的 FE 线缆直接输入机柜，或使用 §<item;cpera:eu_adapter> 接入机电纪元的 1 级电网并经相邻线缆向集群机柜输电。"
           ]
         }
       ]

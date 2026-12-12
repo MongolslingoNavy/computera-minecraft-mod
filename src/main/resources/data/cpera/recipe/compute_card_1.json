@@ -6,7 +6,7 @@
     "XXX"
   ],
   "key": {
-    "X": "#c:wires/copper",
+    "X": "#cpera:copper_conductors",
     "W": "#c:gems/quartz",
     "Q": "#c:dusts/redstone",
     "R": "minecraft:paper"

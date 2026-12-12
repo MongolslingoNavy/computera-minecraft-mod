@@ -3,7 +3,6 @@ package com.computera.cpera.client;
 import com.computera.cpera.net.TerminalActionPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -14,11 +13,11 @@ import net.minecraft.world.item.ItemStack;
 import net.neoforged.neoforge.client.network.ClientPacketDistributor;
 
 import java.util.ArrayList;
-import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
 
-public class LogisticsScreen extends Screen {
+public class LogisticsScreen extends PanelScreen {
     private static final int WIDTH = 420;
     private static final int HEIGHT = 244;
     private static final int COLS = 9;
@@ -46,11 +45,9 @@ public class LogisticsScreen extends Screen {
     private final List<SlotView> pageSlots = new ArrayList<>();
     private String serverSelectedKey = "";
     private String groupFilter;
-    private final Set<String> distributeTargets = new java.util.LinkedHashSet<>();
+    private final Set<String> distributeTargets = new LinkedHashSet<>();
     private ItemStack carried = ItemStack.EMPTY;
 
-    private int left;
-    private int top;
     private int selected;
     private int page;
     private int tabOffset;
@@ -71,7 +68,7 @@ public class LogisticsScreen extends Screen {
 
     public LogisticsScreen(BlockPos pos, List<String> rawDevices, String selectedKey,
                            int serverPage, List<String> rawSlots, String carriedText) {
-        super(Component.translatable("cpera.gui.logi.title"));
+        super(Component.translatable("cpera.gui.logi.title"), "logistics", WIDTH, HEIGHT);
         this.pos = pos;
         this.serverSelectedKey = selectedKey == null ? "" : selectedKey;
         for (String line : rawDevices) {
@@ -129,19 +126,19 @@ public class LogisticsScreen extends Screen {
     }
 
     private int containerY() {
-        return top + 74;
+        return top + 88;
     }
 
     private int playerX() {
-        return left + 236;
+        return left + 232;
     }
 
     private int playerY() {
-        return top + 74;
+        return top + 88;
     }
 
     private int hotbarY() {
-        return top + 140;
+        return top + 154;
     }
 
     private int pageCount() {
@@ -153,16 +150,15 @@ public class LogisticsScreen extends Screen {
 
     @Override
     protected void init() {
-        left = (this.width - WIDTH) / 2;
-        top = (this.height - HEIGHT) / 2;
+        super.init();
 
-        renameBox = new EditBox(this.font, left + 36, top + 44, 78, 14,
+        renameBox = MachineGui.field(this.font, left + 36, top + 44, 78, 14,
                 Component.translatable("cpera.gui.logi.rename"));
         renameBox.setMaxLength(32);
         renameBox.setValue(selectedAlias());
         this.addRenderableWidget(renameBox);
 
-        groupBox = new EditBox(this.font, left + 188, top + 44, 62, 14,
+        groupBox = MachineGui.field(this.font, left + 202, top + 44, 66, 14,
                 Component.translatable("cpera.gui.logi.group"));
         groupBox.setMaxLength(16);
         groupBox.setValue(devices.isEmpty() ? "" : devices.get(Math.min(selected, devices.size() - 1)).group());
@@ -215,7 +211,7 @@ public class LogisticsScreen extends Screen {
     }
 
     private void cycleGroup() {
-        java.util.LinkedHashSet<String> groups = new java.util.LinkedHashSet<>();
+        LinkedHashSet<String> groups = new LinkedHashSet<>();
         for (DeviceView device : allDevices) {
             if (!device.group().isEmpty()) {
                 groups.add(device.group());
@@ -297,8 +293,8 @@ public class LogisticsScreen extends Screen {
     }
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
-        if (super.mouseClicked(event, doubleClick)) {
+    protected boolean clickPanel(MouseButtonEvent event, boolean doubleClick) {
+        if (super.clickPanel(event, doubleClick)) {
             return true;
         }
         double mx = event.x();
@@ -363,13 +359,13 @@ public class LogisticsScreen extends Screen {
                 return true;
             }
         } else {
-            if (inside(mx, my, left + 116, top + 44, 38, 14)) {
+            if (inside(mx, my, left + 116, top + 44, 46, 14)) {
                 if (!devices.isEmpty() && selected < devices.size()) {
                     send("logi_rename", devices.get(selected).key(), renameBox.getValue());
                 }
                 return true;
             }
-            if (inside(mx, my, left + 252, top + 44, 34, 14)) {
+            if (inside(mx, my, left + 272, top + 44, 34, 14)) {
                 if (!devices.isEmpty() && selected < devices.size()) {
                     String group = groupBox.getValue().isBlank() ? "" : groupBox.getValue();
                     send("logi_group", devices.get(selected).key(), group);
@@ -377,7 +373,7 @@ public class LogisticsScreen extends Screen {
                 }
                 return true;
             }
-            if (inside(mx, my, left + 290, top + 44, 76, 14)) {
+            if (inside(mx, my, left + 310, top + 44, 98, 14)) {
                 cycleGroup();
                 return true;
             }
@@ -430,7 +426,7 @@ public class LogisticsScreen extends Screen {
             }
             return true;
         }
-        if (inside(mx, my, left + 190, top + 60, 13, 14)) {
+        if (inside(mx, my, left + 198, top + 60, 13, 14)) {
             if (page + 1 < pageCount()) {
                 page++;
                 requestSelectedPage();
@@ -439,8 +435,8 @@ public class LogisticsScreen extends Screen {
         }
 
         // container grid
-        int col = (int) ((mx - containerX()) / CELL);
-        int row = (int) ((my - containerY()) / CELL);
+        int col = (int) Math.floor((mx - containerX()) / CELL);
+        int row = (int) Math.floor((my - containerY()) / CELL);
         if (col >= 0 && col < COLS && row >= 0 && row < ROWS && !devices.isEmpty()) {
             DeviceView device = devices.get(Math.min(selected, devices.size() - 1));
             int localSlot = row * COLS + col;
@@ -452,14 +448,14 @@ public class LogisticsScreen extends Screen {
         }
 
         // player inventory
-        int pcol = (int) ((mx - playerX()) / CELL);
-        int prow = (int) ((my - playerY()) / CELL);
+        int pcol = (int) Math.floor((mx - playerX()) / CELL);
+        int prow = (int) Math.floor((my - playerY()) / CELL);
         if (pcol >= 0 && pcol < COLS && prow >= 0 && prow < 3) {
             playerClick(9 + prow * COLS + pcol, button);
             return true;
         }
-        int hcol = (int) ((mx - playerX()) / CELL);
-        int hrow = (int) ((my - hotbarY()) / CELL);
+        int hcol = (int) Math.floor((mx - playerX()) / CELL);
+        int hrow = (int) Math.floor((my - hotbarY()) / CELL);
         if (hcol >= 0 && hcol < COLS && hrow == 0) {
             playerClick(hcol, button);
             return true;
@@ -513,7 +509,7 @@ public class LogisticsScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    protected boolean scrollPanel(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (mouseX >= containerX() && mouseX < containerX() + COLS * CELL
                 && mouseY >= containerY() && mouseY < containerY() + ROWS * CELL) {
             if (pageCount() > 1) {
@@ -525,27 +521,22 @@ public class LogisticsScreen extends Screen {
                 return true;
             }
         }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.scrollPanel(mouseX, mouseY, scrollX, scrollY);
     }
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, this.width, this.height, 0xB0000000);
-        graphics.fill(left, top, left + WIDTH, top + HEIGHT, 0xF2101812);
-        graphics.fill(left, top, left + WIDTH, top + 2, 0xFF3E7A52);
-        graphics.fill(left, top + HEIGHT - 2, left + WIDTH, top + HEIGHT, 0xFF3E7A52);
-
+    protected void drawPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.text(this.font, Component.translatable("cpera.gui.logi.title"),
-                left + 10, top + 8, 0xFF8FE0A8, false);
+                left + 10, top + 8, MachineGui.INK, false);
         if (distributeMode) {
             graphics.text(this.font, Component.translatable("cpera.gui.logi.targets", distributeTargets.size()),
-                    left + 60, top + 8, 0xFFE0C86A, false);
+                    left + 72, top + 8, MachineGui.ACCENT, false);
         } else if (giveMode) {
             graphics.text(this.font, Component.translatable("cpera.gui.logi.give.mode", giveAmount),
-                    left + 60, top + 8, 0xFFE0C86A, false);
+                    left + 72, top + 8, MachineGui.ACCENT, false);
         } else if (moveMode) {
             graphics.text(this.font, Component.translatable("cpera.gui.logi.moving"),
-                    left + 60, top + 8, 0xFFE0C86A, false);
+                    left + 72, top + 8, MachineGui.ACCENT, false);
         }
 
         // tabs
@@ -555,12 +546,9 @@ public class LogisticsScreen extends Screen {
             int x = left + 10 + i * (TAB_W + 2);
             boolean sel = tabOffset + i == selected;
             boolean target = distributeTargets.contains(device.key());
-            int border = target ? 0xFFE0C86A : (sel ? 0xFF3E7A52 : 0xFF2A4A34);
-            graphics.fill(x, top + 26, x + TAB_W, top + 26 + TAB_H, 0xFF18261C);
-            graphics.fill(x, top + 26, x + TAB_W, top + 27, border);
-            graphics.fill(x, top + 26 + TAB_H - 1, x + TAB_W, top + 26 + TAB_H, border);
-            graphics.text(this.font, trim(device.alias(), 8), x + 3, top + 30,
-                    sel || target ? 0xFFD8F0E0 : 0xFF8FB09A, false);
+            MachineGui.button(graphics, font, x, top + 26, TAB_W, TAB_H,
+                    Component.literal(device.alias()), mouseX, mouseY, target ? MachineGui.Sprite.TARGET
+                            : sel ? MachineGui.Sprite.ACTIVE : MachineGui.Sprite.BUTTON);
         }
         drawButton(graphics, left + 358, top + 26, 13, 14, Component.literal("<"), mouseX, mouseY);
         drawButton(graphics, left + 374, top + 26, 13, 14, Component.literal(">"), mouseX, mouseY);
@@ -570,14 +558,14 @@ public class LogisticsScreen extends Screen {
             drawGiveRow(graphics, mouseX, mouseY);
         } else {
             graphics.text(this.font, Component.translatable("cpera.gui.logi.rename"),
-                    left + 10, top + 47, 0xFF5F8A6A, false);
-            drawButton(graphics, left + 116, top + 44, 38, 14,
+                    left + 10, top + 47, MachineGui.LABEL, false);
+            drawButton(graphics, left + 116, top + 44, 46, 14,
                     Component.translatable("cpera.gui.logi.apply"), mouseX, mouseY);
             graphics.text(this.font, Component.translatable("cpera.gui.logi.group"),
-                    left + 158, top + 47, 0xFF5F8A6A, false);
-            drawButton(graphics, left + 252, top + 44, 34, 14,
+                    left + 168, top + 47, MachineGui.LABEL, false);
+            drawButton(graphics, left + 272, top + 44, 34, 14,
                     Component.translatable("cpera.gui.logi.setgroup"), mouseX, mouseY);
-            drawButton(graphics, left + 290, top + 44, 76, 14,
+            drawButton(graphics, left + 310, top + 44, 98, 14,
                     groupFilter == null
                             ? Component.translatable("cpera.gui.logi.all")
                             : Component.literal(groupFilter), mouseX, mouseY);
@@ -585,36 +573,46 @@ public class LogisticsScreen extends Screen {
 
         if (devices.isEmpty()) {
             graphics.text(this.font, Component.translatable("cpera.gui.logi.empty"),
-                    left + 12, top + 80, 0xFF4F6A58, false);
-            super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+                    left + 12, top + 80, MachineGui.LABEL, false);
+            drawButton(graphics, left + FOOTER_X[3], top + FOOTER_Y, FOOTER_W[3], 16,
+                    Component.translatable("cpera.gui.logi.refresh"), mouseX, mouseY);
+            drawButton(graphics, left + FOOTER_X[4], top + FOOTER_Y, FOOTER_W[4], 16,
+                    Component.translatable("cpera.gui.logi.back"), mouseX, mouseY);
+            super.drawPanel(graphics, mouseX, mouseY, partialTick);
             return;
         }
 
         DeviceView device = devices.get(Math.min(selected, devices.size() - 1));
-        graphics.text(this.font, Component.literal(device.alias() + "  " + device.posText()),
-                left + 10, top + 62, 0xFF9FC0A8, false);
+        graphics.text(this.font, MachineGui.fit(font, device.alias() + "  " + device.posText(), 136),
+                left + 10, top + 62, MachineGui.LABEL, false);
         graphics.text(this.font, Component.translatable("cpera.gui.logi.container"),
-                left + 10, top + 74, 0xFF5F8A6A, false);
+                left + 10, top + 74, MachineGui.LABEL, false);
         graphics.text(this.font, Component.translatable("cpera.gui.logi.player"),
-                playerX(), top + 74, 0xFF5F8A6A, false);
+                playerX(), top + 74, MachineGui.LABEL, false);
         drawButton(graphics, left + 150, top + 60, 13, 14, Component.literal("<"), mouseX, mouseY);
-        graphics.text(this.font, Component.literal((page + 1) + "/" + pageCount()),
-                left + 166, top + 63, 0xFF5F8A6A, false);
-        drawButton(graphics, left + 190, top + 60, 13, 14, Component.literal(">"), mouseX, mouseY);
+        String pages = (page + 1) + "/" + pageCount();
+        graphics.text(font, pages, left + 180 - font.width(pages) / 2, top + 63, MachineGui.LABEL, false);
+        drawButton(graphics, left + 198, top + 60, 13, 14, Component.literal(">"), mouseX, mouseY);
 
         drawContainer(graphics);
         drawPlayerInventory(graphics);
 
-        graphics.text(this.font, Component.translatable(giveMode
-                        ? "cpera.gui.logi.give.hint" : "cpera.gui.logi.hint"),
-                left + 10, top + HEIGHT - 40, 0xFF5F8A6A, false);
+        Component hint = Component.translatable(giveMode ? "cpera.gui.logi.give.hint" : "cpera.gui.logi.hint");
+        var lines = font.split(hint, WIDTH - 28);
+        int y = top + (lines.size() > 1 ? 188 : 193);
+        for (int i = 0; i < Math.min(lines.size(), 2); i++) {
+            graphics.text(font, lines.get(i), left + 14, y + 10 * i, MachineGui.TEXT, false);
+        }
 
-        drawButton(graphics, left + FOOTER_X[0], top + FOOTER_Y, FOOTER_W[0], 16,
-                Component.translatable("cpera.gui.logi.move"), mouseX, mouseY);
-        drawButton(graphics, left + FOOTER_X[1], top + FOOTER_Y, FOOTER_W[1], 16,
-                Component.translatable("cpera.gui.logi.distribute"), mouseX, mouseY);
-        drawButton(graphics, left + FOOTER_X[2], top + FOOTER_Y, FOOTER_W[2], 16,
-                Component.translatable("cpera.gui.logi.give"), mouseX, mouseY);
+        MachineGui.button(graphics, font, left + FOOTER_X[0], top + FOOTER_Y, FOOTER_W[0], 16,
+                Component.translatable("cpera.gui.logi.move"), mouseX, mouseY,
+                moveMode ? MachineGui.Sprite.ACTIVE : MachineGui.Sprite.BUTTON);
+        MachineGui.button(graphics, font, left + FOOTER_X[1], top + FOOTER_Y, FOOTER_W[1], 16,
+                Component.translatable("cpera.gui.logi.distribute"), mouseX, mouseY,
+                distributeMode ? MachineGui.Sprite.ACTIVE : MachineGui.Sprite.BUTTON);
+        MachineGui.button(graphics, font, left + FOOTER_X[2], top + FOOTER_Y, FOOTER_W[2], 16,
+                Component.translatable("cpera.gui.logi.give"), mouseX, mouseY,
+                giveMode ? MachineGui.Sprite.ACTIVE : MachineGui.Sprite.BUTTON);
         drawButton(graphics, left + FOOTER_X[3], top + FOOTER_Y, FOOTER_W[3], 16,
                 Component.translatable("cpera.gui.logi.refresh"), mouseX, mouseY);
         drawButton(graphics, left + FOOTER_X[4], top + FOOTER_Y, FOOTER_W[4], 16,
@@ -622,7 +620,7 @@ public class LogisticsScreen extends Screen {
         drawButton(graphics, left + FOOTER_X[5], top + FOOTER_Y, FOOTER_W[5], 16,
                 Component.translatable("cpera.gui.logi.native"), mouseX, mouseY);
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.drawPanel(graphics, mouseX, mouseY, partialTick);
 
         if (!carried.isEmpty()) {
             graphics.item(carried, mouseX - 8, mouseY - 8);
@@ -632,11 +630,10 @@ public class LogisticsScreen extends Screen {
 
     private void drawGiveRow(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         graphics.text(this.font, Component.translatable("cpera.gui.logi.give.ref"),
-                left + 10, top + 47, 0xFF5F8A6A, false);
+                left + 10, top + 47, MachineGui.LABEL, false);
         String refId = giveReferenceId();
         int iconX = left + 58;
-        graphics.fill(iconX, top + 43, iconX + 16, top + 59, 0xFF2A4A34);
-        graphics.fill(iconX + 1, top + 44, iconX + 15, top + 58, 0xFF18261C);
+        MachineGui.slot(graphics, iconX, top + 43, false);
         if (refId != null) {
             Item item = null;
             try {
@@ -646,14 +643,14 @@ public class LogisticsScreen extends Screen {
             if (item != null) {
                 graphics.item(new ItemStack(item), iconX + 1, top + 44);
             }
-            graphics.text(this.font, trim(refId, 22), iconX + 20, top + 47, 0xFFC8E8D0, false);
+            graphics.text(this.font, MachineGui.fit(font, refId, 154), iconX + 20, top + 47, MachineGui.INK, false);
         } else {
-            graphics.text(this.font, Component.translatable("cpera.gui.logi.give.none"),
-                    iconX + 20, top + 47, 0xFF7A6A4A, false);
+            graphics.text(this.font, MachineGui.fit(font, Component.translatable("cpera.gui.logi.give.none").getString(), 154),
+                    iconX + 20, top + 47, MachineGui.LABEL, false);
         }
         drawButton(graphics, left + 236, top + 44, 14, 14, Component.literal("-"), mouseX, mouseY);
         graphics.text(this.font, Component.literal("x" + giveAmount),
-                left + 254, top + 47, 0xFFE0C86A, false);
+                left + 254, top + 47, MachineGui.ACCENT, false);
         drawButton(graphics, left + 296, top + 44, 14, 14, Component.literal("+"), mouseX, mouseY);
         drawButton(graphics, left + 316, top + 44, 46, 14,
                 Component.translatable("cpera.gui.logi.give.send"), mouseX, mouseY);
@@ -677,7 +674,7 @@ public class LogisticsScreen extends Screen {
                 int x = gx + col * CELL;
                 int y = gy + row * CELL;
                 boolean isSource = device.key().equals(sourceDeviceKey) && sourceSlot == slot;
-                drawSlot(graphics, x, y, isSource);
+                MachineGui.slot(graphics, x, y, isSource);
                 SlotView view = matchesServer && localSlot < pageSlots.size() ? pageSlots.get(localSlot) : null;
                 if (view != null) {
                     drawItem(graphics, view.id(), view.count(), x, y);
@@ -696,7 +693,7 @@ public class LogisticsScreen extends Screen {
                 int index = 9 + row * COLS + col;
                 int x = playerX() + col * CELL;
                 int y = playerY() + row * CELL;
-                drawSlot(graphics, x, y, false);
+                MachineGui.slot(graphics, x, y, false);
                 ItemStack stack = inventory.getItem(index);
                 if (!stack.isEmpty()) {
                     graphics.item(stack, x + 1, y + 1);
@@ -707,18 +704,13 @@ public class LogisticsScreen extends Screen {
         for (int col = 0; col < COLS; col++) {
             int x = playerX() + col * CELL;
             int y = hotbarY();
-            drawSlot(graphics, x, y, false);
+            MachineGui.slot(graphics, x, y, false);
             ItemStack stack = inventory.getItem(col);
             if (!stack.isEmpty()) {
                 graphics.item(stack, x + 1, y + 1);
                 graphics.itemDecorations(this.font, stack, x + 1, y + 1);
             }
         }
-    }
-
-    private void drawSlot(GuiGraphicsExtractor graphics, int x, int y, boolean highlight) {
-        graphics.fill(x, y, x + 18, y + 18, highlight ? 0xFFE0C86A : 0xFF2A4A34);
-        graphics.fill(x + 1, y + 1, x + 17, y + 17, 0xFF18261C);
     }
 
     private void drawItem(GuiGraphicsExtractor graphics, String id, long count, int x, int y) {
@@ -738,23 +730,5 @@ public class LogisticsScreen extends Screen {
         ItemStack stack = new ItemStack(item, (int) Math.min(count, 64));
         graphics.item(stack, x + 1, y + 1);
         graphics.itemDecorations(this.font, stack, x + 1, y + 1);
-    }
-
-    private void drawButton(GuiGraphicsExtractor graphics, int x, int y, int w, int h,
-                            Component label, int mouseX, int mouseY) {
-        boolean hover = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
-        graphics.fill(x, y, x + w, y + h, hover ? 0xFF2E5E40 : 0xFF213828);
-        graphics.fill(x, y, x + w, y + 1, 0xFF3E7A52);
-        int textX = x + (w - this.font.width(label)) / 2;
-        graphics.text(this.font, label, textX, y + (h - 8) / 2, 0xFFC8E8D0, false);
-    }
-
-    private String trim(String text, int max) {
-        return this.font.width(text) <= max * 6 ? text : this.font.plainSubstrByWidth(text, max * 6) + "…";
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
     }
 }

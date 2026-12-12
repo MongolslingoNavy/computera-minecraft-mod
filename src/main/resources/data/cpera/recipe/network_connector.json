@@ -6,7 +6,7 @@
     " E "
   ],
   "key": {
-    "X": "#c:wires/copper",
+    "X": "#cpera:copper_conductors",
     "R": "#c:dusts/redstone",
     "E": "#c:ender_pearls"
   },

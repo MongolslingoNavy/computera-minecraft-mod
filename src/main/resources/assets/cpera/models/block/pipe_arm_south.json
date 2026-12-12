@@ -9,7 +9,7 @@
       "from": [
         4,
         4,
-        11
+        12
       ],
       "to": [
         12,
@@ -17,23 +17,34 @@
         16
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
+        "west": {
           "texture": "#all"
         },
         "east": {
           "texture": "#all"
         },
-        "west": {
-          "texture": "#all"
+        "down": {
+          "texture": "#all",
+          "uv": [
+            0,
+            4,
+            4,
+            12
+          ],
+          "rotation": 90
         },
         "up": {
-          "texture": "#all"
+          "texture": "#all",
+          "uv": [
+            12,
+            4,
+            16,
+            12
+          ],
+          "rotation": 90
         },
-        "down": {
-          "texture": "#all"
+        "south": {
+          "texture": "#joint"
         }
       }
     }

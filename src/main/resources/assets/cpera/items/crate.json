@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cpera:block/crate"
+    "model": "cpera:item/crate"
   }
 }

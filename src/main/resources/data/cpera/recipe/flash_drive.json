@@ -1,7 +1,7 @@
 {
   "type": "minecraft:crafting_shapeless",
   "ingredients": [
-    "#c:wires/copper",
+    "#cpera:copper_conductors",
     "#c:dusts/redstone",
     "#c:gems/amethyst"
   ],

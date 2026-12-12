@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:cable> connects Computer Cabinets, terminals, Logistics Ports, and Network Displays into one shared cluster. Its shapeless recipe accepts either leather or rubber (including Machinera rubber) under the insulation tag."
+          "text": "§<item;cpera:cable> connects Computer Cabinets, terminals, Logistics Ports, and Network Displays into one shared cluster. Use uninsulated Copper Cable with Machinera, or copper ingots when playing standalone. Its shapeless recipe accepts either leather or rubber (including Machinera rubber) under the insulation tag."
         },
         {
           "type": "table",

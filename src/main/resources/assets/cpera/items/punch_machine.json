@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cpera:block/punch_machine"
+    "model": "cpera:item/punch_machine"
   }
 }

@@ -8,7 +8,7 @@
     {
       "from": [
         5,
-        10,
+        11,
         5
       ],
       "to": [
@@ -17,23 +17,48 @@
         11
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
+        "west": {
+          "texture": "#all",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ],
+          "rotation": 90
         },
         "east": {
-          "texture": "#all"
-        },
-        "west": {
-          "texture": "#all"
+          "texture": "#all",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ],
+          "rotation": 90
         },
         "up": {
-          "texture": "#all"
+          "texture": "#joint"
         },
-        "down": {
-          "texture": "#all"
+        "north": {
+          "texture": "#all",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ],
+          "rotation": 90
+        },
+        "south": {
+          "texture": "#all",
+          "uv": [
+            0,
+            5,
+            5,
+            11
+          ],
+          "rotation": 90
         }
       }
     }

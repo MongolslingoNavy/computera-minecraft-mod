@@ -40,7 +40,6 @@ public final class ModItems {
 
     public static final DeferredItem<ProgramStorageItem> HARD_DRIVE =
             ITEMS.registerItem("hard_drive", properties -> new ProgramStorageItem(properties.stacksTo(1)));
-    public static final DeferredItem<Item> COPPER_WIRE = ITEMS.registerSimpleItem("copper_wire");
     public static final DeferredItem<GuideBookItem> GUIDE_BOOK =
             ITEMS.registerItem("guide_book", properties -> new GuideBookItem(properties.stacksTo(1)));
     public static final DeferredItem<NetworkConnectorItem> NETWORK_CONNECTOR =

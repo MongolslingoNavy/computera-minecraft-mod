@@ -44,7 +44,7 @@ public class TerminalScreen extends Screen {
 
     @Override
     protected void init() {
-        input = new EditBox(this.font, 12, this.height - 28, this.width - 24, 18,
+        input = MachineGui.field(this.font, 23, this.height - 30, this.width - 35, 18,
                 Component.translatable("cpera.gui.terminal.command"));
         input.setMaxLength(1024);
         input.setValue("");
@@ -54,17 +54,15 @@ public class TerminalScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, this.width, this.height, 0xE60C0C0C);
-        graphics.fill(0, 0, this.width, HEADER, 0xE6202020);
-        graphics.text(this.font,
-                Component.translatable("cpera.gui.terminal.header", kind, used, threads, files.size()),
-                10, 9, 0xFF9FE0B0, false);
+        MachineGui.console(graphics, font,
+                Component.translatable("cpera.gui.terminal.header", kind, used, threads, files.size()), width, height);
+        graphics.text(font, ">", 14, height - 25, MachineGui.CYAN, false);
 
         int lines = Math.max(1, (this.height - HEADER - 36) / LINE_HEIGHT);
         int first = Math.max(0, output.size() - lines - scroll);
         int y = HEADER + 4;
         for (int i = first; i < output.size() && i < first + lines; i++) {
-            graphics.text(this.font, output.get(i), 12, y, 0xFFD8D8D8, false);
+            graphics.text(this.font, MachineGui.fit(font, output.get(i), width - 28), 14, y, MachineGui.TEXT, false);
             y += LINE_HEIGHT;
         }
 

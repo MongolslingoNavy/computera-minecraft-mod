@@ -35,6 +35,19 @@
 
 `registry` 注册；`block` 方块；`blockentity` 状态与行为；`cluster` 集群；`script` 编译器与虚拟机；`device` 设备适配；`logistics` 索引与搬运；`net` 网络；`menu` 容器；`client` 界面与渲染；`compat` 可选兼容。
 
+## 铜材与贴图
+
+13 个配方共用 `#cpera:copper_conductors`。安装机电纪元时只接受 `mhera:copper_cable`，不把绝缘线或铜锭混入配方。未安装机电纪元时，内置数据包加入 `#c:ingots/copper` 和可选的 `#c:wires/copper`。旧存档的铜导线按原数量映射到铜质导线，独立安装时映射到铜锭。
+
+用 Python 3 和 Pillow 在仓库根目录重建资源。机器、独立物品和线缆使用 16×16 像素。网络显示屏的物品模型单独引用带图表的方块贴图，放置后使用可拼接的屏幕底纹。
+
+```bash
+python3 tools/gen_textures.py
+python3 tools/gen_cable_models.py
+python3 tools/gen_gui.py
+python3 tools/check_resources.py
+```
+
 ## 验证入口
 
 - `gradlew build`：编译、打包并执行 `scriptSelfTest`。

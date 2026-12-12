@@ -3,7 +3,7 @@
   "category": "cluster_hardware",
   "order": 50,
   "title": "EU Adapter",
-  "summary": "Power converter that draws Machinera LV EU at 1 EU = 4 FE and feeds adjacent Computer Cabinets or cable clusters.",
+  "summary": "Converts Machinera EU at 1 EU = 4 FE for adjacent Computer Cabinets or cable clusters. Voltage tier 1, max voltage 32 EU/p.",
   "icon": "cpera:eu_adapter",
   "tags": [
     "cpera",
@@ -42,7 +42,7 @@
             ],
             [
               "EU input tier",
-              "LV (32 EU packet limit, 1 packet/t)"
+              "Voltage tier 1, max voltage 32 EU/p, one packet per tick"
             ],
             [
               "Internal buffer",
@@ -72,7 +72,7 @@
         {
           "type": "bullets",
           "items": [
-            "Step higher-tier Machinera lines down through an §<link;mhera:lv_transformer#overview;LV Transformer> so packets stay within the 32 EU LV limit.",
+            "Use a §<link;mhera:lv_transformer#overview;Tier 1–2 Transformer> for the final step down to 32 EU/p before connecting the adapter.",
             "Place the adapter directly against a §<item;cpera:cabinet> or adjacent to a §<item;cpera:cable> or §<item;cpera:logistics_pipe> to push up to 1,000 FE/t across all cabinets in that cluster (adapters skip other EU Adapters to prevent loops).",
             "Right-click empty-handed to check stored FE and Machinera grid connection state; sneak-right-clicking with a wrench preserves buffered energy."
           ]

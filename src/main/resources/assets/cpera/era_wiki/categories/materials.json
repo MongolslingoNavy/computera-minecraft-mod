@@ -2,7 +2,7 @@
   "id": "materials",
   "parent": "",
   "order": 50,
-  "icon": "cpera:copper_wire",
+  "icon": "cpera:guide_book",
   "title": {
     "zh_cn": "基础材料与手册",
     "en_us": "Components and manual"
