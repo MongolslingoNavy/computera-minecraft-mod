@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;cpera:flash_drive> is a portable script carrier crafted shapelessly from Copper Wire, Redstone Dust, and an Amethyst Shard. It transfers programs through terminal CLI commands while held in the player's main hand without opening a cabinet."
+          "text": "The §<item;cpera:flash_drive> is a portable script carrier crafted shapelessly from Machinera Copper Cable (or copper ingots when playing standalone), Redstone Dust, and an Amethyst Shard. It transfers programs through terminal CLI commands while held in the player's main hand without opening a cabinet."
         },
         {
           "type": "table",

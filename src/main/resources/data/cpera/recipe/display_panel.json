@@ -7,7 +7,7 @@
   ],
   "key": {
     "G": "#c:glass_blocks",
-    "X": "#c:wires/copper",
+    "X": "#cpera:copper_conductors",
     "I": "#c:ingots/iron"
   },
   "result": {

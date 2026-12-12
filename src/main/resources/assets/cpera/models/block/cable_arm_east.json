@@ -7,7 +7,7 @@
   "elements": [
     {
       "from": [
-        10,
+        11,
         5,
         5
       ],
@@ -17,22 +17,19 @@
         11
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
-        },
         "east": {
-          "texture": "#all"
+          "texture": "#joint"
         },
-        "west": {
+        "down": {
           "texture": "#all"
         },
         "up": {
           "texture": "#all"
         },
-        "down": {
+        "north": {
+          "texture": "#all"
+        },
+        "south": {
           "texture": "#all"
         }
       }

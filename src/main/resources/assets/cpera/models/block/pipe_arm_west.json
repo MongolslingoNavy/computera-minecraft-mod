@@ -12,27 +12,24 @@
         4
       ],
       "to": [
-        5,
+        4,
         12,
         12
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
-        },
-        "east": {
-          "texture": "#all"
-        },
         "west": {
+          "texture": "#joint"
+        },
+        "down": {
           "texture": "#all"
         },
         "up": {
           "texture": "#all"
         },
-        "down": {
+        "north": {
+          "texture": "#all"
+        },
+        "south": {
           "texture": "#all"
         }
       }

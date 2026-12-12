@@ -1,3 +1,10 @@
 {
-  "parent": "cpera:block/punch_machine"
+  "parent": "cpera:block/punch_machine",
+  "display": {
+    "gui": {
+      "rotation": [30, 135, 0],
+      "translation": [0, 1.7, 0],
+      "scale": [0.81, 0.81, 0.81]
+    }
+  }
 }

@@ -30,9 +30,10 @@ public class DisplayPanelRenderer
 
     private static final int LINE_HEIGHT = 9;
     private static final float HEADER_GAP = 3f;
+    private static final float INSET = 2f / 16f;
     private static final float MIN_READABLE_SCALE = 0.055f;
-    private static final int TITLE_COLOR = 0xFF7FF0C8;
-    private static final int TEXT_COLOR = 0xFFB8E8C8;
+    private static final int TITLE_COLOR = MachineGui.CYAN;
+    private static final int TEXT_COLOR = MachineGui.TEXT;
 
     @Override
     public boolean shouldRenderOffScreen() {
@@ -103,8 +104,8 @@ public class DisplayPanelRenderer
             widestBody = Math.max(widestBody, font.width(line));
         }
         widestBody = Math.max(1, widestBody);
-        float widthBlocks = w - 0.25f;
-        float heightBlocks = h - 0.25f;
+        float widthBlocks = w - 2 * INSET;
+        float heightBlocks = h - 2 * INSET;
 
         int columns = 1;
         int total = Math.min(body.size(), capacityPerColumn);
@@ -159,6 +160,7 @@ public class DisplayPanelRenderer
         poseStack.pushPose();
         poseStack.translate(dx, dy, dz);
         poseStack.mulPose(Axis.YP.rotationDegrees(yaw));
+        poseStack.translate(INSET, -INSET, 0);
         poseStack.scale(scale, -scale, scale);
         collector.submitText(poseStack, Math.max(0, (columnWidthPx * columns - titleWidth) / 2f), 0,
                 FormattedCharSequence.forward(title, net.minecraft.network.chat.Style.EMPTY),

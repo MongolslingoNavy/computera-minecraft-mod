@@ -44,8 +44,11 @@ public class TerminalEditorScreen extends Screen {
 
     @Override
     protected void init() {
-        currentLine = new EditBox(this.font, 40, 0, this.width - 52, 10,
+        currentLine = new EditBox(this.font, 42, 0, this.width - 56, 10,
                 Component.translatable("cpera.gui.editor.line"));
+        currentLine.setBordered(false);
+        currentLine.setTextShadow(false);
+        currentLine.setTextColor(MachineGui.CYAN);
         currentLine.setMaxLength(1024);
         currentLine.setValue(lines.get(current));
         currentLine.setResponder(value -> {
@@ -74,28 +77,23 @@ public class TerminalEditorScreen extends Screen {
 
     @Override
     public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, this.width, this.height, 0xE60C0C0C);
-        graphics.fill(0, 0, this.width, HEADER, 0xE6202020);
-        graphics.text(this.font,
-                Component.translatable("cpera.gui.editor.header", fileName, current + 1, lines.size()),
-                10, 9, 0xFF9FE0B0, false);
+        MachineGui.console(graphics, font,
+                Component.translatable("cpera.gui.editor.header", fileName, current + 1, lines.size()), width, height);
+        graphics.fill(10, HEADER, 37, height - 10, MachineGui.ROW);
 
         int maxLines = visibleLines();
         int end = Math.min(lines.size(), scroll + maxLines);
-        int textWidth = Math.max(40, this.width - 54);
+        int textWidth = Math.max(40, this.width - 56);
         for (int i = scroll; i < end; i++) {
             int y = HEADER + 4 + (i - scroll) * LINE_HEIGHT;
             if (i == current) {
-                graphics.fill(30, y - 1, this.width - 10, y + LINE_HEIGHT - 3, 0x40204030);
+                graphics.fill(10, y - 2, this.width - 10, y + 10, 0xFF25455C);
+                graphics.fill(10, y - 2, 12, y + 10, MachineGui.CYAN);
             }
             String number = String.valueOf(i + 1);
-            graphics.text(this.font, number, 32 - this.font.width(number), y, 0xFF6A6A6A, false);
+            graphics.text(this.font, number, 32 - this.font.width(number), y, i == current ? MachineGui.CYAN : MachineGui.DIM, false);
             if (i != current) {
-                String text = lines.get(i);
-                if (this.font.width(text) > textWidth) {
-                    text = this.font.plainSubstrByWidth(text, textWidth) + "…";
-                }
-                graphics.text(this.font, text, 42, y + 1, 0xFFD0DCD4, false);
+                graphics.text(font, MachineGui.fit(font, lines.get(i), textWidth), 42, y, MachineGui.TEXT, false);
             }
         }
 

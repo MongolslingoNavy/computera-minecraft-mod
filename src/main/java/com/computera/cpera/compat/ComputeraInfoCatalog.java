@@ -101,10 +101,7 @@ public final class ComputeraInfoCatalog {
                 ),
                 new InfoEntry(
                         "basics",
-                        List.of(
-                                new ItemStack(ModItems.COPPER_WIRE.get()),
-                                new ItemStack(ModItems.GUIDE_BOOK.get())
-                        ),
+                        List.of(new ItemStack(ModItems.GUIDE_BOOK.get())),
                         "info.cpera.basics"
                 )
         );

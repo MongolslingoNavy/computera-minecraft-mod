@@ -1,0 +1,9 @@
+{
+  "values": [
+    "#c:ingots/copper",
+    {
+      "id": "#c:wires/copper",
+      "required": false
+    }
+  ]
+}

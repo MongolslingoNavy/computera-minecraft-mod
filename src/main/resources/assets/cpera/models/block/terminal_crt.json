@@ -3,8 +3,9 @@
     "front": "cpera:block/crt_front",
     "side": "cpera:block/crt_side",
     "top": "cpera:block/crt_top",
-    "bottom": "cpera:block/crt_side",
-    "particle": "cpera:block/crt_side"
+    "bottom": "cpera:block/machine_top",
+    "particle": "cpera:block/crt_side",
+    "back": "cpera:block/terminal_crt"
   },
   "elements": [
     {
@@ -23,7 +24,13 @@
           "texture": "#side"
         },
         "south": {
-          "texture": "#front"
+          "texture": "#side",
+          "uv": [
+            2,
+            11,
+            14,
+            14
+          ]
         },
         "east": {
           "texture": "#side"
@@ -55,7 +62,13 @@
           "texture": "#side"
         },
         "south": {
-          "texture": "#front"
+          "texture": "#side",
+          "uv": [
+            2,
+            11,
+            14,
+            14
+          ]
         },
         "east": {
           "texture": "#side"
@@ -84,22 +97,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#side"
+          "texture": "#back",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#front"
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "up": {
-          "texture": "#top"
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
@@ -119,7 +168,13 @@
           "texture": "#side"
         },
         "south": {
-          "texture": "#front"
+          "texture": "#front",
+          "uv": [
+            0,
+            0,
+            16,
+            12
+          ]
         },
         "east": {
           "texture": "#side"
@@ -151,7 +206,13 @@
           "texture": "#side"
         },
         "south": {
-          "texture": "#front"
+          "texture": "#front",
+          "uv": [
+            3,
+            12,
+            13,
+            14
+          ]
         },
         "east": {
           "texture": "#side"

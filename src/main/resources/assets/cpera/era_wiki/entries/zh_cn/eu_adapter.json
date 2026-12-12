@@ -3,7 +3,7 @@
   "category": "cluster_hardware",
   "order": 50,
   "title": "EU 适配器",
-  "summary": "电力转换方块，接收机电纪元低压 EU 并按 1 EU = 4 FE 向机柜或线缆集群供电。",
+  "summary": "将机电纪元的 EU 按 1 EU = 4 FE 转换后供给机柜或线缆集群。电压等级1，最大电压32 EU/p。",
   "icon": "cpera:eu_adapter",
   "tags": [
     "cpera",
@@ -45,7 +45,7 @@
             ],
             [
               "EU 输入等级",
-              "LV 低压（单包上限 32 EU，每 tick 1 包）"
+              "电压等级1，最大电压32 EU/p，每刻一包"
             ],
             [
               "内部储能缓存",
@@ -75,7 +75,7 @@
         {
           "type": "bullets",
           "items": [
-            "接入中压或更高电压电网前，需先通过 §<link;mhera:lv_transformer#overview;低压变压器> 降压至 32 EU/t 等级后再连入 EU 适配器。",
+            "接入电压等级2或更高的电网时，先逐级降压，最后通过 §<link;mhera:lv_transformer#overview;低压变压器> 降到 32 EU/p 再连接适配器。",
             "输出端可直接贴靠 §<item;cpera:cabinet>，也可紧贴 §<item;cpera:cable> 或 §<item;cpera:logistics_pipe> 向同一集群内的全部机柜分发电力（单台适配器最高 1,000 FE/t，不会向相邻的其他 EU 适配器倒灌）。",
             "空手右键方块可在聊天栏查看当前缓存的 FE 数值及机电纪元电网连接状态；潜行右键扳手拆卸会保留内部已存电量。"
           ]

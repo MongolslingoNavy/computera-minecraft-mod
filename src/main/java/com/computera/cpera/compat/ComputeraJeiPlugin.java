@@ -20,6 +20,7 @@ import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
+import net.minecraft.client.renderer.RenderPipelines;
 import net.minecraft.network.chat.Component;
 import net.minecraft.resources.Identifier;
 import net.minecraft.world.item.ItemStack;
@@ -65,7 +66,9 @@ public final class ComputeraJeiPlugin implements IModPlugin {
 
     private static final class CardPunchCategory implements IRecipeCategory<PunchRecipe> {
         private static final int WIDTH = 160;
-        private static final int HEIGHT = 48;
+        private static final int HEIGHT = 56;
+        private static final Identifier BACKGROUND =
+                Identifier.fromNamespaceAndPath(Computera.MODID, "textures/gui/card_punch.png");
 
         private final IDrawable icon;
 
@@ -117,10 +120,12 @@ public final class ComputeraJeiPlugin implements IModPlugin {
                 double mouseY
         ) {
             var font = Minecraft.getInstance().font;
-            graphics.text(font, "->", 74, 12, 0xFF404040, false);
-            Component note = Component.translatable(recipe.noteKey());
-            int x = Math.max(4, (WIDTH - font.width(note)) / 2);
-            graphics.text(font, note, x, 34, 0xFF555555, false);
+            graphics.blit(RenderPipelines.GUI_TEXTURED, BACKGROUND, 0, 0, 0, 0, WIDTH, HEIGHT, WIDTH, HEIGHT);
+            int y = 31;
+            for (var line : font.split(Component.translatable(recipe.noteKey()), WIDTH - 16)) {
+                graphics.text(font, line, (WIDTH - font.width(line)) / 2, y, 0xFF202D3E, false);
+                y += 10;
+            }
         }
     }
 }

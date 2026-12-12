@@ -1,93 +1,57 @@
-"""Generate the multipart cable / pipe block models and their held-item models.
-
-Arm boxes are written out per direction so every arm ends flush with the block
-face and the joint ring sits exactly on that face.
-
-Run:  python tools/gen_cable_models.py
-"""
-
-from __future__ import annotations
+"""Generate cable and pipe models. Rotate the jacket UV so its stripe follows the run."""
 
 import json
-import os
+from pathlib import Path
 
-ROOT = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                    "src", "main", "resources", "assets", "cpera", "models", "block")
-
-ALL_FACES = ("north", "south", "east", "west", "up", "down")
-
-# direction -> (body box, joint box); boxes are x0,y0,z0,x1,y1,z1
-CABLE_ARMS = {
-    "north": ((5, 5, 0, 11, 11, 6), None),
-    "south": ((5, 5, 10, 11, 11, 16), None),
-    "west": ((0, 5, 5, 6, 11, 11), None),
-    "east": ((10, 5, 5, 16, 11, 11), None),
-    "down": ((5, 0, 5, 11, 6, 11), None),
-    "up": ((5, 10, 5, 11, 16, 11), None),
-}
-
-PIPE_ARMS = {
-    "north": ((4, 4, 0, 12, 12, 5), None),
-    "south": ((4, 4, 11, 12, 12, 16), None),
-    "west": ((0, 4, 4, 5, 12, 12), None),
-    "east": ((11, 4, 4, 16, 12, 12), None),
-    "down": ((4, 0, 4, 12, 5, 12), None),
-    "up": ((4, 11, 4, 12, 16, 12), None),
-}
-
-# held-item models show a straight horizontal segment along X
-CABLE_ITEM = ((5, 5, 5, 11, 11, 11), (3, 3, 3, 13, 13, 13))
-PIPE_ITEM = ((4, 4, 4, 12, 12, 12), (2, 2, 2, 14, 14, 14))
+ROOT = Path(__file__).resolve().parents[1] / 'src/main/resources/assets/cpera/models/block'
+DIRECTIONS = {'west': (0, False), 'east': (0, True), 'down': (1, False),
+              'up': (1, True), 'north': (2, False), 'south': (2, True)}
 
 
-def element(box, texture: str, faces=ALL_FACES) -> dict:
-    x0, y0, z0, x1, y1, z1 = box
-    return {
-        "from": [x0, y0, z0],
-        "to": [x1, y1, z1],
-        "faces": {face: {"texture": texture} for face in faces},
-    }
+def element(start, end, axis=None):
+    faces = {}
+    for face, (normal, _) in DIRECTIONS.items():
+        if axis is None or normal == axis:
+            faces[face] = {'texture': '#joint'}
+        else:
+            # Up/down faces use X/Z coordinates, vertical faces use X/Y or Z/Y.
+            faces[face] = {'texture': '#all'}
+            if axis == 1 or (axis == 2 and normal == 1):
+                # Automatic UVs sample the top/bottom of the tile on these faces.
+                # Select the central six/eight-pixel band before rotating it.
+                u0, u1 = start[axis], end[axis]
+                if axis == 1 or face == 'down':
+                    u0, u1 = 16 - u1, 16 - u0
+                faces[face]['uv'] = [u0, start[0], u1, end[0]]
+                faces[face]['rotation'] = 90
+    return {'from': start, 'to': end, 'faces': faces}
 
 
-def save(name: str, data: dict) -> None:
-    path = os.path.join(ROOT, name)
-    with open(path, "w", encoding="utf-8", newline="\n") as handle:
-        json.dump(data, handle, indent=2)
-        handle.write("\n")
-    print("wrote", path)
+def generate(name, joint, inset, item):
+    textures = {'all': f'cpera:block/{name}', 'joint': f'cpera:block/{joint}',
+                'particle': f'cpera:block/{name}'}
+
+    def save(filename, elements, **extra):
+        data = {'textures': textures, 'elements': elements, **extra}
+        (ROOT / (filename + '.json')).write_text(json.dumps(data, indent=2) + '\n', encoding='utf-8')
+
+    low, high = [inset] * 3, [16 - inset] * 3
+    hub = element(low, high)
+    save(name + '_core', [hub])
+    arms = {}
+    for direction, (axis, positive) in DIRECTIONS.items():
+        start, end = low.copy(), high.copy()
+        start[axis], end[axis] = (high[axis], 16) if positive else (0, low[axis])
+        arm = element(start, end, axis)
+        # Faces where the arm meets its own hub are internal.
+        del arm['faces'][next(d for d, axes in DIRECTIONS.items() if axes == (axis, not positive))]
+        arms[direction] = arm
+        save(name + '_arm_' + direction, [arm])
+
+    save(item, [hub, arms['east'], arms['west']], display={
+        'gui': {'rotation': [25, 215, 0], 'translation': [0, 0, 0], 'scale': [.81] * 3}})
 
 
-def cord_models(prefix: str, body_texture: str, joint_texture: str,
-                arms: dict, item: tuple, item_model: str) -> None:
-    textures = {"all": f"cpera:block/{body_texture}",
-                "joint": f"cpera:block/{joint_texture}",
-                "particle": f"cpera:block/{body_texture}"}
-    core, _ = item
-    save(f"{prefix}_core.json", {
-        "textures": {"all": textures["all"], "particle": textures["particle"]},
-        "elements": [element(core, "#all")],
-    })
-
-    for direction, (body, joint) in arms.items():
-        elements = [element(body, "#all")]
-        if joint is not None:
-            elements.append(element(joint, "#joint"))
-        save(f"{prefix}_arm_{direction}.json", {
-            "textures": textures,
-            "elements": elements,
-        })
-
-    # straight segment: core + east/west arms + the two joints that close them
-    straight = [element(core, "#all"),
-                element(arms["east"][0], "#all"),
-                element(arms["west"][0], "#all")]
-    save(f"{item_model}.json", {"textures": textures, "elements": straight})
-
-
-def main() -> None:
-    cord_models("cable", "cable", "cable_connector", CABLE_ARMS, CABLE_ITEM, "cable")
-    cord_models("pipe", "pipe", "pipe_flange", PIPE_ARMS, PIPE_ITEM, "logistics_pipe")
-
-
-if __name__ == "__main__":
-    main()
+if __name__ == '__main__':
+    generate('cable', 'cable_connector', 5, 'cable')
+    generate('pipe', 'pipe_flange', 4, 'logistics_pipe')

@@ -1,6 +1,7 @@
 {
   "textures": {
     "all": "cpera:block/cable",
+    "joint": "cpera:block/cable_connector",
     "particle": "cpera:block/cable"
   },
   "elements": [
@@ -16,23 +17,23 @@
         11
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
+        "west": {
+          "texture": "#joint"
         },
         "east": {
-          "texture": "#all"
-        },
-        "west": {
-          "texture": "#all"
-        },
-        "up": {
-          "texture": "#all"
+          "texture": "#joint"
         },
         "down": {
-          "texture": "#all"
+          "texture": "#joint"
+        },
+        "up": {
+          "texture": "#joint"
+        },
+        "north": {
+          "texture": "#joint"
+        },
+        "south": {
+          "texture": "#joint"
         }
       }
     }

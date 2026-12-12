@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:compute_card_1> 是装入 §<item;cpera:cabinet> 的 I 级算力扩展卡，由铜导线与下界石英，配合红石粉和纸合成。单张提供 2 个线程，刚好满足 1 台终端接入并在后台运行 1 个脚本，适合首台单机柜入门搭建。"
+          "text": "§<item;cpera:compute_card_1> 是装入 §<item;cpera:cabinet> 的 I 级算力扩展卡，由机电纪元的铜质导线（独立安装时可用铜锭）与下界石英，配合红石粉和纸合成。单张提供 2 个线程，刚好满足 1 台终端接入并在后台运行 1 个脚本，适合首台单机柜入门搭建。"
         },
         {
           "type": "table",

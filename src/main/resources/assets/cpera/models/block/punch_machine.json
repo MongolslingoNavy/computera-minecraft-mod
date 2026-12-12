@@ -3,8 +3,9 @@
     "front": "cpera:block/punch_front",
     "side": "cpera:block/punch_side",
     "top": "cpera:block/punch_top",
-    "bottom": "cpera:block/punch_side",
-    "particle": "cpera:block/punch_side"
+    "bottom": "cpera:block/machine_top",
+    "particle": "cpera:block/punch_side",
+    "back": "cpera:block/punch_machine"
   },
   "elements": [
     {
@@ -20,22 +21,58 @@
       ],
       "faces": {
         "north": {
-          "texture": "#front"
+          "texture": "#front",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#side"
+          "texture": "#back",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "east": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "west": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "up": {
-          "texture": "#top"
+          "texture": "#top",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "down": {
-          "texture": "#bottom"
+          "texture": "#bottom",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         }
       }
     },
@@ -52,10 +89,22 @@
       ],
       "faces": {
         "north": {
-          "texture": "#front"
+          "texture": "#side",
+          "uv": [
+            0,
+            0,
+            16,
+            16
+          ]
         },
         "south": {
-          "texture": "#side"
+          "texture": "#side",
+          "uv": [
+            4,
+            8,
+            12,
+            10
+          ]
         },
         "east": {
           "texture": "#side"
@@ -96,7 +145,13 @@
           "texture": "#top"
         },
         "up": {
-          "texture": "#top"
+          "texture": "#top",
+          "uv": [
+            4,
+            4,
+            12,
+            12
+          ]
         },
         "down": {
           "texture": "#top"

@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:compute_card_1> is a Tier I processor card for the §<item;cpera:cabinet>, crafted from Copper Wire, Nether Quartz, Redstone Dust, and Paper. Provides 2 threads per card, enough to attach 1 terminal and run 1 script concurrently on a starter cabinet."
+          "text": "§<item;cpera:compute_card_1> is a Tier I processor card for the §<item;cpera:cabinet>, crafted from Machinera Copper Cable (or copper ingots when playing standalone), Nether Quartz, Redstone Dust, and Paper. Provides 2 threads per card, enough to attach 1 terminal and run 1 script concurrently on a starter cabinet."
         },
         {
           "type": "table",

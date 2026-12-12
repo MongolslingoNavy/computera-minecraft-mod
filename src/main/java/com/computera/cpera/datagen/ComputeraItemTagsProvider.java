@@ -5,6 +5,7 @@ import com.computera.cpera.registry.ModItems;
 import com.computera.cpera.registry.ModTags;
 import net.minecraft.core.HolderLookup;
 import net.minecraft.data.PackOutput;
+import net.minecraft.tags.TagEntry;
 import net.neoforged.neoforge.common.Tags;
 import net.neoforged.neoforge.common.data.ItemTagsProvider;
 
@@ -18,12 +19,8 @@ public final class ComputeraItemTagsProvider extends ItemTagsProvider {
 
     @Override
     protected void addTags(HolderLookup.Provider provider) {
-        // Common copper wire tag (kept separate from Machinera c:cables/* per ecosystem isolation rules).
-        tag(ModTags.Items.C_WIRES_COPPER).add(
-                ModItems.COPPER_WIRE.get()
-        );
-        tag(ModTags.Items.C_WIRES)
-                .addTag(ModTags.Items.C_WIRES_COPPER);
+        // Only the uninsulated cable qualifies. Keep other mods' common wire tags unchanged.
+        tag(ModTags.Items.COPPER_CONDUCTORS).add(TagEntry.optionalElement(Computera.COPPER_CABLE));
 
         // Data cable insulation accepts leather standalone and optionally Machinera/modded rubber.
         tag(ModTags.Items.CABLE_INSULATION)

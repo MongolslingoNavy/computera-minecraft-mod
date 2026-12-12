@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cpera:block/display_panel"
+    "model": "cpera:item/display_panel"
   }
 }

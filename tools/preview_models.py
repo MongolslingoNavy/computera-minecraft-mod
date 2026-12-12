@@ -136,8 +136,9 @@ def cord_run(prefix: str, name: str) -> None:
     parts = [(core, (0, 0, 0))]
     for direction in ("north", "south", "east", "up"):
         parts.append((load(f"{prefix}_arm_{direction}.json"), (0, 0, 0)))
-    # neighbour cable one block to the south, showing the double collar joint
+    # The neighbouring cable joins the south arm at its north face.
     parts.append((core, (0, 0, 1)))
+    parts.append((load(f"{prefix}_arm_north.json"), (0, 0, 1)))
     parts.append((load(f"{prefix}_arm_south.json"), (0, 0, 1)))
     render(parts, name)
 

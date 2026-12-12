@@ -102,7 +102,7 @@
           "items": [
             "The primary cabinet stores internal script files, container aliases, and group tags, and supplies 3 FE/t to each open or running §<item;cpera:terminal_crt>.",
             "A §<item;cpera:terminal_teletype> draws 0 FE/t and consumes 1 line of §<item;cpera:paper_tape> per printed output line.",
-            "Cabinets accept Forge Energy directly on any face or receive converted Machinera LV power from an §<item;cpera:eu_adapter> placed on the cabinet or cluster cable."
+            "Cabinets accept Forge Energy directly on any face or receive converted Machinera tier 1 power from an §<item;cpera:eu_adapter> placed on the cabinet or cluster cable."
           ]
         }
       ]

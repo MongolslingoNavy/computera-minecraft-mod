@@ -7,7 +7,7 @@
   ],
   "key": {
     "I": "#c:ingots/iron",
-    "X": "#c:wires/copper",
+    "X": "#cpera:copper_conductors",
     "Q": "#c:dusts/redstone",
     "G": "#c:glass_blocks"
   },

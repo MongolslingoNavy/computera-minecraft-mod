@@ -1,6 +1,6 @@
 {
   "model": {
     "type": "minecraft:model",
-    "model": "cpera:block/logistics_port"
+    "model": "cpera:item/logistics_port"
   }
 }

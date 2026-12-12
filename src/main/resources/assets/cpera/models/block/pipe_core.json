@@ -1,6 +1,7 @@
 {
   "textures": {
     "all": "cpera:block/pipe",
+    "joint": "cpera:block/pipe_flange",
     "particle": "cpera:block/pipe"
   },
   "elements": [
@@ -16,23 +17,23 @@
         12
       ],
       "faces": {
-        "north": {
-          "texture": "#all"
-        },
-        "south": {
-          "texture": "#all"
+        "west": {
+          "texture": "#joint"
         },
         "east": {
-          "texture": "#all"
-        },
-        "west": {
-          "texture": "#all"
-        },
-        "up": {
-          "texture": "#all"
+          "texture": "#joint"
         },
         "down": {
-          "texture": "#all"
+          "texture": "#joint"
+        },
+        "up": {
+          "texture": "#joint"
+        },
+        "north": {
+          "texture": "#joint"
+        },
+        "south": {
+          "texture": "#joint"
         }
       }
     }

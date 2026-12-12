@@ -3,7 +3,6 @@ package com.computera.cpera.client;
 import com.computera.cpera.net.TerminalActionPayload;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
 import net.minecraft.client.gui.components.EditBox;
-import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.client.input.MouseButtonEvent;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.registries.BuiltInRegistries;
@@ -19,12 +18,13 @@ import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
 
-public class AutomationScreen extends Screen {
+public class AutomationScreen extends PanelScreen {
     private static final int WIDTH = 400;
     private static final int HEIGHT = 230;
     private static final int ROW = 18;
     private static final int MAX_ROWS = 6;
 
+    private static final Identifier PICKER = MachineGui.texture("picker");
     private static final int PICK_COLS = 9;
     private static final int PICK_ROWS = 5;
     private static final int PICK_CELL = 20;
@@ -39,8 +39,6 @@ public class AutomationScreen extends Screen {
     private final List<ItemEntry> networkItems = new ArrayList<>();
     private final List<ItemEntry> playerItems = new ArrayList<>();
 
-    private int left;
-    private int top;
     private int ruleScroll;
 
     private boolean pickerOpen;
@@ -55,7 +53,7 @@ public class AutomationScreen extends Screen {
     private EditBox intervalBox;
 
     public AutomationScreen(BlockPos pos, List<String> rules, List<String> items) {
-        super(Component.translatable("cpera.gui.auto.title"));
+        super(Component.translatable("cpera.gui.auto.title"), "automation", WIDTH, HEIGHT);
         this.pos = pos;
         this.rules.addAll(rules);
         for (String line : items) {
@@ -71,20 +69,19 @@ public class AutomationScreen extends Screen {
 
     @Override
     protected void init() {
-        left = (this.width - WIDTH) / 2;
-        top = (this.height - HEIGHT) / 2;
+        super.init();
 
         int y1 = top + 154;
-        int y2 = top + 176;
+        int y2 = top + 181;
         fromBox = box(left + 10, y1, 90, "chest_1");
         toBox = box(left + 110, y1, 90, "chest_2");
-        itemBox = box(left + 210, y1, 100, networkItems.isEmpty() ? "minecraft:iron_ingot" : networkItems.get(0).id());
+        itemBox = box(left + 210, y1, 150, networkItems.isEmpty() ? "minecraft:iron_ingot" : networkItems.get(0).id());
         countBox = box(left + 10, y2, 40, "16");
         intervalBox = box(left + 60, y2, 50, "40");
     }
 
     private EditBox box(int x, int y, int w, String value) {
-        EditBox box = new EditBox(this.font, x, y, w, 14, Component.literal(value));
+        EditBox box = MachineGui.field(this.font, x, y, w, 14, Component.literal(value));
         box.setMaxLength(64);
         box.setValue(value);
         this.addRenderableWidget(box);
@@ -173,9 +170,10 @@ public class AutomationScreen extends Screen {
         }
         int gx = px + 4;
         int gy = pickerGridY();
-        int col = (int) ((mx - gx) / PICK_CELL);
-        int row = (int) ((my - gy) / PICK_CELL);
-        if (col >= 0 && col < PICK_COLS && row >= 0 && row < PICK_ROWS) {
+        int col = (int) Math.floor((mx - gx) / PICK_CELL);
+        int row = (int) Math.floor((my - gy) / PICK_CELL);
+        if (col >= 0 && col < PICK_COLS && row >= 0 && row < PICK_ROWS
+                && (mx - gx) % PICK_CELL < 18 && (my - gy) % PICK_CELL < 18) {
             int index = pickerScroll * PICK_COLS * PICK_ROWS + row * PICK_COLS + col;
             List<ItemEntry> entries = pickerEntries();
             if (index < entries.size()) {
@@ -195,29 +193,28 @@ public class AutomationScreen extends Screen {
     // ------------------------------------------------------------------ input
 
     @Override
-    public boolean mouseClicked(MouseButtonEvent event, boolean doubleClick) {
+    protected boolean clickPanel(MouseButtonEvent event, boolean doubleClick) {
         double mx = event.x();
         double my = event.y();
         if (pickerOpen) {
             return clickPicker(mx, my);
         }
-        if (super.mouseClicked(event, doubleClick)) {
+        if (super.clickPanel(event, doubleClick)) {
             return true;
         }
         int y1 = top + 154;
-        int y2 = top + 176;
 
-        if (inside(mx, my, left + 312, y1 - 1, 18, 18)) {
+        if (inside(mx, my, left + 364, y1 - 1, 18, 18)) {
             openPicker();
             return true;
         }
-        if (inside(mx, my, left + 190, y2, 50, 14)) {
+        if (inside(mx, my, left + 10, top + 204, 56, 16)) {
             String data = fromBox.getValue() + "|" + toBox.getValue() + "|" + itemBox.getValue()
                     + "|" + countBox.getValue() + "|" + intervalBox.getValue();
             send("auto_add", "move", data);
             return true;
         }
-        if (inside(mx, my, left + 250, y2, 50, 14)) {
+        if (inside(mx, my, left + 70, top + 204, 56, 16)) {
             send("request", "", "");
             return true;
         }
@@ -228,11 +225,11 @@ public class AutomationScreen extends Screen {
         for (int i = 0; i < rows; i++) {
             int index = ruleScroll + i;
             int y = top + 30 + i * ROW;
-            if (inside(mx, my, left + WIDTH - 78, y, 34, 14)) {
+            if (inside(mx, my, left + WIDTH - 78, y, 40, 14)) {
                 send("auto_toggle", String.valueOf(index), "");
                 return true;
             }
-            if (inside(mx, my, left + WIDTH - 40, y, 34, 14)) {
+            if (inside(mx, my, left + WIDTH - 34, y, 28, 14)) {
                 send("auto_del", String.valueOf(index), "");
                 return true;
             }
@@ -241,7 +238,7 @@ public class AutomationScreen extends Screen {
     }
 
     @Override
-    public boolean mouseScrolled(double mouseX, double mouseY, double scrollX, double scrollY) {
+    protected boolean scrollPanel(double mouseX, double mouseY, double scrollX, double scrollY) {
         if (pickerOpen) {
             pickerScroll = Math.max(0, Math.min(pickerPageCount() - 1,
                     pickerScroll + (scrollY < 0 ? 1 : -1)));
@@ -252,7 +249,7 @@ public class AutomationScreen extends Screen {
                     ruleScroll + (scrollY < 0 ? 1 : -1)));
             return true;
         }
-        return super.mouseScrolled(mouseX, mouseY, scrollX, scrollY);
+        return super.scrollPanel(mouseX, mouseY, scrollX, scrollY);
     }
 
     private static boolean inside(double mx, double my, int x, int y, int w, int h) {
@@ -262,59 +259,55 @@ public class AutomationScreen extends Screen {
     // ----------------------------------------------------------------- render
 
     @Override
-    public void extractRenderState(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
-        graphics.fill(0, 0, this.width, this.height, 0xB0000000);
-        graphics.fill(left, top, left + WIDTH, top + HEIGHT, 0xF2101812);
-        graphics.fill(left, top, left + WIDTH, top + 2, 0xFF3E7A52);
-
+    protected void drawPanel(GuiGraphicsExtractor graphics, int mouseX, int mouseY, float partialTick) {
         graphics.text(this.font, Component.translatable("cpera.gui.auto.title"),
-                left + 10, top + 8, 0xFF8FE0A8, false);
+                left + 10, top + 8, MachineGui.INK, false);
         int maxRuleScroll = Math.max(0, rules.size() - MAX_ROWS);
         ruleScroll = Math.max(0, Math.min(ruleScroll, maxRuleScroll));
         if (maxRuleScroll > 0) {
             graphics.text(this.font, Component.literal((ruleScroll + 1) + "/" + (maxRuleScroll + 1)),
-                    left + WIDTH - 42, top + 8, 0xFF5F8A6A, false);
+                    left + WIDTH - 42, top + 8, MachineGui.LABEL, false);
         }
 
         int rows = Math.min(rules.size() - ruleScroll, MAX_ROWS);
         if (rules.isEmpty()) {
             graphics.text(this.font, Component.translatable("cpera.gui.auto.empty"),
-                    left + 12, top + 34, 0xFF4F6A58, false);
+                    left + 12, top + 34, MachineGui.DIM, false);
         }
         String moveLabel = Component.translatable("cpera.gui.auto.type.move").getString();
         for (int i = 0; i < rows; i++) {
             int index = ruleScroll + i;
             String[] p = rules.get(index).split("\\|", 7);
             int y = top + 30 + i * ROW;
-            graphics.fill(left + 8, y, left + WIDTH - 84, y + 14, i % 2 == 0 ? 0xFF18261C : 0xFF141F18);
+            graphics.fill(left + 10, y, left + WIDTH - 85, y + 14, i % 2 == 0 ? MachineGui.ROW : MachineGui.ALT_ROW);
             String summary = p.length >= 6
                     ? moveLabel + " " + p[1] + " -> " + p[2]
                       + "  " + p[3] + " x" + p[4] + "  /" + p[5] + "t"
                     : rules.get(index);
-            graphics.text(this.font, trim(summary, 40), left + 12, y + 3,
-                    p.length >= 7 && Boolean.parseBoolean(p[6]) ? 0xFFC8E8D0 : 0xFF6A7A6E, false);
-            drawButton(graphics, left + WIDTH - 78, y, 34, 14,
+            graphics.text(this.font, MachineGui.fit(font, summary, 300), left + 12, y + 3,
+                    p.length >= 7 && Boolean.parseBoolean(p[6]) ? MachineGui.TEXT : MachineGui.DIM, false);
+            drawButton(graphics, left + WIDTH - 78, y, 40, 14,
                     Component.translatable("cpera.gui.auto.toggle"), mouseX, mouseY);
-            drawButton(graphics, left + WIDTH - 40, y, 34, 14,
+            drawButton(graphics, left + WIDTH - 34, y, 28, 14,
                     Component.translatable("cpera.gui.auto.delete"), mouseX, mouseY);
         }
 
         int y1 = top + 154;
-        int y2 = top + 176;
-        graphics.text(this.font, Component.translatable("cpera.gui.auto.from"), left + 10, y1 - 10, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("cpera.gui.auto.to"), left + 110, y1 - 10, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("cpera.gui.auto.item"), left + 210, y1 - 10, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("cpera.gui.auto.count"), left + 10, y2 - 10, 0xFF5F8A6A, false);
-        graphics.text(this.font, Component.translatable("cpera.gui.auto.interval"), left + 60, y2 - 10, 0xFF5F8A6A, false);
+        int y2 = top + 181;
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.from"), left + 10, y1 - 10, MachineGui.LABEL, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.to"), left + 110, y1 - 10, MachineGui.LABEL, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.item"), left + 210, y1 - 10, MachineGui.LABEL, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.count"), left + 10, y2 - 10, MachineGui.LABEL, false);
+        graphics.text(this.font, Component.translatable("cpera.gui.auto.interval"), left + 60, y2 - 10, MachineGui.LABEL, false);
 
         drawItemButton(graphics, mouseX, mouseY);
 
-        drawButton(graphics, left + 190, y2, 50, 14,
+        drawButton(graphics, left + 10, top + 204, 56, 16,
                 Component.translatable("cpera.gui.auto.add"), mouseX, mouseY);
-        drawButton(graphics, left + 250, y2, 50, 14,
+        drawButton(graphics, left + 70, top + 204, 56, 16,
                 Component.translatable("cpera.gui.auto.back"), mouseX, mouseY);
 
-        super.extractRenderState(graphics, mouseX, mouseY, partialTick);
+        super.drawPanel(graphics, mouseX, mouseY, partialTick);
 
         if (pickerOpen) {
             drawPicker(graphics, mouseX, mouseY);
@@ -322,29 +315,28 @@ public class AutomationScreen extends Screen {
     }
 
     private void drawItemButton(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
-        int x = left + 312;
+        int x = left + 364;
         int y = top + 153;
         boolean hover = mouseX >= x && mouseX < x + 18 && mouseY >= y && mouseY < y + 18;
-        graphics.fill(x, y, x + 18, y + 18, hover ? 0xFF2E5E40 : 0xFF213828);
-        graphics.fill(x, y, x + 18, y + 1, 0xFF3E7A52);
+        MachineGui.slot(graphics, x, y, hover);
         Item item = itemOf(itemBox.getValue());
         if (item != null && item != Items.AIR) {
             graphics.item(new ItemStack(item), x + 1, y + 1);
         } else {
-            graphics.text(this.font, "?", x + 6, y + 5, 0xFF6A7A6E, false);
+            graphics.text(this.font, "?", x + 6, y + 5, MachineGui.DIM, false);
         }
         if (hover) {
             graphics.text(this.font, Component.translatable("cpera.gui.auto.pick"),
-                    x - 6, y - 12, 0xFFE0C86A, false);
+                    x + 18 - font.width(Component.translatable("cpera.gui.auto.pick")), y - 12, MachineGui.ACCENT, false);
         }
     }
 
     private void drawPicker(GuiGraphicsExtractor graphics, int mouseX, int mouseY) {
         int px = pickerLeft();
         int py = pickerTop();
-        graphics.fill(0, 0, this.width, this.height, 0x90000000);
-        graphics.fill(px - 2, py - 2, px + PICK_W + 2, py + PICK_H + 2, 0xFF3E7A52);
-        graphics.fill(px, py, px + PICK_W, py + PICK_H, 0xF0141F18);
+        graphics.nextStratum();
+        graphics.fill(left, top, left + WIDTH, top + HEIGHT, 0x990D151C);
+        MachineGui.panel(graphics, PICKER, px, py, PICK_W, PICK_H);
 
         Component[] tabs = {
                 Component.translatable("cpera.gui.auto.tab.network"),
@@ -353,9 +345,8 @@ public class AutomationScreen extends Screen {
         for (int tab = 0; tab < 3; tab++) {
             int tx = px + 4 + tab * 56;
             boolean sel = tab == pickerTab;
-            graphics.fill(tx, py + 4, tx + 54, py + 16, sel ? 0xFF2E5E40 : 0xFF1B2A20);
-            graphics.text(this.font, trim(tabs[tab].getString(), 9), tx + 3, py + 6,
-                    sel ? 0xFFD8F0E0 : 0xFF8FB09A, false);
+            MachineGui.button(graphics, font, tx, py + 4, 54, 12, tabs[tab], mouseX, mouseY,
+                    sel ? MachineGui.Sprite.ACTIVE : MachineGui.Sprite.BUTTON);
         }
         drawButton(graphics, px + PICK_W - 16, py + 3, 13, 13, Component.literal("x"), mouseX, mouseY);
 
@@ -366,7 +357,7 @@ public class AutomationScreen extends Screen {
         hoveredId = null;
         if (entries.isEmpty()) {
             graphics.text(this.font, Component.translatable("cpera.gui.auto.pick_empty"),
-                    gx + 2, gy + 30, 0xFF5F8A6A, false);
+                    gx + 4, gy + 30, MachineGui.LABEL, false);
         }
         for (int row = 0; row < PICK_ROWS; row++) {
             for (int col = 0; col < PICK_COLS; col++) {
@@ -378,8 +369,7 @@ public class AutomationScreen extends Screen {
                 int x = gx + col * PICK_CELL;
                 int y = gy + row * PICK_CELL;
                 boolean hover = mouseX >= x && mouseX < x + 18 && mouseY >= y && mouseY < y + 18;
-                graphics.fill(x, y, x + 18, y + 18, hover ? 0xFFE0C86A : 0xFF2A4A34);
-                graphics.fill(x + 1, y + 1, x + 17, y + 17, 0xFF18261C);
+                MachineGui.slot(graphics, x, y, hover);
                 Item item = itemOf(entry.id());
                 if (item != null && item != Items.AIR) {
                     ItemStack stack = new ItemStack(item, (int) Math.min(entry.count(), 64));
@@ -392,42 +382,20 @@ public class AutomationScreen extends Screen {
             }
         }
 
-        int footer = py + PICK_H - 12;
-        if (hoveredId != null) {
-            graphics.text(this.font, trim(hoveredId, 40), gx + 1, footer, 0xFFD8F0E0, false);
-        } else {
-            graphics.text(this.font, Component.translatable("cpera.gui.auto.pick_hint"),
-                    gx + 1, footer, 0xFF5F8A6A, false);
-        }
-        graphics.text(this.font, Component.literal((pickerScroll + 1) + "/" + pickerPageCount()),
-                px + PICK_W - 26, footer, 0xFF5F8A6A, false);
+        int footer = py + PICK_H - 14;
+        String hint = hoveredId != null ? hoveredId : Component.translatable("cpera.gui.auto.pick_hint").getString();
+        graphics.text(font, MachineGui.fit(font, hint, PICK_W - 38), px + 7, footer, MachineGui.LABEL, false);
+        String page = (pickerScroll + 1) + "/" + pickerPageCount();
+        graphics.text(font, page, px + PICK_W - 7 - font.width(page), footer, MachineGui.ACCENT, false);
     }
 
     private static Item itemOf(String id) {
         return com.computera.cpera.util.ItemFilter.previewItem(id);
     }
 
-    private void drawButton(GuiGraphicsExtractor graphics, int x, int y, int w, int h,
-                            Component label, int mouseX, int mouseY) {
-        boolean hover = mouseX >= x && mouseX < x + w && mouseY >= y && mouseY < y + h;
-        graphics.fill(x, y, x + w, y + h, hover ? 0xFF2E5E40 : 0xFF213828);
-        graphics.fill(x, y, x + w, y + 1, 0xFF3E7A52);
-        int tx = x + (w - this.font.width(label)) / 2;
-        graphics.text(this.font, label, tx, y + (h - 8) / 2, 0xFFC8E8D0, false);
-    }
-
-    private String trim(String text, int max) {
-        return this.font.width(text) <= max * 6 ? text : this.font.plainSubstrByWidth(text, max * 6) + "…";
-    }
-
     @Override
     public void onClose() {
         send("close", "", "");
         super.onClose();
-    }
-
-    @Override
-    public boolean isPauseScreen() {
-        return false;
     }
 }
