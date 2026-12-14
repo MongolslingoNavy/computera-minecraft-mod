@@ -203,13 +203,18 @@ public final class ComputeraCommands {
         BlockPos destPort = origin.north();
         BlockPos destChest = destPort.north();
         BlockPos pipePos = origin.west();
-        BlockPos euPos = origin.above();
+        BlockPos adapterPos = origin.above();
+        BlockPos secondAdapter = adapterPos.above();
         BlockPos cratePos = origin.below();
         BlockPos remotePos = origin.east(12);
 
         Map<BlockPos, BlockState> previous = new LinkedHashMap<>();
         for (BlockPos pos : List.of(cabinetPos, cablePos, terminalPos,
-                sourcePort, sourceChest, destPort, destChest, pipePos, euPos, cratePos, remotePos)) {
+                sourcePort, sourceChest, destPort, destChest, pipePos, adapterPos, secondAdapter, cratePos, remotePos)) {
+            if (!level.isEmptyBlock(pos) || (pos.equals(remotePos) && !level.isEmptyBlock(pos.above()))) {
+                source.sendFailure(Component.translatable("cpera.audit.space"));
+                return 0;
+            }
             previous.put(pos, level.getBlockState(pos));
         }
 
@@ -465,21 +470,49 @@ public final class ComputeraCommands {
             long destCount = destHandler == null ? -1 : destHandler.getAmountAsLong(0);
             ok &= check(results, "pipe moved 4 diamonds via #tag filter", pipeMoved == 4 && destCount == 4);
 
-            level.setBlock(euPos, ModBlocks.EU_ADAPTER.get().defaultBlockState(), 3);
-            if (level.getBlockEntity(euPos) instanceof com.computera.cpera.blockentity.EuAdapterBlockEntity adapter) {
-                adapter.serverTick();
-                boolean mhera = com.computera.cpera.compat.MachineraEu.available();
-                results.add("INFO Machinera present=" + mhera + " euBridge=" + adapter.connected());
-                if (mhera) {
-                    ok &= check(results, "EU adapter joined Machinera grid", adapter.connected());
+            level.setBlock(adapterPos, ModBlocks.EU_ADAPTER.get().defaultBlockState(), 3);
+            level.setBlock(secondAdapter, ModBlocks.EU_ADAPTER.get().defaultBlockState(), 3);
+            var port = level.getCapability(Capabilities.Energy.BLOCK, adapterPos, net.minecraft.core.Direction.EAST);
+            var view = level.getCapability(Capabilities.Energy.BLOCK, adapterPos, null);
+            if (level.getBlockEntity(adapterPos) instanceof com.computera.cpera.blockentity.EuAdapterBlockEntity adapter
+                    && level.getBlockEntity(secondAdapter) instanceof com.computera.cpera.blockentity.EuAdapterBlockEntity neighbor
+                    && port != null && view != null && cabinet != null) {
+                ok &= check(results, "native FE capacities",
+                        port.getCapacityAsLong() == 100_000 && cabinet.energy().getCapacityAsLong() == 1_000_000);
+                try (Transaction root = Transaction.openRoot()) {
+                    ok &= check(results, "unsided FE is read-only", view.insert(5, root) == 0);
+                    try (Transaction child = Transaction.open(root)) {
+                        ok &= check(results, "adapter input limit per call", port.insert(15_000, child) == 10_000);
+                        child.commit();
+                    }
+                    try (Transaction child = Transaction.open(root)) {
+                        port.extract(5_000, child);
+                    }
+                    ok &= check(results, "adapter child rollback", port.getAmountAsLong() == 10_000);
                 }
+                ok &= check(results, "adapter root rollback", port.getAmountAsLong() == 0);
                 try (Transaction transaction = Transaction.openRoot()) {
-                    adapter.energy().insert(10_000, transaction);
+                    port.insert(10_000, transaction);
+                    port.insert(2_000, transaction);
                     transaction.commit();
                 }
+                try (Transaction transaction = Transaction.openRoot()) {
+                    ok &= check(results, "adapter output limit per call", port.extract(12_000, transaction) == 10_000);
+                }
+                long startFe = cabinet.energy().getAmountAsLong();
                 adapter.serverTick();
-                ok &= check(results, "EU adapter powers cabinet",
-                        cabinet != null && cabinet.energy().getAmountAsInt() > 0);
+                adapter.serverTick();
+                ok &= check(results, "cluster transfer shares one tick budget",
+                        cabinet.energy().getAmountAsLong() - startFe == 1_000
+                                && adapter.sentThisTick() == 1_000 && port.getAmountAsLong() == 11_000
+                                && neighbor.energy().getAmountAsLong() == 0);
+                level.setBlock(adapterPos, Blocks.AIR.defaultBlockState(), 3);
+                try (Transaction transaction = Transaction.openRoot()) {
+                    ok &= check(results, "removed adapter rejects stale capabilities",
+                            port.insert(100, transaction) == 0 && port.extract(100, transaction) == 0);
+                }
+            } else {
+                ok &= check(results, "cluster adapter and cabinet FE ports", false);
             }
             level.setBlock(cratePos, ModBlocks.CRATE.get().defaultBlockState(), 3);
             if (level.getBlockEntity(cratePos) instanceof com.computera.cpera.blockentity.CrateBlockEntity crate) {
@@ -517,30 +550,42 @@ public final class ComputeraCommands {
         var cable = net.minecraft.core.registries.BuiltInRegistries.BLOCK.getValue(
                 net.minecraft.resources.Identifier.parse("mhera:copper_cable"));
         if (generator == null || generator == Blocks.AIR || cable == null || cable == Blocks.AIR) {
-            source.sendFailure(Component.literal("Machinera generator/cable unavailable"));
+            source.sendFailure(Component.translatable("cpera.audit.missing"));
             return 0;
         }
         BlockPos origin = new BlockPos(2, Math.min(250, level.getMaxY() - 10), 50);
         level.getChunkAt(origin);
-        var positions = List.of(origin, origin.east(), origin.east(2), origin.east(3), origin.east(4), origin.east(5));
+        // Three isolated fixtures in one chunk. Each generator gets one piece of coal.
+        BlockPos direct = origin.south(3);
+        BlockPos wired = origin.south(6);
+        var positions = List.of(origin, origin.east(), origin.east(2), origin.east(3), origin.east(4), origin.east(5),
+                direct, direct.east(), wired, wired.east(), wired.east(2));
         if (positions.stream().anyMatch(pos -> !level.isEmptyBlock(pos))) {
-            source.sendFailure(Component.literal("Power test requires empty space"));
+            source.sendFailure(Component.translatable("cpera.audit.space"));
             return 0;
         }
         int chunkX = origin.getX() >> 4;
         int chunkZ = origin.getZ() >> 4;
         boolean addedTicket = level.setChunkForced(chunkX, chunkZ, true);
-        level.setBlock(origin, generator.defaultBlockState(), 3);
         level.setBlock(origin.east(), cable.defaultBlockState(), 3);
         level.setBlock(origin.east(2), ModBlocks.EU_ADAPTER.get().defaultBlockState(), 3);
         level.setBlock(origin.east(3), ModBlocks.CABLE.get().defaultBlockState(), 3);
         level.setBlock(origin.east(4), ModBlocks.CABLE.get().defaultBlockState(), 3);
         level.setBlock(origin.east(5), ModBlocks.CABINET.get().defaultBlockState(), 3);
-        var fuel = level.getCapability(Capabilities.Item.BLOCK, origin, null);
-        if (fuel != null) {
-            try (var transaction = Transaction.openRoot()) {
-                fuel.insert(ItemResource.of(new ItemStack(Items.COAL)), 8, transaction);
-                transaction.commit();
+        level.setBlock(direct.east(), ModBlocks.CABINET.get().defaultBlockState(), 3);
+        level.setBlock(wired.east(), cable.defaultBlockState(), 3);
+        level.setBlock(wired.east(2), ModBlocks.CABINET.get().defaultBlockState(), 3);
+        for (BlockPos pos : List.of(origin, direct, wired)) {
+            level.setBlock(pos, generator.defaultBlockState(), 3);
+            for (var side : net.minecraft.core.Direction.values()) {
+                var fuel = level.getCapability(Capabilities.Item.BLOCK, pos, side);
+                if (fuel == null) continue;
+                try (var transaction = Transaction.openRoot()) {
+                    if (fuel.insert(ItemResource.of(new ItemStack(Items.COAL)), 1, transaction) == 1) {
+                        transaction.commit();
+                        break;
+                    }
+                }
             }
         }
         long start = level.getGameTime();
@@ -569,10 +614,13 @@ public final class ComputeraCommands {
                 net.neoforged.neoforge.common.NeoForge.EVENT_BUS.unregister(this);
                 long energy = level.getBlockEntity(origin.east(5)) instanceof CabinetBlockEntity cabinet
                         ? cabinet.energy().getAmountAsLong() : 0;
-                source.sendSuccess(() -> Component.literal("[Computera] POWER RESULT: "
-                        + (beforeDisconnect > 0 && energy == beforeDisconnect ? "PASS" : "FAIL")
-                        + " generator -> copper cable -> EU adapter -> 2 data cables -> cabinet: "
-                        + energy + " FE; disconnected cable stops transfer=" + (energy == beforeDisconnect)), false);
+                long directFe = level.getBlockEntity(direct.east()) instanceof CabinetBlockEntity cabinet
+                        ? cabinet.energy().getAmountAsLong() : 0;
+                long wiredFe = level.getBlockEntity(wired.east(2)) instanceof CabinetBlockEntity cabinet
+                        ? cabinet.energy().getAmountAsLong() : 0;
+                boolean passed = beforeDisconnect > 0 && energy == beforeDisconnect && directFe > 0 && wiredFe > 0;
+                source.sendSuccess(() -> Component.translatable("cpera.audit.result",
+                        passed ? "PASS" : "FAIL", directFe, wiredFe, energy, energy == beforeDisconnect), false);
                 for (BlockPos pos : positions) {
                     if (level.getBlockEntity(pos) instanceof net.minecraft.world.Container container) {
                         container.clearContent();
@@ -586,7 +634,7 @@ public final class ComputeraCommands {
             }
         };
         net.neoforged.neoforge.common.NeoForge.EVENT_BUS.addListener(listener);
-        source.sendSuccess(() -> Component.literal("[Computera] power test running for 200 ticks"), false);
+        source.sendSuccess(() -> Component.translatable("cpera.audit.started"), false);
         return 1;
     }
 
@@ -598,8 +646,15 @@ public final class ComputeraCommands {
     private static BlockPos findOrigin(ServerLevel level, BlockPos around) {
         int x = around.getX() + 2;
         int z = around.getZ() + 2;
-        int surface = level.getHeight(net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x, z);
-        return new BlockPos(x, surface + 3, z);
+        int surface = level.getMinY();
+        for (int dx = -1; dx <= 12; dx++) {
+            for (int dz = -2; dz <= 2; dz++) {
+                level.getChunkAt(new BlockPos(x + dx, 0, z + dz));
+                surface = Math.max(surface, level.getHeight(
+                        net.minecraft.world.level.levelgen.Heightmap.Types.WORLD_SURFACE, x + dx, z + dz));
+            }
+        }
+        return new BlockPos(x, Math.min(level.getMaxY() - 4, surface + 3), z);
     }
 
     private ComputeraCommands() {

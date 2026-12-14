@@ -1,166 +1,93 @@
 package com.computera.cpera.blockentity;
 
-import com.computera.cpera.Computera;
-import com.computera.cpera.compat.MachineraEu;
+import com.computera.cpera.cluster.ClusterManager;
 import com.computera.cpera.registry.ModBlockEntities;
+import com.computera.cpera.registry.ModBlocks;
+import java.util.LinkedHashSet;
+import java.util.Set;
 import net.minecraft.core.BlockPos;
+import net.minecraft.core.Direction;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
-import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
-import net.neoforged.neoforge.transfer.transaction.Transaction;
+import net.minecraft.world.level.storage.ValueInput;
+import net.minecraft.world.level.storage.ValueOutput;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
+import net.neoforged.neoforge.transfer.energy.EnergyHandlerUtil;
 import org.jetbrains.annotations.Nullable;
 
+/** Cluster Power Adapter. The existing eu_adapter block and block entity IDs remain valid. */
 public class EuAdapterBlockEntity extends BlockEntity {
-    private final SimpleEnergyHandler energy = new SimpleEnergyHandler(100_000, 10_000, 10_000);
-
-    private boolean registered;
+    private static final int CLUSTER_LIMIT = 1_000;
+    private final ClusterEnergy energy = new ClusterEnergy(this, 100_000);
     private long lastTick = Long.MIN_VALUE;
-    @Nullable
-    private Object port;
+    private int sent;
 
     public EuAdapterBlockEntity(BlockPos pos, BlockState state) {
         super(ModBlockEntities.EU_ADAPTER.get(), pos, state);
     }
 
-    public SimpleEnergyHandler energy() {
+    /** Internal storage. Platform callers receive a live, sided port instead. */
+    public EnergyHandler energy() {
         return energy;
     }
 
-    public boolean connected() {
-        return registered;
+    /** A directionless query can inspect the buffer but cannot move energy. */
+    public EnergyHandler energyPort(@Nullable Direction side) {
+        return energy.port(side != null);
     }
 
+    /** Returns the committed transfer to cabinets for the current server tick. */
+    public int sentThisTick() {
+        return level != null && level.getGameTime() == lastTick ? sent : 0;
+    }
+
+    /** Distribute one shared budget across unique, loaded cabinets only. */
     public void serverTick() {
-        if (!(level instanceof ServerLevel serverLevel)) {
-            return;
+        if (isRemoved() || !(level instanceof ServerLevel serverLevel)) return;
+        if (lastTick != serverLevel.getGameTime()) {
+            lastTick = serverLevel.getGameTime();
+            sent = 0;
         }
-        lastTick = serverLevel.getGameTime();
-        if (!registered && MachineraEu.available()) {
-            connect(serverLevel);
-        }
-        pushPower(serverLevel);
-    }
-
-    private void connect(ServerLevel serverLevel) {
-        port = MachineraEu.createPort(worldPosition, this::isRemoved, () -> lastTick, offeredFe -> {
-            int amount = (int) Math.min(Integer.MAX_VALUE, Math.floor(Math.max(0.0, offeredFe)));
-            if (amount <= 0) {
-                return 0.0;
-            }
-            int inserted;
-            try (Transaction transaction = Transaction.openRoot()) {
-                inserted = energy.insert(amount, transaction);
-                if (inserted > 0) {
-                    transaction.commit();
-                }
-            }
-            if (inserted > 0) {
-                setChanged();
-            }
-            return inserted;
-        });
-        registered = MachineraEu.register(serverLevel, port);
-        if (registered) {
-            Computera.LOGGER.info("EU adapter connected to Machinera grid at {}", worldPosition.toShortString());
-        }
-    }
-
-    private void pushPower(ServerLevel serverLevel) {
-        if (energy.getAmountAsInt() <= 0) {
-            return;
-        }
-        int budget = Math.min(energy.getAmountAsInt(), 1000);
-        java.util.Set<BlockPos> targets = new java.util.LinkedHashSet<>();
-        for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.values()) {
+        if (energy.getAmountAsLong() == 0 || sent >= CLUSTER_LIMIT) return;
+        Set<BlockPos> targets = new LinkedHashSet<>();
+        for (Direction direction : Direction.values()) {
             BlockPos neighbor = worldPosition.relative(direction);
-            if (!serverLevel.hasChunkAt(neighbor)) {
+            if (!serverLevel.hasChunkAt(neighbor)) continue;
+            BlockState state = serverLevel.getBlockState(neighbor);
+            if (state.is(ModBlocks.CABINET.get())) {
+                targets.add(neighbor);
+            } else if (!state.is(ModBlocks.CABLE.get()) && !state.is(ModBlocks.LOGISTICS_PIPE.get())) {
                 continue;
             }
-            if (serverLevel.getBlockEntity(neighbor) instanceof EuAdapterBlockEntity) {
-                continue;
-            }
-            targets.add(neighbor);
-            var neighborState = serverLevel.getBlockState(neighbor);
-            if (neighborState.is(com.computera.cpera.registry.ModBlocks.CABLE.get())
-                    || neighborState.is(com.computera.cpera.registry.ModBlocks.LOGISTICS_PIPE.get())
-                    || neighborState.is(com.computera.cpera.registry.ModBlocks.CABINET.get())) {
-                var cluster = com.computera.cpera.cluster.ClusterManager.clusterFor(serverLevel, neighbor);
-                if (cluster != null) {
-                    targets.addAll(cluster.cabinets());
-                }
-            }
+            var cluster = ClusterManager.clusterFor(serverLevel, neighbor);
+            if (cluster != null) targets.addAll(cluster.cabinets());
         }
         for (BlockPos target : targets) {
-            if (budget <= 0) {
-                break;
-            }
-            if (target.equals(worldPosition) || !serverLevel.hasChunkAt(target)) {
-                continue;
-            }
-            if (serverLevel.getBlockEntity(target) instanceof EuAdapterBlockEntity) {
-                continue;
-            }
-            net.minecraft.core.Direction side = null;
-            for (net.minecraft.core.Direction direction : net.minecraft.core.Direction.values()) {
-                if (worldPosition.relative(direction).equals(target)) {
-                    side = direction.getOpposite();
-                    break;
-                }
-            }
-            var handler = serverLevel.getCapability(Capabilities.Energy.BLOCK, target, side);
-            if (handler == null) {
-                continue;
-            }
-            try (Transaction transaction = Transaction.openRoot()) {
-                int inserted = handler.insert(budget, transaction);
-                if (inserted > 0) {
-                    if (energy.extract(inserted, transaction) != inserted) {
-                        continue;
-                    }
-                    transaction.commit();
-                    setChanged();
-                    if (serverLevel.getBlockEntity(target) instanceof CabinetBlockEntity cabinet) {
-                        cabinet.setChanged();
-                    }
-                    budget -= inserted;
-                }
+            if (sent >= CLUSTER_LIMIT || energy.getAmountAsLong() == 0) break;
+            if (!target.equals(worldPosition) && serverLevel.hasChunkAt(target)
+                    && serverLevel.getBlockEntity(target) instanceof CabinetBlockEntity cabinet
+                    && !cabinet.isRemoved()) {
+                sent += EnergyHandlerUtil.move(energy, cabinet.energy(), CLUSTER_LIMIT - sent, null);
             }
         }
     }
 
     @Override
-    protected void saveAdditional(net.minecraft.world.level.storage.ValueOutput output) {
+    protected void saveAdditional(ValueOutput output) {
         super.saveAdditional(output);
         energy.serialize(output.child("Energy"));
+        if (sentThisTick() > 0) {
+            output.putLong("TransferTick", lastTick);
+            output.putInt("TransferredFe", sent);
+        }
     }
 
     @Override
-    protected void loadAdditional(net.minecraft.world.level.storage.ValueInput input) {
+    protected void loadAdditional(ValueInput input) {
         super.loadAdditional(input);
         input.child("Energy").ifPresent(energy::deserialize);
-    }
-
-    @Override
-    public void onChunkUnloaded() {
-        if (registered && level instanceof ServerLevel serverLevel) {
-            MachineraEu.unregister(serverLevel, port);
-        }
-        registered = false;
-        port = null;
-        lastTick = Long.MIN_VALUE;
-        super.onChunkUnloaded();
-    }
-
-    @Override
-    public void setRemoved() {
-        if (registered && level instanceof ServerLevel serverLevel) {
-            MachineraEu.unregister(serverLevel, port);
-        }
-        registered = false;
-        port = null;
-        lastTick = Long.MIN_VALUE;
-        super.setRemoved();
+        lastTick = input.getLongOr("TransferTick", Long.MIN_VALUE);
+        sent = Math.clamp(input.getIntOr("TransferredFe", 0), 0, CLUSTER_LIMIT);
     }
 }

@@ -76,13 +76,8 @@ public class EuAdapterBlock extends Block implements EntityBlock {
     protected InteractionResult useWithoutItem(BlockState state, Level level, BlockPos pos, Player player,
                                                BlockHitResult hitResult) {
         if (!level.isClientSide() && level.getBlockEntity(pos) instanceof EuAdapterBlockEntity adapter) {
-            Component status = !com.computera.cpera.compat.MachineraEu.available()
-                    ? Component.translatable("cpera.msg.eu_adapter.not_installed")
-                    : Component.translatable(adapter.connected()
-                            ? "cpera.msg.eu_adapter.connected"
-                            : "cpera.msg.eu_adapter.disconnected");
-            player.sendSystemMessage(Component.translatable(
-                    "cpera.msg.eu_adapter.status", adapter.energy().getAmountAsLong(), status));
+            player.sendSystemMessage(Component.translatable("cpera.msg.eu_adapter.status",
+                    adapter.energy().getAmountAsLong(), adapter.energy().getCapacityAsLong(), adapter.sentThisTick()));
         }
         return InteractionResult.SUCCESS;
     }

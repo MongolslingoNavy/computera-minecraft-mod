@@ -8,8 +8,11 @@ import net.neoforged.neoforge.network.handling.IPayloadContext;
 import net.neoforged.neoforge.network.registration.PayloadRegistrar;
 
 public final class ComputeraNetwork {
+    // 4.x servers and clients must agree on the native FE adapter and its telemetry.
+    private static final String PROTOCOL_VERSION = "4";
+
     public static void register(RegisterPayloadHandlersEvent event) {
-        PayloadRegistrar registrar = event.registrar("1");
+        PayloadRegistrar registrar = event.registrar(PROTOCOL_VERSION);
         registrar.playToClient(TerminalStatePayload.TYPE, TerminalStatePayload.STREAM_CODEC);
         registrar.playToClient(TerminalLinesPayload.TYPE, TerminalLinesPayload.STREAM_CODEC);
         registrar.playToClient(TerminalFilePayload.TYPE, TerminalFilePayload.STREAM_CODEC);

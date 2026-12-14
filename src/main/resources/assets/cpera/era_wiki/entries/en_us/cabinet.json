@@ -49,7 +49,7 @@
             ],
             [
               "FE buffer",
-              "1,000,000 FE (10,000 FE/t max input and output)"
+              "1,000,000 FE (10,000 FE per input or output call)"
             ],
             [
               "Wireless bindings",

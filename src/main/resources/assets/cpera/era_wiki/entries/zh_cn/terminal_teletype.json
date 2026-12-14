@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:terminal_teletype> 是早期无电环境下的集群命令行操作台。它不消耗任何 FE 或 EU 电力，依靠消耗 §<item;cpera:paper_tape> 记录每一行输出，可执行文件编辑、脚本调度与命令行物资存取。"
+          "text": "§<item;cpera:terminal_teletype> 是早期无电环境下的集群命令行操作台。它不消耗任何 FE 电力，依靠消耗 §<item;cpera:paper_tape> 记录每一行输出，可执行文件编辑、脚本调度与命令行物资存取。"
         },
         {
           "type": "table",

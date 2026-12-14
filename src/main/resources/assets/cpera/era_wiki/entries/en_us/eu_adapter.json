@@ -2,16 +2,16 @@
   "id": "eu_adapter",
   "category": "cluster_hardware",
   "order": 50,
-  "title": "EU Adapter",
-  "summary": "Converts Machinera EU at 1 EU = 4 FE for adjacent Computer Cabinets or cable clusters. Voltage tier 1, max voltage 32 EU/p.",
+  "title": "Cluster Power Adapter",
+  "summary": "Stores 100,000 FE and supplies up to 1,000 FE/t in total to adjacent cabinets or connected clusters.",
   "icon": "cpera:eu_adapter",
   "tags": [
     "cpera",
     "eu_adapter",
     "mhera",
-    "eu",
     "fe",
-    "power"
+    "power",
+    "Cluster Power Adapter"
   ],
   "item_bindings": [
     "cpera:eu_adapter"
@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;cpera:eu_adapter> converts EU from a Machinera (§<link;mhera:getting_started#overview;Machinera getting started>) power grid into Forge Energy for Computera clusters. When Machinera is not installed, the block can still be crafted and placed as a standalone 100,000 FE energy buffer."
+          "text": "Connect the §<item;cpera:eu_adapter> to any FE source. Cabinets also accept FE directly. Use the adapter to supply cabinets over data cables or logistics pipes."
         },
         {
           "type": "table",
@@ -37,31 +37,23 @@
               "cpera:eu_adapter"
             ],
             [
-              "Conversion ratio",
-              "1 EU = 4 FE (stops drawing EU when full)"
+              "Buffer",
+              "100,000 FE"
             ],
             [
-              "EU input tier",
-              "Voltage tier 1, max voltage 32 EU/p, one packet per tick"
+              "Input or output per call",
+              "10,000 FE"
             ],
             [
-              "Internal buffer",
-              "25,000 EU (100,000 FE)"
-            ],
-            [
-              "Active FE push rate",
-              "Up to 1,000 FE/t to neighbors and cluster cabinets"
-            ],
-            [
-              "FE capability I/O",
-              "10,000 FE/t"
+              "Combined cluster output",
+              "1,000 FE/t"
             ]
           ]
         },
         {
           "type": "recipe",
           "item": "cpera:eu_adapter",
-          "title": "EU Adapter recipe"
+          "title": "Cluster Power Adapter recipe"
         }
       ]
     },
@@ -72,9 +64,8 @@
         {
           "type": "bullets",
           "items": [
-            "Use a §<link;mhera:lv_transformer#overview;Tier 1–2 Transformer> for the final step down to 32 EU/p before connecting the adapter.",
-            "Place the adapter directly against a §<item;cpera:cabinet> or adjacent to a §<item;cpera:cable> or §<item;cpera:logistics_pipe> to push up to 1,000 FE/t across all cabinets in that cluster (adapters skip other EU Adapters to prevent loops).",
-            "Right-click empty-handed to check stored FE and Machinera grid connection state; sneak-right-clicking with a wrench preserves buffered energy."
+            "Place it next to a §<item;cpera:cabinet>, §<item;cpera:cable> or §<item;cpera:logistics_pipe>. Each cabinet gets a single share even if several paths reach it. Adapters do not feed one another.",
+            "Right-click with an empty hand to inspect stored FE and delivery this tick. Sneak and right-click with a wrench to preserve the buffer when moving the block."
           ]
         }
       ]

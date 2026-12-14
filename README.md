@@ -4,17 +4,17 @@
 
 ![计算纪元 (Computera) 项目封面](assets/brand/cover.jpg)
 
-> 3.9.9 是纪元系列模组 3.x 的最后一次更新。后续版本将大幅改动电力系统。
+> `main` 维护 4.x。3.9.9 保留在 `Legacy` 分支。
 
 **Computera（计算纪元，Mod ID：`cpera`）** 是 **Machinera（机电纪元，`mhera`）** 生态的计算机与物流自动化附属模组，也可独立安装运行。
 
 ## 下载与安装
 
-**当前版本为 3.9.9。** 从 Releases 下载 `cpera-neoforge-26.1.2-3.9.9.jar`，放入对应 NeoForge 实例的 `mods/` 目录。联机时客户端与专服需安装同一份 JAR。升级版本前请备份存档。 [中文使用说明](docs/README_zh.md) · [当前实现规格](docs/DESIGN.md)
+将本地构建的 `cpera-neoforge-26.1.2-4.0.0.jar`放入对应 NeoForge 实例的 `mods/` 目录。联机时客户端与专服需安装同一份 JAR。升级版本前请备份存档。 [中文使用说明](docs/README_zh.md) · [当前实现规格](docs/DESIGN.md)
 
 | Minecraft | 加载器 | Java | 可选联动 | 构建产物 |
 | --- | --- | ---: | --- | --- |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | Machinera (`mhera`) 2.2.0+ | `cpera-neoforge-26.1.2-3.9.9.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | Machinera (`mhera`) 4.x | `cpera-neoforge-26.1.2-4.0.0.jar` |
 
 算力集群从计算机机柜开始搭建。单台机柜提供 8 个计算卡槽与 2 个硬盘槽，装入 I 至 V 级计算卡可分别提供 2/4/8/16/32 线程；同维度内的设备通过面贴或数据线缆相连，即可组成同一集群，线缆搜索距离不超过 64 格，单集群最多容纳 32 台机柜（上限 8192 线程）。电传打字机终端采用纯文本命令行，需装入纸带（8192 行/卷）并按输出行数消耗；CRT 显示终端在有人查看或运行程序时从主机柜扣除 3 FE/t，提供图形调度界面（支持多人同时打开，共用同一线程与输出）并可切回命令行。终端内置 Python 风格脚本子集，代码经词法与语法分析编译为字节码，每集群每 tick 共有 200,000 指令预算，由运行中的终端均分执行。程序保存在机柜或硬盘（每块 16 个文件，通过 `hd1:` 与 `hd2:` 访问）中，可用闪存模块或贴靠终端的打孔机配合打孔卡迁移。游戏内合成《计算纪元手册》可随时查阅 11 页入门指南。 [玩家指南与终端命令](docs/README_zh.md)
 
@@ -22,13 +22,13 @@
 
 机柜、数据线缆等配方使用机电纪元的铜质导线（`mhera:copper_cable`）。未安装机电纪元时，可用铜锭或带有 `#c:wires/copper` 标签的导线。
 
-安装 **机电纪元（Machinera，`mhera`）**（26.1.2）后，其打粉机、电炉与压缩机等机器均已注册标准物品和流体能力，可直接接入数据线缆或物流端口，按实际物理接触面在显示屏上查看加工状态，或由脚本与物流系统读写槽位。机电纪元的 EU 电网独立于 NeoForge 标准能量接口，EU 适配器通过运行时反射直接接入该电网（无需将机电纪元作为编译依赖），按 `1 EU = 4 FE`（单包上限 32 EU，内部缓冲 100,000 FE）将电能无损转换为 FE（缓存满时不吞电）。每个 EU 适配器最高输出 1000 FE/t，既可紧贴机柜直接供电，也可紧贴数据线缆向同集群机柜输电；未安装机电纪元时该方块仍可正常放置，右键查看状态显示未安装。 [兼容说明与电力自测](docs/README_zh.md#eu-适配器)
+安装 **机电纪元（Machinera，`mhera`）**（26.1.2）后，其打粉机、电炉与压缩机等机器均已注册标准物品和流体能力，可直接接入数据线缆或物流端口，按实际物理接触面在显示屏上查看加工状态，或由脚本与物流系统读写槽位。机柜可直接接入 FE 电源。集群电源适配器储能 100,000 FE，每次最多充放 10,000 FE，每刻最多向相邻或联网机柜输送 1,000 FE。未安装机电纪元时，机柜和适配器都可使用。[接线指南](docs/README_zh.md#集群电源适配器)
 
 ## 实现边界、美术与授权
 
 本模组的脚本运行在自研字节码虚拟机上，支持缩进块、条件分支与循环，可定义函数并使用列表和字典，内置 `sleep`、`time` 与 `log` 等函数，不支持 `import`、类定义、`try/except` 或第三方 Python 库；解析器与虚拟机内置嵌套深度、字符串/集合上限、循环引用与指令预算计费保护。为保证物品与流体守恒，容器设备仅开放 `size/get/id/count` 与同容器内 `move(from, to, n)` 接口，流体设备仅开放只读查询；旧版无来源的 `put` 与无去向的 `take` 已禁用并会在运行时显式报错。每个接入集群的终端固定占用 1 线程，运行程序期间额外占用 1 线程。机柜自身不发电，目前也不收取机柜待机功耗或按线程计费；CRT 终端断电会立即中断正在运行的程序且不自动续跑。当前版本不包含无人机系统与自定义音效。 [脚本与使用边界](docs/README_zh.md#脚本与使用边界)
 
-项目标准构建包含 70 项 `scriptSelfTest` 字节码、语法与 DoS 防护回归测试。隔离服务端已通过集群组网与物流守恒自测，覆盖集装箱合并翻页、双 FakePlayer 并发会话，以及原版箱子/熔炉远程原生菜单与第三方机器安全拒开校验。电力联动支持在安装 Machinera (`mhera`) 的环境下实测，燃煤发电机经铜线、EU 适配器与两段数据线缆向机柜供电，拆断线缆后供电立即停止。模组内全部方块贴图、物品图标与线缆模型均由 `tools/` 目录下的 Python 脚本程序化生成，未使用第三方美术素材。 [验证入口与实测记录](docs/DESIGN.md#验证入口)
+标准构建运行 `scriptSelfTest`。独立专服自测覆盖集群组网、物流、远程菜单和供电事务。安装机电纪元后，还可测试发电机直连、铜线供电、适配器供电和拆线停供。模组内全部方块贴图、物品图标与线缆模型均由 `tools/` 目录下的 Python 脚本程序化生成，未使用第三方美术素材。 [验证入口与实测记录](docs/DESIGN.md#验证入口)
 
 本项目源码采用 **`LGPL-3.0-only`** 开源许可（见 [`LICENSE`](LICENSE) 与 [`COPYING`](COPYING)），原创及程序化生成的游戏美术资源采用 **`CC BY-SA 4.0`** 许可（见 [`LICENSE-ASSETS`](LICENSE-ASSETS)）；详细署名与声明见 [`NOTICE.md`](NOTICE.md)。项目依赖的第三方组件遵循其各自许可证。
 
@@ -36,12 +36,12 @@
 
 构建需准备 JDK 25（将 `JAVA_HOME` 指向 JDK 25），并使用仓库自带的 Gradle Wrapper。`gradle/wrapper/gradle-wrapper.properties` 与 `settings.gradle` 使用官方 Gradle 与 NeoForge 仓库。`tools/` 中的纹理与模型生成预览脚本依赖 Python 与 Pillow，日常 Java 编译打包无需运行。
 
-开发调试可执行 `runClient` 或 `runServer`，隔离环境验收可使用 `runAuditClient` 与 `runAuditServer`（运行服务端需自行阅读并同意 Minecraft EULA）。游戏内管理员命令 `/cpera selftest` 会在玩家附近临时生成测试方块并在验收后清理，请仅在独立测试存档中执行；安装兼容版本 Machinera (`mhera`) 后还可执行 `/cpera selftestpower` 验证 EU 转 FE 跨线缆供电。反馈问题时请附上 Minecraft 与 NeoForge 版本、Computera (`cpera`) 及相关模组版本号，并提供复现步骤与脱敏日志，请勿上传登录令牌、个人信息或私有服务器地址。 [提交问题](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
+开发调试可执行 `runClient` 或 `runServer`，隔离环境验收可使用 `runAuditClient` 与 `runAuditServer`（运行服务端需自行阅读并同意 Minecraft EULA）。游戏内管理员命令 `/cpera selftest` 会在玩家附近临时生成测试方块并在验收后清理，请仅在独立测试存档中执行；安装兼容版本 Machinera (`mhera`) 后还可执行 `/cpera selftestpower` 验证 FE 直连及跨线缆供电。反馈问题时请附上 Minecraft 与 NeoForge 版本、Computera (`cpera`) 及相关模组版本号，并提供复现步骤与脱敏日志，请勿上传登录令牌、个人信息或私有服务器地址。 [提交问题](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
 
 ```sh
-# Linux / macOS，编译打包并运行 70 项脚本自测
+# Linux / macOS，编译打包并运行 脚本自测
 ./gradlew build
 
-# Windows PowerShell，产物位于 build/libs/cpera-neoforge-26.1.2-3.9.9.jar
+# Windows PowerShell，产物位于 build/libs/cpera-neoforge-26.1.2-4.0.0.jar
 .\gradlew.bat build
 ```

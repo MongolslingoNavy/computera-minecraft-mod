@@ -92,12 +92,12 @@ public class Computera {
     private static void registerCapabilities(RegisterCapabilitiesEvent event) {
         event.registerBlock(Capabilities.Energy.BLOCK,
                 (level, pos, state, blockEntity, side) ->
-                        blockEntity instanceof CabinetBlockEntity cabinet ? cabinet.energy() : null,
+                        blockEntity instanceof CabinetBlockEntity cabinet ? cabinet.energyPort(side) : null,
                 ModBlocks.CABINET.get());
         event.registerBlock(Capabilities.Energy.BLOCK,
                 (level, pos, state, blockEntity, side) ->
                         blockEntity instanceof com.computera.cpera.blockentity.EuAdapterBlockEntity adapter
-                                ? adapter.energy() : null,
+                                ? adapter.energyPort(side) : null,
                 ModBlocks.EU_ADAPTER.get());
         event.registerBlock(Capabilities.Item.BLOCK,
                 (level, pos, state, blockEntity, side) ->

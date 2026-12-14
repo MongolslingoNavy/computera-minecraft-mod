@@ -22,7 +22,7 @@
 - 集装箱：每个 27 格，相邻合并最多 64 个；界面每页 54 格，拆除只掉落本箱物品。
 - 网络显示屏：相邻同朝向拼屏，支持总览/物品/容器模式，每 60 tick 刷新。
 - 机柜暴露 FE 能力，不自带发电。当前没有机柜待机费或每活跃线程电费。
-- EU 适配器通过反射尝试接入可选机电纪元（Machinera / `mhera`）私有电网，1 EU=4 FE，单包 32 EU；实际兼容性取决于机电纪元版本。
+- 集群电源适配器与机柜均使用 NeoForge 原生 FE。机柜储能 1,000,000 FE，适配器储能 100,000 FE。两者单次充放上限均为 10,000 FE。适配器向所有机柜合计发送最多 1,000 FE/t。
 - 无人机未实现，不提供无人机命令或 API。
 
 ## 网络与会话
@@ -53,9 +53,9 @@ python3 tools/check_resources.py
 - `gradlew build`：编译、打包并执行 `scriptSelfTest`。
 - `gradlew scriptSelfTest`：独立脚本回归检查。
 - 服务端管理员命令 `/cpera selftest`：在临时方块区检查集群、脚本、物流与电力，然后清理。
-- `gradlew runAuditServer`：在 `build/audit-server` 启动隔离服务端，不使用开发存档。
+- `gradlew runAuditServer`：在 `build/audit-server-4` 启动隔离服务端，不使用开发存档。
 - `/cpera selftest` 包含双 FakePlayer 会话、关闭返还、取半组/放一个和越界拒绝检查；这不等同于双真实客户端网络验收。
-- `/cpera selftestpower`：需 Machinera (`mhera`)，在空中临时搭建燃煤发电机→铜线→EU 适配器→机柜，运行 200 tick 后报告结果并清理。
+- 安装机电纪元 4.x 后执行 `/cpera selftestpower`，同时运行发电机直连机柜、铜线直供机柜、铜线接适配器再经数据线缆供电三组测试。200 tick 后断开数据线缆，20 tick 后核对机柜电量并清理。
 - `gradlew runAuditClient`：隔离客户端加载验收，不使用原开发存档。
-- 已验证真实 Machinera (`mhera`) 发电机→铜线→EU 适配器→两段数据线缆→机柜，200 tick 测得机柜收到 7920 FE；拆断数据线缆后 20 tick 电量不再增长。每个适配器总输出上限 1000 FE/t，按机柜顺序充电。客户端成功加载资源与渲染初始化。
+- 同一加载器、同一游戏版本的 3.9.9 世界副本中，`cpera:cabinet` 与 `cpera:eu_adapter` 的 `Energy.energy` 为整型 FE。方块实体及扳手拆下的物品均原值保留，不做倍乘。旧的运行时电网注册状态无需恢复。
 - 客户端仍需人工验收：双真实玩家联机、物流鼠标交互画面、集装箱翻页和显示屏渲染。

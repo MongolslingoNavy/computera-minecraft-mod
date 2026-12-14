@@ -95,36 +95,21 @@ public final class ComputeraProbeHelper {
         };
     }
 
-    // ---- EU Adapter ----
+    // ---- Cluster Power Adapter ----
 
     private static void writeEuAdapter(CompoundTag tag, EuAdapterBlockEntity adapter) {
         tag.putString(KEY_KIND, KIND_EU_ADAPTER);
         tag.putLong("fe", adapter.energy().getAmountAsLong());
         tag.putLong("maxFe", adapter.energy().getCapacityAsLong());
-        int gridState = adapter.connected() ? 2 : (MachineraEu.available() ? 1 : 0);
-        tag.putInt("gridState", gridState);
+        tag.putInt("sentFe", adapter.sentThisTick());
     }
 
     private static List<Component> readEuAdapter(CompoundTag tag) {
-        long fe = tag.getLongOr("fe", 0L);
-        long maxFe = tag.getLongOr("maxFe", 100_000L);
-        long eu = Math.round(fe / MachineraEu.FE_PER_EU);
-        long maxEu = Math.round(maxFe / MachineraEu.FE_PER_EU);
-        int gridState = tag.getIntOr("gridState", 0);
-
-        Component energyLine = Component.translatable(
-                "probe.cpera.eu_adapter.energy", eu, maxEu, fe, maxFe
-        ).withStyle(ChatFormatting.YELLOW);
-
-        Component stateLine = switch (gridState) {
-            case 2 -> Component.translatable("probe.cpera.eu_adapter.grid_connected")
-                    .withStyle(ChatFormatting.GREEN);
-            case 1 -> Component.translatable("probe.cpera.eu_adapter.grid_standby")
-                    .withStyle(ChatFormatting.YELLOW);
-            default -> Component.translatable("probe.cpera.eu_adapter.grid_fe_only")
-                    .withStyle(ChatFormatting.GRAY);
-        };
-        return List.of(energyLine, stateLine);
+        return List.of(
+                Component.translatable("probe.cpera.eu_adapter.energy",
+                        tag.getLongOr("fe", 0L), tag.getLongOr("maxFe", 100_000L)).withStyle(ChatFormatting.YELLOW),
+                Component.translatable("probe.cpera.eu_adapter.sent",
+                        tag.getIntOr("sentFe", 0)).withStyle(ChatFormatting.GREEN));
     }
 
     // ---- Computer Cabinet ----

@@ -86,7 +86,7 @@ neoForge {
 
         auditServer {
             server()
-            gameDirectory = project.file('build/audit-server')
+            gameDirectory = project.file(providers.gradleProperty('audit_server_dir').getOrElse('build/audit-server-4'))
             programArgument '--nogui'
         }
 

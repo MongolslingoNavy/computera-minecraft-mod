@@ -23,7 +23,7 @@ import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.storage.ValueInput;
 import net.minecraft.world.level.storage.ValueOutput;
 import net.neoforged.neoforge.capabilities.Capabilities;
-import net.neoforged.neoforge.transfer.energy.SimpleEnergyHandler;
+import net.neoforged.neoforge.transfer.energy.EnergyHandler;
 import net.neoforged.neoforge.transfer.item.ItemResource;
 import net.neoforged.neoforge.transfer.transaction.Transaction;
 import org.jetbrains.annotations.Nullable;
@@ -48,7 +48,7 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
 
     private final NonNullList<ItemStack> cards = NonNullList.withSize(CARD_SLOTS, ItemStack.EMPTY);
     private final NonNullList<ItemStack> drives = NonNullList.withSize(DRIVE_SLOTS, ItemStack.EMPTY);
-    private final SimpleEnergyHandler energy = new SimpleEnergyHandler(ENERGY_CAPACITY, 10_000, 10_000);
+    private final ClusterEnergy energy = new ClusterEnergy(this, ENERGY_CAPACITY);
     private final Map<String, String> files = new LinkedHashMap<>();
     private final Map<String, String> aliases = new LinkedHashMap<>();
     private final Map<BlockPos, @Nullable Direction> wirelessFaces = new LinkedHashMap<>();
@@ -70,8 +70,13 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
         return new com.computera.cpera.menu.CabinetMenu(containerId, inventory, worldPosition);
     }
 
-    public SimpleEnergyHandler energy() {
+    public EnergyHandler energy() {
         return energy;
+    }
+
+    /** A directionless query can inspect the buffer but cannot move energy. */
+    public EnergyHandler energyPort(@Nullable Direction side) {
+        return energy.port(side != null);
     }
 
     public ItemStack card(int slot) {

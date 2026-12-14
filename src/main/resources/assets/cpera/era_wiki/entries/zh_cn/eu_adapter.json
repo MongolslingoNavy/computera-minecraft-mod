@@ -2,19 +2,18 @@
   "id": "eu_adapter",
   "category": "cluster_hardware",
   "order": 50,
-  "title": "EU 适配器",
-  "summary": "将机电纪元的 EU 按 1 EU = 4 FE 转换后供给机柜或线缆集群。电压等级1，最大电压32 EU/p。",
+  "title": "集群电源适配器",
+  "summary": "储存 100,000 FE，向相邻机柜或线缆集群合计供应 1,000 FE/t。",
   "icon": "cpera:eu_adapter",
   "tags": [
     "cpera",
     "eu_adapter",
     "mhera",
-    "eu",
     "fe",
     "power",
-    "EU适配器",
     "供电",
-    "机电纪元"
+    "机电纪元",
+    "集群电源适配器"
   ],
   "item_bindings": [
     "cpera:eu_adapter"
@@ -26,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:eu_adapter> 用于将机电纪元（§<link;mhera:getting_started#overview;机电纪元入门>）电网输出的 EU 转换为 FE 并供给集群机柜。未安装机电纪元时，该方块仍可正常合成并作为独立的 100,000 FE 储能缓存块使用。"
+          "text": "§<item;cpera:eu_adapter> 可接标准 FE 电源。机柜也可以用 FE 线缆直连供电，只有通过数据线缆或物流管道给多台机柜送电时才需要适配器。"
         },
         {
           "type": "table",
@@ -40,31 +39,23 @@
               "cpera:eu_adapter"
             ],
             [
-              "能量换算比例",
-              "1 EU = 4 FE（满缓存时停止从电网抽电）"
+              "储能",
+              "100,000 FE"
             ],
             [
-              "EU 输入等级",
-              "电压等级1，最大电压32 EU/p，每刻一包"
+              "单次充放上限",
+              "10,000 FE"
             ],
             [
-              "内部储能缓存",
-              "25,000 EU（折合 100,000 FE）"
-            ],
-            [
-              "主动推送速率",
-              "最高 1,000 FE/t（向相邻目标及同集群机柜输出）"
-            ],
-            [
-              "FE 接口充放上限",
-              "10,000 FE/t"
+              "集群供电总上限",
+              "1,000 FE/t"
             ]
           ]
         },
         {
           "type": "recipe",
           "item": "cpera:eu_adapter",
-          "title": "EU 适配器合成配方"
+          "title": "集群电源适配器合成配方"
         }
       ]
     },
@@ -75,9 +66,8 @@
         {
           "type": "bullets",
           "items": [
-            "接入电压等级2或更高的电网时，先逐级降压，最后通过 §<link;mhera:lv_transformer#overview;低压变压器> 降到 32 EU/p 再连接适配器。",
-            "输出端可直接贴靠 §<item;cpera:cabinet>，也可紧贴 §<item;cpera:cable> 或 §<item;cpera:logistics_pipe> 向同一集群内的全部机柜分发电力（单台适配器最高 1,000 FE/t，不会向相邻的其他 EU 适配器倒灌）。",
-            "空手右键方块可在聊天栏查看当前缓存的 FE 数值及机电纪元电网连接状态；潜行右键扳手拆卸会保留内部已存电量。"
+            "把适配器贴在 §<item;cpera:cabinet>、§<item;cpera:cable> 或 §<item;cpera:logistics_pipe> 旁。多条路径通向同一机柜时只供电一次，适配器之间不互相供电。",
+            "空手右键查看储能和本刻送电量。潜行时用扳手拆下，可保留储能。"
           ]
         }
       ]
