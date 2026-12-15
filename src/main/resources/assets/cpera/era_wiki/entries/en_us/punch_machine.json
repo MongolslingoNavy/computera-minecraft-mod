@@ -21,7 +21,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;cpera:punch_machine> is an unpowered card reader and writer. When placed face-adjacent to a §<item;cpera:terminal_crt> or §<item;cpera:terminal_teletype>, it encodes the terminal's active script onto a card or loads a punched program into the cluster's primary cabinet."
+          "text": "The §<item;cpera:punch_machine> is an unpowered card reader and writer. Placed directly against any face of a §<item;cpera:terminal_crt> or §<item;cpera:terminal_teletype>, it writes the terminal's active script onto a card or loads a punched program into the cluster's primary cabinet."
         },
         {
           "type": "table",

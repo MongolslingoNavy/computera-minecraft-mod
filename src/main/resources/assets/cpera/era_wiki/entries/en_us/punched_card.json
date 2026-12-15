@@ -67,7 +67,7 @@
           "type": "bullets",
           "items": [
             "Right-click a §<item;cpera:punch_machine> adjacent to a cluster terminal while holding the card to save its script into the primary cabinet without consuming the card.",
-            "Because Programmed Card belongs to #cpera:program_storage, holding it in your main hand also lets you run drive and import <file> at any terminal."
+            "Because Programmed Card belongs to #cpera:program_storage, holding it in your main hand also lets you run drive and import <file> at any terminal, or overwrite its single file slot with export."
           ]
         }
       ]

@@ -1,0 +1,39 @@
+{
+  "parent": "cpera:computing/root",
+  "display": {
+    "icon": {
+      "id": "cpera:cabinet"
+    },
+    "title": {
+      "translate": "advancements.cpera.computing.cabinet.title"
+    },
+    "description": {
+      "translate": "advancements.cpera.computing.cabinet.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "cpera:cabinet"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

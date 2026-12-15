@@ -332,7 +332,7 @@ public class DisplayPanelBlockEntity extends BlockEntity {
                 running++;
             }
             if (deviceEntriesRaw.size() < 64) {
-                String name = cabinet == null ? entry.key() : cabinet.alias(entry.key());
+                String name = cabinet == null ? entry.key() : cabinet.label(entry.address(serverLevel), entry.key());
                 if (name == null || name.isBlank()) {
                     name = entry.key();
                 }

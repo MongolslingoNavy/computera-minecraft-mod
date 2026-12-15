@@ -160,6 +160,7 @@ public class CabinetMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
+        if (RemoteMenus.hasSession(this)) return RemoteMenus.validSession(this, player);
         return cabinet != null && !cabinet.isRemoved()
                 && player.level().getBlockEntity(pos) == cabinet
                 && player.distanceToSqr(Vec3.atCenterOf(pos)) <= 64.0;

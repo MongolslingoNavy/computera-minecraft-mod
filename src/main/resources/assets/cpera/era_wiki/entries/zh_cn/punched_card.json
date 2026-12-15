@@ -3,7 +3,7 @@
   "category": "storage_media",
   "order": 50,
   "title": "程序打孔卡",
-  "summary": "记录单个脚本文件的离线备份卡片，可通过打孔机不消耗卡片地重复导入任意集群主机柜。",
+  "summary": "记录单个脚本文件的离线备份卡片，可通过打孔机重复导入任意集群主机柜且不消耗卡片。",
   "icon": "cpera:punched_card",
   "tags": [
     "cpera",
@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "物品定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:punched_card> 由 §<item;cpera:blank_card> 在 §<item;cpera:punch_machine> 上压印生成，固定保存 1 个脚本文件，适合归档常用自动化脚本或在玩家之间分发程序。"
+          "text": "§<item;cpera:punched_card> 由 §<item;cpera:blank_card> 在 §<item;cpera:punch_machine> 上写入生成，固定保存 1 个脚本文件，适合备份常用自动化脚本或在玩家之间分发程序。"
         },
         {
           "type": "table",

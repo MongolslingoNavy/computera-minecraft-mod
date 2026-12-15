@@ -67,7 +67,7 @@
           "type": "bullets",
           "items": [
             "Right-click a §<item;cpera:terminal_teletype> while holding Paper Tape to add 8,192 lines per roll; multiple rolls stack into the terminal's counter.",
-            "Lines are deducted one-for-one when commands or script print and log calls emit output. Dismantling the terminal with a wrench preserves its remaining line count."
+            "Lines are consumed one per printed line when commands or script print and log calls emit output. Dismantling the terminal with a wrench preserves its remaining line count."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "overview",
   "order": 10,
   "title": "计算机集群架构",
-  "summary": "同维度 64 格线缆组网规则与 32 台机柜上限，以及线程分配和指令预算。",
+  "summary": "同维度 64 格线缆组网规则、32 台机柜上限，以及线程分配与指令预算。",
   "icon": "cpera:cabinet",
   "tags": [
     "cpera",
@@ -24,7 +24,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "计算纪元的硬件围绕计算机集群运作。同一维度内彼此面贴相连，或经 §<item;cpera:cable> 与 §<item;cpera:logistics_pipe> 连接的 §<item;cpera:cabinet> 会自动并入同一个集群，外围紧贴的终端与 §<item;cpera:logistics_port> 及 §<item;cpera:display_panel> 随之共享算力与设备列表。"
+          "text": "计算纪元的硬件以集群为单位协同运作。在同一维度内，§<item;cpera:cabinet> 只要彼此面贴相连，或通过 §<item;cpera:cable>、§<item;cpera:logistics_pipe> 连通，就会自动并入同一个集群。紧贴这些方块放置的终端、§<item;cpera:logistics_port> 与 §<item;cpera:display_panel> 会共享集群算力和设备列表。"
         },
         {
           "type": "item_showcase",
@@ -70,7 +70,7 @@
             ],
             [
               "线缆搜索距离",
-              "最长 64 格（超出部分不并入当前集群）"
+              "距离起点最长 64 格（超出部分不并入当前集群）"
             ],
             [
               "机柜数量上限",
@@ -78,7 +78,7 @@
             ],
             [
               "主机柜选举",
-              "集群内压缩方块坐标最小的已加载机柜"
+              "按方块坐标编码值排序最小的已加载机柜"
             ],
             [
               "总线程上限",
@@ -98,14 +98,14 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "机柜本身不提供线程，需插入计算卡 I 至 V 解锁算力。集群总线程等于全部已加载机柜内计算卡线程之和。每台连入集群的终端固定占用 1 个基础线程；终端正在执行脚本期间，会额外占用 1 个运行线程。"
+          "text": "空机柜本身不提供线程，需要插入计算卡 I 至 V 才能获得算力。集群总线程等于全部已加载机柜内计算卡线程之和。每台接入集群的终端固定占用 1 个基础线程；终端执行脚本期间，会额外占用 1 个运行线程，脚本停止后释放。"
         },
         {
           "type": "bullets",
           "items": [
-            "主机柜统一保存集群内部脚本文件与容器别名，以及容器分组标签；活跃的 §<item;cpera:terminal_crt> 每 tick 从主机柜扣除 3 FE。",
-            "§<item;cpera:terminal_teletype> 不消耗电力，仅在打印输出行时扣除 §<item;cpera:paper_tape> 余量。",
-            "供电可通过其他模组的 FE 线缆直接输入机柜，或使用 §<item;cpera:eu_adapter> 接入 FE 电源并经相邻线缆向集群机柜输电。"
+            "主机柜统一保存集群的脚本文件、容器别名和分组标签；每台打开或运行脚本的 §<item;cpera:terminal_crt> 每 tick 从主机柜消耗 3 FE。",
+            "§<item;cpera:terminal_teletype> 不耗电（0 FE/t），每打印一行输出消耗 1 行 §<item;cpera:paper_tape> 余量。",
+            "机柜的任意一面都能直接接入 FE 电力，也可以把 §<item;cpera:eu_adapter> 贴在机柜或集群线缆旁，由适配器向集群供电。"
           ]
         }
       ]
@@ -116,13 +116,13 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "凡是紧贴机柜、数据线缆与物流管道，或紧贴终端与物流端口的物品容器和流体储罐，都会按接触面自动注册到集群设备表中（如 chest_1 或 tank_fluid_1）。远端容器可通过 §<item;cpera:network_connector> 绑定至指定机柜。"
+          "text": "物品容器和流体储罐只要紧贴机柜、数据线缆或物流管道，或者紧贴终端和物流端口，就会按接触面自动列入集群设备表（例如 chest_1 或 tank_fluid_1）。远端物品容器则可以通过 §<item;cpera:network_connector> 绑定到指定机柜。"
         },
         {
           "type": "callout",
           "style": "info",
           "title": "通用扳手交互",
-          "text": "手持带有 c:tools/wrench 或 c:wrenches 标签的扳手潜行右键任意计算纪元方块，可安全拆卸并保留内部电量与程序文件，以及端口过滤、屏幕模式和纸带余量，机柜内的计算卡与硬盘会单独弹出。普通右键 §<item;cpera:display_panel> 可旋转屏幕朝向。"
+          "text": "手持带有 c:tools/wrench 或 c:wrenches 标签的扳手潜行右键任意计算纪元方块，即可无损拆卸。方块内储存的电量与程序文件会保留下来，端口过滤设置、屏幕模式和纸带余量也不会丢失；机柜内的计算卡与硬盘则会单独弹出。直接用扳手右键 §<item;cpera:display_panel> 可以旋转屏幕朝向。"
         }
       ]
     }

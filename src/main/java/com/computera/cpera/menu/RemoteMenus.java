@@ -8,7 +8,14 @@ import net.minecraft.core.BlockPos;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
-import net.minecraft.world.inventory.AbstractContainerMenu;
+import net.minecraft.world.inventory.*;
+import net.minecraft.world.level.block.Block;
+import net.minecraft.world.level.block.Blocks;
+import net.minecraft.world.level.block.ShulkerBoxBlock;
+import net.minecraft.core.registries.BuiltInRegistries;
+import net.minecraft.world.level.block.entity.BaseContainerBlockEntity;
+import com.computera.cpera.blockentity.CabinetBlockEntity;
+import com.computera.cpera.blockentity.CrateBlockEntity;
 import net.minecraft.world.level.block.ChestBlock;
 import net.minecraft.world.level.block.entity.BlockEntity;
 import net.minecraft.world.level.block.state.BlockState;
@@ -27,13 +34,15 @@ public final class RemoteMenus {
         final BlockPos pairedPos;
         @Nullable
         final BlockEntity pairedTarget;
-        long validatedGeneration = Long.MIN_VALUE;
-        boolean cachedConnected;
+        final Block block;
+        final boolean paired;
 
         Session(ServerPlayer player, TerminalBlockEntity terminal, BlockEntity target) {
             this.player = player;
             this.terminal = terminal;
             this.target = target;
+            this.block = target.getBlockState().getBlock();
+            this.paired = pairedChest(target.getBlockState());
             BlockPos pairPos = null;
             BlockEntity pairBe = null;
             if (target.getLevel() instanceof ServerLevel serverLevel) {
@@ -55,10 +64,58 @@ public final class RemoteMenus {
 
     private static final Map<AbstractContainerMenu, Session> SESSIONS = new WeakHashMap<>();
 
-    public static void register(ServerPlayer player, TerminalBlockEntity terminal, BlockEntity target) {
-        if (target != null) {
-            SESSIONS.put(player.containerMenu, new Session(player, terminal, target));
+    /** Addon hosts opt in explicitly and must re-evaluate all non-distance constraints on each access. */
+    public interface RemoteTarget {
+        boolean mayOpenRemote(ServerPlayer player, TerminalBlockEntity terminal);
+        boolean stillValidRemote(ServerPlayer player, AbstractContainerMenu menu, TerminalBlockEntity terminal);
+    }
+
+    private static boolean pairedChest(BlockState state) {
+        return state.getBlock() instanceof ChestBlock && state.hasProperty(ChestBlock.TYPE)
+                && state.getValue(ChestBlock.TYPE) != ChestType.SINGLE;
+    }
+
+    private static Class<? extends AbstractContainerMenu> vanillaMenu(Block block) {
+        if (block == Blocks.CHEST || block == Blocks.TRAPPED_CHEST || block == Blocks.BARREL) return ChestMenu.class;
+        if (block == Blocks.FURNACE) return FurnaceMenu.class;
+        if (block == Blocks.SMOKER) return SmokerMenu.class;
+        if (block == Blocks.BLAST_FURNACE) return BlastFurnaceMenu.class;
+        if (block == Blocks.HOPPER) return HopperMenu.class;
+        if (block == Blocks.DISPENSER || block == Blocks.DROPPER) return DispenserMenu.class;
+        if (block == Blocks.BREWING_STAND) return BrewingStandMenu.class;
+        if (block.getClass() == ShulkerBoxBlock.class
+                && BuiltInRegistries.BLOCK.getKey(block).getNamespace().equals("minecraft")) return ShulkerBoxMenu.class;
+        return null;
+    }
+
+    public static boolean canOpen(ServerPlayer player, TerminalBlockEntity terminal, BlockEntity target) {
+        if (target == null || target.isRemoved() || player.isSpectator()
+                || !(player.level() instanceof ServerLevel level) || target.getLevel() != level
+                || !level.mayInteract(player, target.getBlockPos())) return false;
+        if (target instanceof RemoteTarget addon) return addon.mayOpenRemote(player, terminal);
+        return target.getClass() == CabinetBlockEntity.class || target.getClass() == CrateBlockEntity.class
+                || vanillaMenu(target.getBlockState().getBlock()) != null;
+    }
+
+    private static boolean supported(Session session, AbstractContainerMenu menu) {
+        if (session.target instanceof RemoteTarget addon) {
+            return addon.stillValidRemote(session.player, menu, session.terminal);
         }
+        if (session.target.getClass() == CabinetBlockEntity.class) return menu.getClass() == CabinetMenu.class;
+        if (session.target.getClass() == CrateBlockEntity.class) return menu.getClass() == CrateMenu.class;
+        return vanillaMenu(session.block) == menu.getClass();
+    }
+
+    public static void register(ServerPlayer player, TerminalBlockEntity terminal, BlockEntity target) {
+        tryRegister(player, terminal, target);
+    }
+
+    public static boolean tryRegister(ServerPlayer player, TerminalBlockEntity terminal, BlockEntity target) {
+        if (!canOpen(player, terminal, target)) return false;
+        var session = new Session(player, terminal, target);
+        if (!supported(session, player.containerMenu)) return false;
+        SESSIONS.put(player.containerMenu, session);
+        return true;
     }
 
     public static void onLevelUnload(ServerLevel level) {
@@ -74,42 +131,51 @@ public final class RemoteMenus {
     }
 
     public static boolean stillValid(AbstractContainerMenu menu, Player player, Operation<Boolean> original) {
-        Session session = SESSIONS.get(menu);
-        if (session == null) {
+        if (menu instanceof CabinetMenu || menu instanceof CrateMenu || !SESSIONS.containsKey(menu)) {
             return original.call(menu, player);
         }
-        if (player != session.player || player.containerMenu != menu
-                || !session.terminal.canAccess(session.player)
-                || session.target.isRemoved()
+        return validSession(menu, player);
+    }
+
+    static boolean hasSession(AbstractContainerMenu menu) {
+        return SESSIONS.containsKey(menu);
+    }
+
+    static boolean validSession(AbstractContainerMenu menu, Player player) {
+        var session = SESSIONS.get(menu);
+        if (session == null) return false;
+        if (validate(session, menu, player)) return true;
+        SESSIONS.remove(menu);
+        return false;
+    }
+
+    private static boolean validate(Session session, AbstractContainerMenu menu, Player player) {
+        if (player != session.player || player.containerMenu != menu || !session.terminal.canAccess(session.player)
                 || !(player.level() instanceof ServerLevel level)
-                || session.target.getLevel() != level) {
-            SESSIONS.remove(menu);
-            return false;
-        }
+                || !canOpen(session.player, session.terminal, session.target)
+                || !supported(session, menu)) return false;
         BlockPos pos = session.target.getBlockPos();
-        if (!level.hasChunkAt(pos) || level.getBlockEntity(pos) != session.target) {
-            SESSIONS.remove(menu);
-            return false;
-        }
-        if (session.pairedPos != null) {
-            if (session.pairedTarget == null || session.pairedTarget.isRemoved()
-                    || !level.hasChunkAt(session.pairedPos)
-                    || level.getBlockEntity(session.pairedPos) != session.pairedTarget) {
-                SESSIONS.remove(menu);
+        if (!level.hasChunkAt(pos) || level.getBlockEntity(pos) != session.target) return false;
+        var state = level.getBlockState(pos);
+        if (state.getBlock() != session.block || session.paired != pairedChest(state)) return false;
+        if (session.paired) {
+            if (session.pairedPos == null || session.pairedTarget == null || session.pairedTarget.isRemoved()
+                    || !pos.relative(ChestBlock.getConnectedDirection(state)).equals(session.pairedPos)
+                    || !level.hasChunkAt(session.pairedPos) || !level.mayInteract(player, session.pairedPos)
+                    || level.getBlockEntity(session.pairedPos) != session.pairedTarget) return false;
+            var other = level.getBlockState(session.pairedPos);
+            if (!pairedChest(other) || other.getBlock() != session.block
+                    || !session.pairedPos.relative(ChestBlock.getConnectedDirection(other)).equals(pos)
+                    || session.pairedTarget instanceof BaseContainerBlockEntity container && !container.canOpen(player))
                 return false;
-            }
         }
-        long gen = ClusterManager.generation(level);
-        if (session.validatedGeneration != gen) {
-            var cluster = ClusterManager.clusterFor(level, session.terminal.getBlockPos());
-            session.cachedConnected = cluster != null && DeviceRegistry.positions(level, cluster).containsValue(pos);
-            session.validatedGeneration = gen;
-        }
-        if (!session.cachedConnected) {
-            SESSIONS.remove(menu);
-            return false;
-        }
-        return true;
+        if (session.target instanceof BaseContainerBlockEntity container && !container.canOpen(player)) return false;
+        if (vanillaMenu(session.block) != null && state.getMenuProvider(level, pos) == null) return false;
+        var cluster = ClusterManager.clusterFor(level, session.terminal.getBlockPos());
+        if (cluster == null) return false;
+        return session.target instanceof CabinetBlockEntity
+                ? DeviceRegistry.cabinets(level, cluster).containsValue(pos)
+                : DeviceRegistry.positions(level, cluster).containsValue(pos);
     }
 
     private RemoteMenus() {}

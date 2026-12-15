@@ -181,9 +181,70 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
         return rules;
     }
 
-    public void addRule(String rule) {
-        rules.add(rule);
+    /** Bind display names once. A removed device must never redirect future transfers. */
+    public boolean bindRule(String rule) {
+        if (!(level instanceof ServerLevel server)) return false;
+        var cluster = ClusterManager.clusterFor(server, worldPosition);
+        if (cluster == null) return false;
+        var entries = DeviceRegistry.addressed(server, cluster);
+        String[] parts = rule.split("\\|", -1);
+        if (parts.length != 7) return false;
+        for (int i = 1; i <= 2; i++) {
+            String address = resolveAddress(parts[i], entries);
+            if (address == null) return false;
+            parts[i] = address;
+        }
+        if (parts[1].equals(parts[2])) return false;
+        rules.add(String.join("|", parts));
         setChanged();
+        return true;
+    }
+
+    public void addRule(String rule) {
+        if (!bindRule(rule)) {
+            // Keep legacy submissions for inspection. Non-address keys cannot transfer anything.
+            rules.add(rule);
+            setChanged();
+        }
+    }
+
+    @Nullable
+    private String resolveAddress(String name, Map<String, DeviceRegistry.DeviceEntry> entries) {
+        String address = null;
+        for (var entry : entries.entrySet()) {
+            var device = entry.getValue();
+            if (device.fluid()) continue;
+            if (entry.getKey().equals(name) || device.key().equals(name) || name.equals(aliases.get(entry.getKey()))) {
+                if (address != null) return null;
+                address = entry.getKey();
+            }
+        }
+        return address;
+    }
+
+    public String label(String address, String fallback) {
+        return aliases.getOrDefault(address, fallback);
+    }
+
+    /** Project durable addresses back into human-readable labels for the terminal. */
+    public java.util.List<String> displayRules(ServerLevel server, Cluster cluster) {
+        var entries = DeviceRegistry.addressed(server, cluster);
+        return rules.stream().map(rule -> {
+            String[] parts = rule.split("\\|", -1);
+            if (parts.length != 7) return rule;
+            boolean legacy = !parts[1].startsWith("@") || !parts[2].startsWith("@");
+            for (int i = 1; i <= 2; i++) {
+                var device = entries.get(parts[i]);
+                if (device != null) parts[i] = label(parts[i], device.key());
+                else if (parts[i].startsWith("@")) {
+                    parts[i] = "?";
+                    parts[0] = "offline";
+                }
+            }
+            if (legacy) parts[0] = "unbound";
+            if (!parts[0].equals("move")) parts[6] = "false";
+            return String.join("|", parts);
+        }).toList();
     }
 
     public void removeRule(int index) {
@@ -207,14 +268,23 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
         setChanged();
     }
 
+    private String metadataKey(String key) {
+        if (key == null || key.startsWith("@") || !(level instanceof ServerLevel server)) return key;
+        var cluster = ClusterManager.clusterFor(server, worldPosition);
+        if (cluster == null) return key;
+        var device = DeviceRegistry.entries(server, cluster).get(key);
+        return device != null ? device.address(server) : key;
+    }
+
     public String alias(String key) {
-        return aliases.getOrDefault(key, key);
+        return aliases.getOrDefault(metadataKey(key), key);
     }
 
     public void setAlias(String key, String alias) {
         if (key == null || key.isBlank()) {
             return;
         }
+        key = metadataKey(key);
         if (alias == null || alias.isBlank()) {
             aliases.remove(key);
         } else {
@@ -235,13 +305,14 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
     }
 
     public String group(String key) {
-        return groups.getOrDefault(key, "");
+        return groups.getOrDefault(metadataKey(key), "");
     }
 
     public void setGroup(String key, String group) {
         if (key == null || key.isBlank()) {
             return;
         }
+        key = metadataKey(key);
         if (group == null || group.isBlank()) {
             groups.remove(key);
         } else {
@@ -388,7 +459,7 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
         if (cluster == null) {
             return;
         }
-        var entries = DeviceRegistry.entries(level, cluster);
+        var entries = DeviceRegistry.addressed(level, cluster);
         for (int i = 0; i < rules.size(); i++) {
             String[] p = rules.get(i).split("\\|", 7);
             if (p.length < 7 || !Boolean.parseBoolean(p[6])) {
@@ -402,23 +473,14 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
             }
             ruleCooldowns.put(i, interval);
             String type = p[0];
-            String from = resolveAlias(p[1]);
-            String to = resolveAlias(p[2]);
+            String from = p[1];
+            String to = p[2];
             String item = p[3];
             int count = parse(p[4], 1);
             if ("move".equals(type)) {
                 moveItems(level, entries, from, to, item, count);
             }
         }
-    }
-
-    private String resolveAlias(String name) {
-        for (Map.Entry<String, String> entry : aliases.entrySet()) {
-            if (entry.getValue().equals(name)) {
-                return entry.getKey();
-            }
-        }
-        return name;
     }
 
     private void moveItems(ServerLevel level, Map<String, DeviceRegistry.DeviceEntry> entries,
@@ -564,6 +626,7 @@ public class CabinetBlockEntity extends BlockEntity implements MenuProvider {
         for (ValueInput child : input.childrenListOrEmpty("Aliases")) {
             aliases.put(child.getStringOr("Key", ""), child.getStringOr("Alias", ""));
         }
+        ruleCooldowns.clear();
         rules.clear();
         input.listOrEmpty("Rules", com.mojang.serialization.Codec.STRING).forEach(rules::add);
         groups.clear();

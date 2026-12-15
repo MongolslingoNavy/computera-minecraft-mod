@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "物品定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:guide_book> 是计算纪元内置的独立阅读手册，共收录 11 页入门摘要，涵盖机柜组网与终端命令，介绍 Python 子集语法和设备接口，并说明物流端口、集装箱及显示屏操作。"
+          "text": "§<item;cpera:guide_book> 是计算纪元内置的 11 页独立便携手册，涵盖机柜组网、终端命令与 Python 子集语法，也介绍了设备接口与物流端口，以及集装箱和网络显示屏的用法。"
         },
         {
           "type": "table",

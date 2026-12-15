@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:compute_card_2> is a Tier II processor card for the §<item;cpera:cabinet>, crafted from Compute Card I, Gold Ingots, and Blocks of Redstone. Upgraded from Compute Card I to provide 4 threads per card, supporting 2 active scripting terminals from a single slot."
+          "text": "§<item;cpera:compute_card_2> is a Tier II processor card for the §<item;cpera:cabinet>, upgraded from Compute Card I with Gold Ingots and Blocks of Redstone. Each card supplies 4 threads, letting a single slot support 2 terminals running scripts at once."
         },
         {
           "type": "table",
@@ -37,7 +37,7 @@
             ],
             [
               "Card tier",
-              "Tier II (2)"
+              "Tier II"
             ],
             [
               "Threads per card",
@@ -73,7 +73,7 @@
           "items": [
             "Right-click a §<item;cpera:cabinet> while holding the card to insert it into the first free slot, or manage cards inside the cabinet GUI. Sneak-right-click empty-handed to pop the last card.",
             "Each attached terminal reserves 1 thread and uses 1 more thread while executing a script. Removing cards below active demand prevents extra terminals from opening new sessions.",
-            "Can be upgraded further into §<item;cpera:compute_card_3> on a crafting table."
+            "It upgrades into §<item;cpera:compute_card_3> on a crafting table."
           ]
         }
       ]

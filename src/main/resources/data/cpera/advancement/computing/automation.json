@@ -1,0 +1,31 @@
+{
+  "parent": "cpera:computing/sorting",
+  "display": {
+    "icon": {
+      "id": "cpera:logistics_pipe"
+    },
+    "title": {
+      "translate": "advancements.cpera.computing.automation.title"
+    },
+    "description": {
+      "translate": "advancements.cpera.computing.automation.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "bound": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "bound"
+    ]
+  ],
+  "rewards": {
+    "experience": 35
+  }
+}

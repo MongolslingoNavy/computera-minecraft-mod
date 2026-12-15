@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Every terminal compiles programs to a custom bytecode VM running an indentation-based Python subset. The server steps active VMs in batches within the cluster's 200,000-instruction tick budget so scripts never stall the main server thread."
+          "text": "Every terminal compiles programs to a built-in bytecode VM running an indentation-based Python subset. The server runs active scripts in batches within the cluster's 200,000-instruction tick budget so scripts do not stall the main server thread."
         },
         {
           "type": "table",
@@ -98,7 +98,7 @@
             ],
             [
               "dev.size() / get(i) / id(i) / count(i)",
-              "Read slot or tank count, {id, count} dictionary, registry ID, or stored amount"
+              "Read slot or tank count, {id, count} dictionary, item or fluid ID, or stored amount"
             ],
             [
               "dev.has_tag(i, tag) / tags(i)",

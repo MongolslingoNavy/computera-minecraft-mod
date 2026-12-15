@@ -281,7 +281,9 @@ public class AutomationScreen extends PanelScreen {
             int y = top + 30 + i * ROW;
             graphics.fill(left + 10, y, left + WIDTH - 85, y + 14, i % 2 == 0 ? MachineGui.ROW : MachineGui.ALT_ROW);
             String summary = p.length >= 6
-                    ? moveLabel + " " + p[1] + " -> " + p[2]
+                    ? (p[0].equals("unbound") ? Component.translatable("cpera.gui.auto.unbound").getString()
+                    : p[0].equals("offline") ? Component.translatable("cpera.gui.auto.offline").getString()
+                    : moveLabel) + " " + p[1] + " -> " + p[2]
                       + "  " + p[3] + " x" + p[4] + "  /" + p[5] + "t"
                     : rules.get(index);
             graphics.text(this.font, MachineGui.fit(font, summary, 300), left + 12, y + 3,

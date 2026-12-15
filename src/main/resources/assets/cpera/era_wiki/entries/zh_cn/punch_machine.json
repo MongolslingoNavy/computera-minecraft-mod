@@ -19,11 +19,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:punch_machine> 是无需供电的物理卡片读写设备。将其任意一面紧贴 §<item;cpera:terminal_crt> 或 §<item;cpera:terminal_teletype> 放置后，即可在终端与打孔卡之间互相导入或导出单个程序文件。"
+          "text": "§<item;cpera:punch_machine> 是无需供电的卡片读写设备。将它任意一面紧贴 §<item;cpera:terminal_crt> 或 §<item;cpera:terminal_teletype> 放置后，就能在终端与打孔卡之间导入或导出单个程序文件。"
         },
         {
           "type": "table",
@@ -38,7 +38,7 @@
             ],
             [
               "摆放要求",
-              "六个正交方向至少有一面紧邻终端方块"
+              "六个面中至少有一面紧贴终端方块"
             ],
             [
               "电力消耗",
@@ -92,7 +92,7 @@
           "items": [
             "先在相邻终端中用编辑器打开并保存目标文件（使终端记录当前活跃文件名），再手持 §<item;cpera:blank_card> 右键打孔机，即可消耗 1 张空白卡并生成对应的 §<item;cpera:punched_card>。",
             "手持已有内容的 §<item;cpera:punched_card> 右键另一台终端旁的打孔机，会将卡内程序写入该集群的主机柜，卡片本身不会被消耗，可反复分发。",
-            "空手右键打孔机可在聊天栏查看操作提示；对准打孔机查看探测面板（如 Jade 或 WTHIT）可直接看到当前待打孔的文件名。"
+            "空手右键打孔机可在聊天栏查看操作提示；用信息显示模组（如 Jade、WTHIT 或 TOP）对准打孔机时，可以直接看到当前待写入的文件名。"
           ]
         }
       ]

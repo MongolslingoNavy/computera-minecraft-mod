@@ -57,12 +57,9 @@ public final class LogisticsMover {
                 BlockPos canonicalPos = level.getBlockEntity(pos) instanceof com.computera.cpera.blockentity.CrateBlockEntity crate
                         ? crate.groupRoot()
                         : pos;
-                if (seen.putIfAbsent(canonicalPos, Boolean.TRUE) != null) {
-                    continue;
-                }
                 ResourceHandler<ItemResource> handler =
                         level.getCapability(Capabilities.Item.BLOCK, pos, direction.getOpposite());
-                if (handler == null) {
+                if (handler == null || seen.putIfAbsent(canonicalPos, Boolean.TRUE) != null) {
                     continue;
                 }
                 Endpoint endpoint = new Endpoint(canonicalPos, handler);

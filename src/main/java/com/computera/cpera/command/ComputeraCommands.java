@@ -210,7 +210,7 @@ public final class ComputeraCommands {
 
         Map<BlockPos, BlockState> previous = new LinkedHashMap<>();
         for (BlockPos pos : List.of(cabinetPos, cablePos, terminalPos,
-                sourcePort, sourceChest, destPort, destChest, pipePos, adapterPos, secondAdapter, cratePos, remotePos)) {
+                sourcePort, sourceChest, destPort, destChest, pipePos, adapterPos, secondAdapter, cratePos, remotePos, remotePos.east())) {
             if (!level.isEmptyBlock(pos) || (pos.equals(remotePos) && !level.isEmptyBlock(pos.above()))) {
                 source.sendFailure(Component.translatable("cpera.audit.space"));
                 return 0;
@@ -377,9 +377,39 @@ public final class ComputeraCommands {
                 first.setPos(first.getX() + 20, first.getY(), first.getZ());
                 ok &= check(results, "remote menu rejects leaving terminal", !com.computera.cpera.menu.RemoteMenus.stillValid(remote, first));
                 first.setPos(terminalPos.getX() + 0.5, terminalPos.getY(), terminalPos.getZ() + 0.5);
+                remote.removed(first);
+                remote = provider.createMenu(83, first.getInventory(), first);
+                first.containerMenu = remote;
+                com.computera.cpera.menu.RemoteMenus.register(first, terminal, level.getBlockEntity(remotePos));
+                ok &= check(results, "fresh remote session before disconnect",
+                        com.computera.cpera.menu.RemoteMenus.stillValid(remote, first));
                 cabinet.removeWireless(remotePos);
                 ok &= check(results, "remote menu rejects disconnected device", !com.computera.cpera.menu.RemoteMenus.stillValid(remote, first));
+                remote.removed(first);
                 cabinet.addWireless(remotePos);
+                var pairState = Blocks.CHEST.defaultBlockState()
+                        .setValue(net.minecraft.world.level.block.ChestBlock.FACING, net.minecraft.core.Direction.NORTH);
+                var half = net.minecraft.world.level.block.ChestBlock.TYPE;
+                var left = net.minecraft.world.level.block.state.properties.ChestType.LEFT;
+                var right = net.minecraft.world.level.block.state.properties.ChestType.RIGHT;
+                level.setBlock(remotePos, pairState.setValue(half, left), 2);
+                level.setBlock(remotePos.east(), pairState.setValue(half, right), 2);
+                var pairProvider = level.getBlockState(remotePos).getMenuProvider(level, remotePos);
+                remote = pairProvider.createMenu(85, first.getInventory(), first);
+                first.containerMenu = remote;
+                ok &= check(results, "remote double chest opens both halves",
+                        remote.slots.size() == 90 && com.computera.cpera.menu.RemoteMenus.tryRegister(
+                                first, terminal, level.getBlockEntity(remotePos))
+                                && com.computera.cpera.menu.RemoteMenus.stillValid(remote, first));
+                level.setBlock(remotePos.east(), Blocks.AIR.defaultBlockState(), 3);
+                ok &= check(results, "remote double chest detects a removed half",
+                        !com.computera.cpera.menu.RemoteMenus.stillValid(remote, first));
+                remote.removed(first);
+                remote = provider.createMenu(84, first.getInventory(), first);
+                first.containerMenu = remote;
+                com.computera.cpera.menu.RemoteMenus.register(first, terminal, level.getBlockEntity(remotePos));
+                ok &= check(results, "fresh remote session before block removal",
+                        com.computera.cpera.menu.RemoteMenus.stillValid(remote, first));
                 level.setBlock(remotePos, Blocks.AIR.defaultBlockState(), 3);
                 ok &= check(results, "remote menu rejects removed device", !com.computera.cpera.menu.RemoteMenus.stillValid(remote, first));
                 remote.removed(first);
@@ -430,6 +460,15 @@ public final class ComputeraCommands {
                         uiPlayer.containerMenu = uiPlayer.inventoryMenu;
                     }
                 }
+                String cabinetAddress = DeviceRegistry.cabinets(level, cluster).entrySet().stream()
+                        .filter(e -> e.getValue().equals(cabinetPos)).map(Map.Entry::getKey).findFirst().orElseThrow();
+                terminal.handleAction(uiPlayer, "logi_open", cabinetAddress, "");
+                ok &= check(results, "cabinet menu is accessible without item automation slots",
+                        uiPlayer.containerMenu instanceof com.computera.cpera.menu.CabinetMenu
+                                && uiPlayer.containerMenu.stillValid(uiPlayer)
+                                && !DeviceRegistry.addressed(level, cluster).containsKey(cabinetAddress));
+                if (uiPlayer.containerMenu != uiPlayer.inventoryMenu) uiPlayer.containerMenu.removed(uiPlayer);
+                uiPlayer.containerMenu = uiPlayer.inventoryMenu;
                 terminal.handleAction(uiPlayer, "close", "", "");
                 ok &= check(results, "two independent terminal sessions", terminal.canAccess(first) && terminal.canAccess(second));
                 first.getInventory().setItem(0, new ItemStack(Items.DIAMOND, 5));
@@ -448,6 +487,36 @@ public final class ComputeraCommands {
                 terminal.handleAction(second, "save", "unauthorized.py", "print(1)");
                 ok &= check(results, "out of range action rejected", !terminal.canAccess(second)
                         && !cabinet.files().containsKey("unauthorized.py"));
+            }
+            if (cabinet != null && cluster != null) {
+                level.setBlock(remotePos, Blocks.CHEST.defaultBlockState(), 3);
+                level.setBlock(destChest, Blocks.CHEST.defaultBlockState(), 3);
+                cabinet.addWireless(remotePos);
+                cabinet.addWireless(destChest);
+                var before = DeviceRegistry.addressed(level, cluster);
+                String original = before.entrySet().stream().filter(e -> e.getValue().pos().equals(remotePos))
+                        .map(Map.Entry::getKey).findFirst().orElseThrow();
+                String shortName = before.get(original).key();
+                cabinet.setAlias(shortName, "AuditSink");
+                cabinet.setGroup(shortName, "AuditGroup");
+                ok &= check(results, "aliases and groups resolve once by stable address",
+                        "AuditSink".equals(cabinet.alias(original)) && "AuditGroup".equals(cabinet.group(original)));
+                ok &= check(results, "automation binds the physical address",
+                        cabinet.bindRule("move|chest_1|AuditSink|minecraft:diamond|1|20|true")
+                                && cabinet.rules().getFirst().contains("|" + original + "|"));
+                cabinet.removeWireless(remotePos);
+                var after = DeviceRegistry.addressed(level, cluster);
+                ok &= check(results, "device renumbering leaves the removed rule offline",
+                        !after.containsKey(original)
+                                && !cabinet.alias(shortName).equals("AuditSink") && cabinet.group(shortName).isEmpty()
+                                && after.values().stream().anyMatch(e -> e.key().equals(shortName) && e.pos().equals(destChest))
+                                && cabinet.displayRules(level, cluster).getFirst().startsWith("offline|"));
+                cabinet.removeRule(0);
+                cabinet.rules().add("move|chest_1|chest_wireless_1|minecraft:diamond|1|20|true");
+                ok &= check(results, "legacy inexact rule is suspended",
+                        cabinet.displayRules(level, cluster).getFirst().startsWith("unbound|"));
+                cabinet.removeRule(0);
+                cabinet.removeWireless(destChest);
             }
             var clientCrate = new com.computera.cpera.menu.CrateContainer(null, true);
             clientCrate.data().set(0, 2);

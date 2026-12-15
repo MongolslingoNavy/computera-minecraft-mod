@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:compute_card_5> is a Tier V processor card for the §<item;cpera:cabinet>, crafted from Compute Card IV, Nether Stars, and Echo Shards. Top-tier compute module providing 32 threads per card; 32 cabinets filled with 8 cards each reach the 8,192-thread cluster cap."
+          "text": "§<item;cpera:compute_card_5> is the highest-tier (Tier V) processor card for the §<item;cpera:cabinet>, crafted from Compute Card IV, Nether Stars, and Echo Shards. Each card supplies 32 threads, and 32 cabinets holding 8 cards each reach the 8,192-thread cluster cap."
         },
         {
           "type": "table",
@@ -37,7 +37,7 @@
             ],
             [
               "Card tier",
-              "Tier V (5)"
+              "Tier V"
             ],
             [
               "Threads per card",
@@ -73,7 +73,7 @@
           "items": [
             "Right-click a §<item;cpera:cabinet> while holding the card to insert it into the first free slot, or manage cards inside the cabinet GUI. Sneak-right-click empty-handed to pop the last card.",
             "Each attached terminal reserves 1 thread and uses 1 more thread while executing a script. Removing cards below active demand prevents extra terminals from opening new sessions.",
-            "Highest Compute Card tier in Computera."
+            "This is the highest Compute Card tier and cannot be upgraded further."
           ]
         }
       ]

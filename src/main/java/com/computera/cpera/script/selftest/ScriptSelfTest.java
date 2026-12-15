@@ -35,6 +35,7 @@ public final class ScriptSelfTest {
         testNameError();
         testArgumentCountError();
         testDevices();
+        testDeviceContacts();
         testSleep();
         testInstructionQuota();
         testForContinueAndCompoundAssignments();
@@ -54,6 +55,22 @@ public final class ScriptSelfTest {
             System.out.println("FAILED: " + failed + " of " + total + " checks");
             System.exit(1);
         }
+    }
+
+    private static void testDeviceContacts() {
+        var items = new com.computera.cpera.device.DeviceContacts();
+        var fluids = new com.computera.cpera.device.DeviceContacts();
+        var seen = new ArrayList<String>();
+        Object shared = new Object();
+        var sides = List.of("front", "back", "left", "right");
+        items.visit(sides, side -> "front".equals(side) ? null : "right".equals(side) ? new Object() : shared,
+                false, side -> seen.add("item/" + side));
+        fluids.visit(sides, side -> "back".equals(side) ? shared : null, false, side -> seen.add("fluid/" + side));
+        check("Device face and channel discovery",
+                seen.equals(List.of("item/back", "item/right", "fluid/back")), "3 distinct endpoints", seen.toString());
+        seen.clear();
+        items.visit(sides, side -> side == null ? new Object() : null, false, side -> seen.add("item/" + side));
+        check("Device unsided fallback", seen.equals(List.of("item/null")), "one fallback", seen.toString());
     }
 
     private static void testValueApi() {
