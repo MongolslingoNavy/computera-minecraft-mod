@@ -21,11 +21,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:eu_adapter> 可接标准 FE 电源。机柜也可以用 FE 线缆直连供电，只有通过数据线缆或物流管道给多台机柜送电时才需要适配器。"
+          "text": "§<item;cpera:eu_adapter> 可接入标准 FE 电源，用来经由数据线缆或物流管道向多台机柜供电。如果只需要给单台机柜供电，也可以直接把 FE 线缆接到机柜上。"
         },
         {
           "type": "table",
@@ -67,7 +67,7 @@
           "type": "bullets",
           "items": [
             "把适配器贴在 §<item;cpera:cabinet>、§<item;cpera:cable> 或 §<item;cpera:logistics_pipe> 旁。多条路径通向同一机柜时只供电一次，适配器之间不互相供电。",
-            "空手右键查看储能和本刻送电量。潜行时用扳手拆下，可保留储能。"
+            "空手右键可查看当前储能和本 tick 送电量；手持扳手潜行右键拆卸时，内部储能会保留在掉落物上。"
           ]
         }
       ]

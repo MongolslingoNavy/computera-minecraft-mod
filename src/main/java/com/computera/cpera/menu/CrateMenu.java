@@ -105,6 +105,7 @@ public class CrateMenu extends AbstractContainerMenu {
 
     @Override
     public boolean stillValid(Player player) {
+        if (RemoteMenus.hasSession(this)) return RemoteMenus.validSession(this, player);
         return player.level().getBlockEntity(pos) instanceof CrateBlockEntity && container.stillValid(player)
                 && player.distanceToSqr(Vec3.atCenterOf(pos)) <= 64.0;
     }

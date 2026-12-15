@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:logistics_port> 贴在箱子、集装箱或机器侧面并连入集群后，会将其相邻容器纳入全网库存索引（供 count / find 与 store / take 命令及 CRT 物流页访问），同时定义 §<item;cpera:logistics_pipe> 的源与目标路由角色。"
+          "text": "§<item;cpera:logistics_port> 贴在箱子、集装箱或机器侧面并连入集群后，会把相邻容器纳入全网库存列表（供 count / find、store / take 命令及 CRT 物流页访问），同时决定该容器在 §<item;cpera:logistics_pipe> 搬运中作为物品源还是目标。"
         },
         {
           "type": "table",
@@ -65,7 +65,7 @@
         {
           "type": "bullets",
           "items": [
-            "手持任意非扳手物品右键物流端口，可将该物品的注册表 ID 设为目标过滤；空手右键查看当前过滤，潜行空手右键清除过滤恢复为物品源。",
+            "手持任意非扳手物品右键物流端口，可将该物品的 ID 设为目标过滤；空手右键查看当前过滤，潜行空手右键清除过滤并恢复为物品源。",
             "需要按通用物品标签分类（如 #c:ingots/iron 或 #c:ores）时，可在终端先执行 ports 查出端口序号，再执行 portfilter <序号> #c:ingots/iron 设置标签过滤（输入 clear 清除）。",
             "手持扳手点击不会误改过滤条件，使用扳手潜行右键拆卸端口会保留已设定的过滤规则。"
           ]

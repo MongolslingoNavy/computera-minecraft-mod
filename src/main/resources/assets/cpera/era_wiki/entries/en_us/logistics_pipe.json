@@ -45,7 +45,7 @@
             ],
             [
               "Per-slot cap",
-              "Up to 64 items per slot check within the tick budget"
+              "Up to 64 items from one slot per cycle within the tick budget"
             ],
             [
               "Max cluster path",
@@ -71,7 +71,7 @@
         {
           "type": "bullets",
           "items": [
-            "Every server tick, the cluster scans inventories attached to unfiltered source ports and moves stacks matching exact item IDs or #tags into filtered destination ports up to pipe_count × 4 items.",
+            "Every server tick, the cluster scans inventories attached to unfiltered source ports and moves stacks matching exact item IDs or #tags into filtered destination ports, up to 4 items per Logistics Pipe in the cluster.",
             "Transfers skip pairs pointing to the same block position or the same merged §<item;cpera:crate> group.",
             "Logistics Pipe belongs to #cpera:cables, so it links cabinets, terminals, Network Displays, and §<item;cpera:eu_adapter> power in the same way as §<item;cpera:cable>."
           ]

@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "模块定位与线程规格",
+      "title": "概述与线程规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:compute_card_5> 是装入 §<item;cpera:cabinet> 的 V 级算力扩展卡，由计算卡 IV、下界之星与回响碎片合成。最高等级算力模块，单张提供 32 个线程；32 台机柜全部装满 8 张计算卡 V 时正好达到单集群 8,192 线程上限。"
+          "text": "§<item;cpera:compute_card_5> 是装入 §<item;cpera:cabinet> 的最高等级算力扩展卡（V 级），由计算卡 IV、下界之星与回响碎片合成。每张卡提供 32 个线程；32 台机柜全部装满 8 张时，正好达到单集群 8,192 线程上限。"
         },
         {
           "type": "table",
@@ -39,7 +39,7 @@
             ],
             [
               "算力等级",
-              "V 级（Tier 5）"
+              "V 级"
             ],
             [
               "单卡提供线程",

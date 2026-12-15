@@ -67,7 +67,7 @@
             ],
             [
               "Maximum cable path",
-              "64 blocks from the origin block"
+              "Up to 64 blocks from the origin block (blocks beyond this do not join the cluster)"
             ],
             [
               "Cabinet limit",
@@ -75,7 +75,7 @@
             ],
             [
               "Primary cabinet",
-              "Loaded cabinet with the lowest packed BlockPos value"
+              "Loaded cabinet with the lowest encoded block coordinates"
             ],
             [
               "Thread cap",
@@ -113,7 +113,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Any item container or fluid tank touching a cabinet, Data Cable, Logistics Pipe, terminal, or Logistics Port is indexed on its contacting face under devices (such as chest_1 or tank_fluid_1). Remote item containers can also join a cabinet through a §<item;cpera:network_connector>."
+          "text": "Any item container or fluid tank touching a cabinet, Data Cable, Logistics Pipe, terminal, or Logistics Port is listed on its contacting face under devices (such as chest_1 or tank_fluid_1). Remote item containers can also be linked to a cabinet with a §<item;cpera:network_connector>."
         },
         {
           "type": "callout",

@@ -28,6 +28,7 @@ public final class ContainerDevice implements Device {
     private final String key;
     @Nullable
     private final BlockPos targetPos;
+    @Nullable private final String address;
 
     public ContainerDevice(ResourceHandler<ItemResource> handler) {
         this.directHandler = handler;
@@ -35,9 +36,15 @@ public final class ContainerDevice implements Device {
         this.anchorPos = null;
         this.key = null;
         this.targetPos = null;
+        this.address = null;
     }
 
     public ContainerDevice(ServerLevel level, BlockPos anchorPos, String key, BlockPos targetPos) {
+        this(level, anchorPos, key, targetPos, null);
+    }
+
+    ContainerDevice(ServerLevel level, BlockPos anchorPos, String key, BlockPos targetPos, @Nullable String address) {
+        this.address = address;
         this.directHandler = null;
         this.level = level;
         this.anchorPos = anchorPos.immutable();
@@ -59,7 +66,8 @@ public final class ContainerDevice implements Device {
         }
         DeviceRegistry.DeviceEntry entry = null;
         for (DeviceRegistry.DeviceEntry candidate : DeviceRegistry.entries(level, cluster).values()) {
-            if (!candidate.fluid() && candidate.pos().equals(targetPos)) {
+            if (!candidate.fluid() && candidate.pos().equals(targetPos)
+                    && (address == null || address.equals(candidate.address(level)))) {
                 entry = candidate;
                 break;
             }

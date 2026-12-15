@@ -3,7 +3,7 @@
   "category": "cluster_hardware",
   "order": 40,
   "title": "Data Cable",
-  "summary": "Six-way cluster bus block that connects cabinets, terminals, ports, and displays up to 64 blocks away.",
+  "summary": "Six-way cluster cable that connects cabinets, terminals, ports, and displays up to 64 blocks away.",
   "icon": "cpera:cable",
   "tags": [
     "cpera",
@@ -69,7 +69,7 @@
           "items": [
             "Item containers and fluid tanks touching any face of a Data Cable register automatically in devices and the CRT Logistics screen using that contact side.",
             "A §<item;cpera:eu_adapter> touching a Data Cable can distribute up to 1,000 FE/t into all cabinets in that cluster; breaking the cable stops delivery immediately.",
-            "Data Cable carries cluster data and Cluster Power Adapter power without moving items on its own. Add §<item;cpera:logistics_pipe> blocks to the network when automated port-to-port item transfer is needed."
+            "Data Cable carries cluster data and Cluster Power Adapter power without moving items on its own. Add §<item;cpera:logistics_pipe> blocks to the network when you need automated port-to-port item transfer."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "overview",
   "order": 20,
   "title": "Python 脚本与设备接口",
-  "summary": "内置字节码虚拟机的语法范围与命令行指令，以及遵循物品守恒的设备接口和脚本示例。",
+  "summary": "内置字节码虚拟机的语法范围、终端命令行指令，以及遵循物品守恒的设备接口与脚本示例。",
   "icon": "cpera:terminal_crt",
   "tags": [
     "cpera",
@@ -25,7 +25,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "终端内置独立的字节码编译器与虚拟机，采用缩进分块的 Python 子集语法。代码在服务端按每集群每 tick 共 200,000 条指令的配额分批步进，不会阻塞世界主线程。"
+          "text": "终端内置独立的字节码编译器与虚拟机，采用缩进分块的 Python 子集语法。服务端按每集群每 tick 共 200,000 条指令的配额分批执行脚本，不会阻塞服务端主线程。"
         },
         {
           "type": "table",
@@ -36,15 +36,15 @@
           "rows": [
             [
               "控制流与函数",
-              "if / elif / else，for / while（含 break 与 continue），以及 def 函数（最大递归深度 256）"
+              "if / elif / else、for / while（支持 break 与 continue），以及 def 函数（最大递归深度 256）"
             ],
             [
               "数据类型与运算",
-              "整数与浮点数，布尔值与字符串（最长 65,536 字符），以及列表和字符串键字典（上限 10,000 项）"
+              "整数与浮点数；布尔值与字符串（最长 65,536 字符）；列表与字符串键字典（上限 10,000 项）"
             ],
             [
               "内置函数",
-              "print 与 log，len 与 range（最多 10,000 步），int / float / str / bool，以及 sleep(毫秒) 和 time()"
+              "print 与 log；len 与 range（最多 10,000 步）；int / float / str / bool；sleep(毫秒) 与 time()"
             ],
             [
               "单文件体积上限",
@@ -52,7 +52,7 @@
             ],
             [
               "未开放语法",
-              "不支持 import 与 class 类定义，也不支持 try / except 异常捕获及第三方库"
+              "不支持 import 与 class 类定义，也不支持 try / except 异常捕获和第三方库"
             ]
           ]
         },
@@ -60,7 +60,7 @@
           "type": "callout",
           "style": "info",
           "title": "字典键值访问写法",
-          "text": "脚本中的字典仅支持字符串键，读取槽位字典时需使用方括号写法 cell[\"id\"] 与 cell[\"count\"]，不能写成属性点号 cell.id。"
+          "text": "脚本中的字典仅支持字符串键。读取 get(slot) 返回的槽位字典时，需使用方括号写法 cell[\"id\"] 与 cell[\"count\"]，不能写成点号属性 cell.id。"
         }
       ]
     },
@@ -101,7 +101,7 @@
             ],
             [
               "dev.size() / get(i) / id(i) / count(i)",
-              "读取物品容器或流体储罐的槽位数与键值字典，以及注册表 ID 和数量"
+              "读取容器槽位数或储罐数，以及槽位的 {id, count} 字典、物品或流体 ID 与数量"
             ],
             [
               "dev.has_tag(i, tag) / tags(i)",
@@ -113,7 +113,7 @@
             ],
             [
               "logistics.count(spec) / find(spec) / ports()",
-              "在脚本中查询全网指定物品或 #标签的总量、分布列表与端口状态"
+              "在脚本中按物品 ID 或 #标签查询全网总量、槽位分布与端口过滤状态"
             ]
           ]
         },
@@ -121,7 +121,7 @@
           "type": "callout",
           "style": "warning",
           "title": "物品与流体守恒限制",
-          "text": "为防止脚本凭空生成或销毁物资，容器与储罐上的 put 和 take 方法已禁用，调用时直接抛出运行时错误。跨容器自动搬运请使用 §<item;cpera:logistics_pipe> 搭配 §<item;cpera:logistics_port>，或在 §<item;cpera:terminal_crt> 的自动化页配置定时搬运规则。"
+          "text": "为防止脚本凭空生成或销毁物资，容器与储罐上的 put 和 take 方法已禁用，调用时会直接触发运行时错误。跨容器自动搬运请使用 §<item;cpera:logistics_pipe> 搭配 §<item;cpera:logistics_port>，或在 §<item;cpera:terminal_crt> 的自动化页配置定时搬运规则。"
         }
       ]
     },

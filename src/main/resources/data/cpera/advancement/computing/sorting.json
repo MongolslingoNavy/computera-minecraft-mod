@@ -1,0 +1,70 @@
+{
+  "parent": "cpera:computing/link",
+  "display": {
+    "icon": {
+      "id": "cpera:logistics_port"
+    },
+    "title": {
+      "translate": "advancements.cpera.computing.sorting.title"
+    },
+    "description": {
+      "translate": "advancements.cpera.computing.sorting.description"
+    },
+    "frame": "goal",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "port": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cpera:logistics_port"
+            ]
+          }
+        ]
+      }
+    },
+    "pipe": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cpera:logistics_pipe"
+            ]
+          }
+        ]
+      }
+    },
+    "crate": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cpera:crate"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "port"
+    ],
+    [
+      "pipe"
+    ],
+    [
+      "crate"
+    ]
+  ],
+  "rewards": {
+    "experience": 15
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "display": {
+    "icon": {
+      "id": "cpera:cabinet"
+    },
+    "title": {
+      "translate": "advancements.cpera.computing.root.title"
+    },
+    "description": {
+      "translate": "advancements.cpera.computing.root.description"
+    },
+    "frame": "task",
+    "show_toast": false,
+    "announce_to_chat": false,
+    "hidden": false,
+    "background": "minecraft:gui/advancements/backgrounds/stone"
+  },
+  "criteria": {
+    "hardware": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cpera:cabinet",
+              "cpera:guide_book",
+              "cpera:compute_card_1",
+              "cpera:terminal_teletype",
+              "cpera:terminal_crt",
+              "cpera:cable"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "hardware"
+    ]
+  ]
+}

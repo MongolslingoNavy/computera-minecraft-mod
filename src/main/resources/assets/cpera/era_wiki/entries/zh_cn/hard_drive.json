@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "介质定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:hard_drive> 是计算纪元容量最大的可移动程序存储介质，既可插入 §<item;cpera:cabinet> 的两个专用硬盘槽长期挂载，也可拿在主手通过终端命令导入导出脚本。"
+          "text": "§<item;cpera:hard_drive> 是计算纪元容量最大的可移动程序存储介质。它既可以插入 §<item;cpera:cabinet> 的两个专用硬盘槽长期挂载，也可以拿在主手，通过终端命令导入或导出脚本。"
         },
         {
           "type": "table",
@@ -71,7 +71,7 @@
           "items": [
             "手持硬盘右键 §<item;cpera:cabinet> 或放入机柜界面右侧槽位后，可在终端直接执行 edit hd1:main.py 与 run hd1:main.py，也可执行 cat 或 rm 管理盘上文件。",
             "将硬盘拿在玩家主手时，可在终端输入 drive 查看盘内文件清单，用 export <文件名> 将主机柜文件拷入硬盘，或用 import <文件名> 将盘内文件拷回当前主机柜。",
-            "程序内容保存在硬盘物品组件中，拆机或跨维度携带不会丢失数据。"
+            "程序内容直接保存在硬盘物品上，拆下或跨维度携带都不会丢失数据。"
           ]
         }
       ]

@@ -1,6 +1,5 @@
 package com.computera.cpera.device;
 
-import com.computera.cpera.block.CrateBlock;
 import com.computera.cpera.blockentity.CabinetBlockEntity;
 import com.computera.cpera.blockentity.CrateBlockEntity;
 import com.computera.cpera.cluster.Cluster;
@@ -18,6 +17,7 @@ import org.jetbrains.annotations.Nullable;
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.HashSet;
+import java.util.LinkedHashSet;
 import java.util.LinkedHashMap;
 import java.util.List;
 import java.util.Map;
@@ -25,6 +25,37 @@ import java.util.Set;
 
 public final class DeviceRegistry {
     public record DeviceEntry(String key, BlockPos pos, @Nullable Direction accessSide, boolean fluid) {
+        /** Stable address for saved rules and UI operations. Display names remain script-compatible. */
+        public String address(ServerLevel level) {
+            return addressOf(level, pos, accessSide, fluid ? "fluid" : "item");
+        }
+    }
+
+    private static String addressOf(ServerLevel level, BlockPos pos, Direction side, String channel) {
+        String id = level.dimension().identifier() + "@" + pos.asLong() + "@"
+                + BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()) + "@"
+                + (side == null ? "*" : side.getName()) + "@" + channel;
+        // The logistics command syntax reserves ':', ',' and '|'.
+        return "@" + java.util.Base64.getUrlEncoder().withoutPadding()
+                .encodeToString(id.getBytes(java.nio.charset.StandardCharsets.UTF_8));
+    }
+
+    public static Map<String, DeviceEntry> addressed(ServerLevel level, Cluster cluster) {
+        Map<String, DeviceEntry> result = new LinkedHashMap<>();
+        scanEntries(level, cluster, entry -> result.putIfAbsent(entry.address(level), entry));
+        return result;
+    }
+
+    /** Menu-only targets do not expose inventory slots or participate in script discovery. */
+    public static Map<String, BlockPos> cabinets(ServerLevel level, Cluster cluster) {
+        Map<String, BlockPos> result = new LinkedHashMap<>();
+        for (var pos : cluster.cabinets()) {
+            if (level.hasChunkAt(pos) && level.getBlockEntity(pos) instanceof CabinetBlockEntity cabinet
+                    && !cabinet.isRemoved()) {
+                result.put(addressOf(level, pos, null, "menu"), pos);
+            }
+        }
+        return result;
     }
 
     public static Map<String, DeviceEntry> entries(ServerLevel level, Cluster cluster) {
@@ -69,74 +100,63 @@ public final class DeviceRegistry {
     }
 
     private static void scanEntries(ServerLevel level, Cluster cluster, EntrySink sink) {
-        Set<BlockPos> seen = new HashSet<>();
-        Set<BlockPos> crateRoots = new HashSet<>();
-        Map<String, Integer> counters = new HashMap<>();
-        Set<BlockPos> clusterBlocks = cluster.blocks();
-        for (BlockPos base : clusterBlocks) {
+        Map<BlockPos, Set<Direction>> contacts = new LinkedHashMap<>();
+        Set<BlockPos> blocks = cluster.blocks();
+        for (BlockPos base : blocks) {
+            if (!level.hasChunkAt(base)) continue;
             for (Direction direction : Direction.values()) {
                 BlockPos pos = base.relative(direction);
-                if (!level.hasChunkAt(pos) || clusterBlocks.contains(pos) || !seen.add(pos)) {
-                    continue;
-                }
-                Direction contactFace = direction.getOpposite();
-                Direction itemSide = contactFace;
-                var itemHandler = level.getCapability(Capabilities.Item.BLOCK, pos, contactFace);
-                if (itemHandler == null) {
-                    itemHandler = level.getCapability(Capabilities.Item.BLOCK, pos, null);
-                    itemSide = null;
-                }
-                String type = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
-                if (itemHandler != null) {
-                    if (level.getBlockState(pos).getBlock() instanceof CrateBlock
-                            && level.getBlockEntity(pos) instanceof CrateBlockEntity crate
-                            && !crateRoots.add(crate.groupRoot())) {
-                        continue;
-                    }
-                    int index = counters.merge(type, 1, Integer::sum);
-                    sink.accept(new DeviceEntry(type + "_" + index, pos.immutable(), itemSide, false));
-                    continue;
-                }
-                Direction fluidSide = contactFace;
-                var fluidHandler = level.getCapability(Capabilities.Fluid.BLOCK, pos, contactFace);
-                if (fluidHandler == null) {
-                    fluidHandler = level.getCapability(Capabilities.Fluid.BLOCK, pos, null);
-                    fluidSide = null;
-                }
-                if (fluidHandler != null) {
-                    int index = counters.merge(type + "_fluid", 1, Integer::sum);
-                    sink.accept(new DeviceEntry(type + "_fluid_" + index, pos.immutable(), fluidSide, true));
+                if (!blocks.contains(pos) && level.hasChunkAt(pos)) {
+                    contacts.computeIfAbsent(pos.immutable(), ignored -> new LinkedHashSet<>())
+                            .add(direction.getOpposite());
                 }
             }
         }
+        Map<String, Integer> counters = new HashMap<>();
+        Set<BlockPos> crateRoots = new HashSet<>();
+        var items = new DeviceContacts();
+        var fluids = new DeviceContacts();
+        Set<BlockPos> wiredItems = new HashSet<>();
+        for (var contact : contacts.entrySet()) {
+            var pos = contact.getKey();
+            var block = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock());
+            var host = level.getBlockEntity(pos);
+            // Vanilla non-sided container facades can be newly allocated on each query.
+            boolean shared = block.getNamespace().equals("minecraft") && host instanceof net.minecraft.world.Container
+                    && !(host instanceof net.minecraft.world.WorldlyContainer);
+            if (items.visit(contact.getValue(), side -> level.getCapability(Capabilities.Item.BLOCK, pos, side),
+                    shared, side -> {
+                        if (host instanceof CrateBlockEntity crate && !crateRoots.add(crate.groupRoot())) return;
+                        emit(sink, counters, block.getPath(), pos, side, false);
+                    })) wiredItems.add(pos);
+            fluids.visit(contact.getValue(), side -> level.getCapability(Capabilities.Fluid.BLOCK, pos, side), false,
+                    side -> emit(sink, counters, block.getPath(), pos, side, true));
+        }
+        // Network connectors currently pair item containers only, on their recorded face.
         for (BlockPos cabinetPos : cluster.cabinets()) {
             if (!level.hasChunkAt(cabinetPos)
-                    || !(level.getBlockEntity(cabinetPos) instanceof CabinetBlockEntity cabinet)) {
-                continue;
-            }
+                    || !(level.getBlockEntity(cabinetPos) instanceof CabinetBlockEntity cabinet)) continue;
             cabinet.pruneWireless(level);
-            for (BlockPos wirelessPos : List.copyOf(cabinet.wireless())) {
-                if (!level.hasChunkAt(wirelessPos) || !seen.add(wirelessPos)) {
-                    continue;
-                }
-                Direction face = cabinet.wirelessFace(wirelessPos);
-                var handler = level.getCapability(Capabilities.Item.BLOCK, wirelessPos, face);
-                if (handler == null && face != null) {
-                    handler = level.getCapability(Capabilities.Item.BLOCK, wirelessPos, null);
-                    face = null;
-                }
-                if (handler == null) {
-                    continue;
-                }
-                if (level.getBlockEntity(wirelessPos) instanceof CrateBlockEntity crate
-                        && !crateRoots.add(crate.groupRoot())) {
-                    continue;
-                }
-                String type = BuiltInRegistries.BLOCK.getKey(level.getBlockState(wirelessPos).getBlock()).getPath();
-                int index = counters.merge(type + "_wireless", 1, Integer::sum);
-                sink.accept(new DeviceEntry(type + "_wireless_" + index, wirelessPos.immutable(), face, false));
+            for (BlockPos pos : List.copyOf(cabinet.wireless())) {
+                if (!level.hasChunkAt(pos) || wiredItems.contains(pos)) continue;
+                Direction face = cabinet.wirelessFace(pos);
+                var faces = face == null ? List.<Direction>of() : List.of(face);
+                if (items.visit(faces, side -> level.getCapability(Capabilities.Item.BLOCK, pos, side), false,
+                        side -> {
+                            if (level.getBlockEntity(pos) instanceof CrateBlockEntity crate
+                                    && !crateRoots.add(crate.groupRoot())) return;
+                            String type = BuiltInRegistries.BLOCK.getKey(level.getBlockState(pos).getBlock()).getPath();
+                            emit(sink, counters, type + "_wireless", pos, side, false);
+                        })) wiredItems.add(pos);
             }
         }
+    }
+
+    private static void emit(EntrySink sink, Map<String, Integer> counters, String type,
+                             BlockPos pos, Direction side, boolean fluid) {
+        String prefix = fluid ? type + "_fluid" : type;
+        sink.accept(new DeviceEntry(prefix + "_" + counters.merge(prefix, 1, Integer::sum),
+                pos.immutable(), side, fluid));
     }
 
     public static Map<String, Device> scan(ServerLevel level, Cluster cluster) {
@@ -151,8 +171,8 @@ public final class DeviceRegistry {
         scanEntries(level, cluster, entry -> {
             if (anchorPos != null) {
                 devices.put(entry.key(), entry.fluid()
-                        ? new FluidDevice(level, anchorPos, entry.key(), entry.pos())
-                        : new ContainerDevice(level, anchorPos, entry.key(), entry.pos()));
+                        ? new FluidDevice(level, anchorPos, entry.key(), entry.pos(), entry.address(level))
+                        : new ContainerDevice(level, anchorPos, entry.key(), entry.pos(), entry.address(level)));
             } else if (entry.fluid()) {
                 var h = fluidHandler(level, entry);
                 if (h != null) {

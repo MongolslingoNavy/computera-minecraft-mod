@@ -5,6 +5,7 @@ import com.computera.cpera.block.TerminalKind;
 import com.computera.cpera.cluster.Cluster;
 import com.computera.cpera.cluster.ClusterManager;
 import com.computera.cpera.device.DeviceRegistry;
+import com.computera.cpera.menu.RemoteMenus;
 import com.computera.cpera.item.ComputeCardItem;
 import com.computera.cpera.item.ProgramItems;
 import com.computera.cpera.net.TerminalFilePayload;
@@ -19,6 +20,7 @@ import com.computera.cpera.script.ScriptProgram;
 import com.computera.cpera.script.ScriptVM;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.player.Player;
@@ -420,6 +422,17 @@ public class TerminalBlockEntity extends BlockEntity {
         }
     }
 
+    /** Look up the current data pack entry so a reload or a disabled advancement is safe. */
+    private static void awardProgress(ServerPlayer player, String name, String criterion) {
+        var server = player.level().getServer();
+        if (server == null) return;
+        var entry = server.getAdvancements().get(
+                Identifier.fromNamespaceAndPath("cpera", "computing/" + name));
+        if (entry != null && entry.value().criteria().containsKey(criterion)) {
+            player.getAdvancements().award(entry, criterion);
+        }
+    }
+
     private void runFile(ServerPlayer player, String name) {
         if (name.isEmpty()) {
             respond(player, "usage: run <file>");
@@ -461,6 +474,7 @@ public class TerminalBlockEntity extends BlockEntity {
         }
         vm = new ScriptVM(program, new TerminalHost(devices));
         runningFile = name;
+        awardProgress(player, "program", "started");
         respond(player, "running " + name);
     }
 
@@ -890,20 +904,29 @@ public class TerminalBlockEntity extends BlockEntity {
             if (handler == null) {
                 continue;
             }
-            activeHandlers.put(entry.key(), handler);
-            deviceMeta.add(entry.key() + '|'
-                    + (cabinet == null ? entry.key() : cabinet.alias(entry.key())) + '|'
-                    + (cabinet == null ? "" : cabinet.group(entry.key())) + '|'
+            String address = entry.address(serverLevel);
+            activeHandlers.put(address, handler);
+            deviceMeta.add(address + '|'
+                    + (cabinet == null ? entry.key() : cabinet.label(address, entry.key())) + '|'
+                    + (cabinet == null ? "" : cabinet.group(address)) + '|'
                     + entry.pos().toShortString() + '|'
                     + handler.size());
         }
+        var cabinets = DeviceRegistry.cabinets(serverLevel, cluster);
+        int cabinetNumber = 0;
+        for (var entry : cabinets.entrySet()) {
+            var key = entry.getKey();
+            String name = "cabinet_" + ++cabinetNumber;
+            deviceMeta.add(key + "|" + (cabinet == null ? name : cabinet.label(key, name))
+                    + "|" + (cabinet == null ? "" : cabinet.group(key)) + "|" + entry.getValue().toShortString() + "|0");
+        }
         LogisticsSelection selection = logisticsSelections.get(player.getUUID());
-        String selectedKey = selection != null && activeHandlers.containsKey(selection.key())
+        String selectedKey = selection != null && (activeHandlers.containsKey(selection.key()) || cabinets.containsKey(selection.key()))
                 ? selection.key()
                 : (activeHandlers.isEmpty() ? "" : activeHandlers.keySet().iterator().next());
         int page = selection != null && selectedKey.equals(selection.key()) ? Math.max(0, selection.page()) : 0;
         var pageSlots = new java.util.ArrayList<String>();
-        if (!selectedKey.isEmpty()) {
+        if (activeHandlers.containsKey(selectedKey)) {
             var handler = activeHandlers.get(selectedKey);
             int totalSlots = handler.size();
             int pageSize = 27;
@@ -986,7 +1009,8 @@ public class TerminalBlockEntity extends BlockEntity {
 
     public void sendAutomationState(ServerPlayer player) {
         CabinetBlockEntity cabinet = primaryCabinet(cluster());
-        java.util.List<String> rules = cabinet == null ? java.util.List.of() : java.util.List.copyOf(cabinet.rules());
+        java.util.List<String> rules = cabinet == null ? java.util.List.of()
+                : cabinet.displayRules((ServerLevel) level, cluster());
         PacketDistributor.sendToPlayer(player,
                 new com.computera.cpera.net.AutomationStatePayload(worldPosition, rules, automationItemCatalog()));
     }
@@ -1031,7 +1055,11 @@ public class TerminalBlockEntity extends BlockEntity {
         }
         parts[2] = normalizedItem;
         String rule = "move|" + String.join("|", parts) + "|true";
-        cabinet.addRule(rule);
+        if (!cabinet.bindRule(rule)) {
+            player.sendSystemMessage(Component.translatable("cpera.msg.unbound_rule"));
+        } else {
+            awardProgress(player, "automation", "bound");
+        }
         sendAutomationState(player);
     }
 
@@ -1437,21 +1465,6 @@ public class TerminalBlockEntity extends BlockEntity {
         }
     }
 
-    private static boolean isWhitelistedVanillaMenu(net.minecraft.world.level.block.Block block) {
-        return block instanceof net.minecraft.world.level.block.ChestBlock
-                || block instanceof net.minecraft.world.level.block.BarrelBlock
-                || block instanceof net.minecraft.world.level.block.ShulkerBoxBlock
-                || block instanceof net.minecraft.world.level.block.AbstractFurnaceBlock
-                || block instanceof net.minecraft.world.level.block.HopperBlock
-                || block instanceof net.minecraft.world.level.block.DispenserBlock
-                || block instanceof net.minecraft.world.level.block.BrewingStandBlock;
-    }
-
-    private static boolean isWhitelistedComputeraMenu(net.minecraft.world.level.block.Block block) {
-        return block instanceof com.computera.cpera.block.CrateBlock
-                || block instanceof com.computera.cpera.block.CabinetBlock;
-    }
-
     private void openDeviceMenu(ServerPlayer player, String device) {
         if (!(level instanceof ServerLevel serverLevel)) {
             return;
@@ -1460,38 +1473,39 @@ public class TerminalBlockEntity extends BlockEntity {
         if (cluster == null) {
             return;
         }
-        var pos = DeviceRegistry.positions(serverLevel, cluster).get(device);
+        BlockPos pos = DeviceRegistry.cabinets(serverLevel, cluster).get(device);
+        if (pos == null) {
+            var entry = device.startsWith("@") ? DeviceRegistry.addressed(serverLevel, cluster).get(device)
+                    : DeviceRegistry.entries(serverLevel, cluster).get(device);
+            if (entry != null && !entry.fluid()) pos = entry.pos();
+        }
         if (pos == null || !serverLevel.hasChunkAt(pos)) {
             respond(player, "no such device");
             return;
         }
         BlockState state = serverLevel.getBlockState(pos);
-        var block = state.getBlock();
-        boolean isVanilla = isWhitelistedVanillaMenu(block);
-        boolean isComputera = isWhitelistedComputeraMenu(block);
-        if (!isVanilla && !isComputera) {
+        BlockEntity targetBe = serverLevel.getBlockEntity(pos);
+        if (!RemoteMenus.canOpen(player, this, targetBe)) {
             player.sendSystemMessage(Component.translatable("cpera.msg.native_unsupported"));
             return;
         }
-        BlockEntity targetBe = serverLevel.getBlockEntity(pos);
-        if (targetBe == null) {
-            respond(player, "this block has no native menu");
-            return;
-        }
-        net.minecraft.world.MenuProvider provider = isVanilla
-                ? state.getMenuProvider(serverLevel, pos)
-                : (targetBe instanceof net.minecraft.world.MenuProvider mp ? mp : null);
+        boolean customBuffer = targetBe instanceof CabinetBlockEntity || targetBe instanceof CrateBlockEntity;
+        net.minecraft.world.MenuProvider provider = customBuffer
+                ? (net.minecraft.world.MenuProvider) targetBe : state.getMenuProvider(serverLevel, pos);
         if (provider == null) {
             respond(player, "this block has no native menu or is blocked");
             return;
         }
         returnCarried(player);
         var previous = player.containerMenu;
-        var opened = isVanilla
-                ? player.openMenu(provider)
-                : player.openMenu(provider, buffer -> buffer.writeBlockPos(pos));
+        final BlockPos targetPos = pos;
+        var opened = customBuffer ? player.openMenu(provider, buffer -> buffer.writeBlockPos(targetPos))
+                : player.openMenu(provider);
         if (opened.isPresent() && player.containerMenu != previous) {
-            com.computera.cpera.menu.RemoteMenus.register(player, this, targetBe);
+            if (!RemoteMenus.tryRegister(player, this, targetBe)) {
+                player.closeContainer();
+                player.sendSystemMessage(Component.translatable("cpera.msg.native_unsupported"));
+            }
         }
     }
 
@@ -1580,7 +1594,8 @@ public class TerminalBlockEntity extends BlockEntity {
         if (cluster == null) {
             return null;
         }
-        var entry = DeviceRegistry.entries(serverLevel, cluster).get(device);
+        var entry = device.startsWith("@") ? DeviceRegistry.addressed(serverLevel, cluster).get(device)
+                : DeviceRegistry.entries(serverLevel, cluster).get(device);
         return DeviceRegistry.itemHandler(serverLevel, entry);
     }
 

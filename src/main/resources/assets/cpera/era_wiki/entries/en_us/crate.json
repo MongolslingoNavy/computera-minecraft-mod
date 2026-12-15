@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "The §<item;cpera:crate> is a modular storage block holding 27 slots per block. Face-adjacent Crates merge on the fly in Y, X, Z coordinate order into one combined container."
+          "text": "The §<item;cpera:crate> is a modular storage block holding 27 slots per block. Face-adjacent Crates merge automatically in Y, X, Z coordinate order into one combined container."
         },
         {
           "type": "table",

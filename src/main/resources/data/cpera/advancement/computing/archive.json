@@ -1,0 +1,70 @@
+{
+  "parent": "cpera:computing/program",
+  "display": {
+    "icon": {
+      "id": "cpera:punched_card"
+    },
+    "title": {
+      "translate": "advancements.cpera.computing.archive.title"
+    },
+    "description": {
+      "translate": "advancements.cpera.computing.archive.description"
+    },
+    "frame": "challenge",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "card": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cpera:punched_card"
+            ]
+          }
+        ]
+      }
+    },
+    "flash": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cpera:flash_drive"
+            ]
+          }
+        ]
+      }
+    },
+    "disk": {
+      "trigger": "minecraft:inventory_changed",
+      "conditions": {
+        "items": [
+          {
+            "items": [
+              "cpera:hard_drive"
+            ]
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "card"
+    ],
+    [
+      "flash"
+    ],
+    [
+      "disk"
+    ]
+  ],
+  "rewards": {
+    "experience": 35
+  }
+}

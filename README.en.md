@@ -24,6 +24,10 @@ Cabinets, data cables and other wiring recipes use uninsulated Machinera Copper 
 
 When installed alongside **Machinera (`mhera`)** on Minecraft 26.1.2, Machinera machines such as macerators, electric furnaces, compressors, and generators expose standard NeoForge item and fluid capabilities. Data cables, logistics ports, pipes, scripts, and display walls interact with their inventories and tanks respecting each physical contact face. Cabinets can draw FE directly. The Cluster Power Adapter stores 100,000 FE, accepts or releases up to 10,000 FE per call and feeds adjacent or networked cabinets at a combined 1,000 FE/t. Both work without Machinera. [Wiring guide](docs/README_zh.md#集群电源适配器)
 
+## Advancements
+
+Obtain a Computera Manual, Computer Cabinet, Compute Card I, terminal or Data Cable to reveal 11 advancements. Start a saved program on a terminal to earn “Hello, World!”. Set up a scheduled transfer between two different containers for “Right on Schedule”.
+
 ## Implementation boundaries, artwork and rights
 
 The scripting engine is a custom bytecode virtual machine. It supports indentation blocks, conditionals, loops, functions, lists, dictionaries, and built-ins such as `sleep`, `time`, and `log`. It does not support `import`, classes, `try/except`, or third-party Python libraries; the parser, compiler, and VM enforce nesting depth, string/collection size, cycle-safe formatting/equality, and instruction-budget protections. To keep resources conserved, container devices expose only `size`, `get`, `id`, `count`, and intra-container `move(from, to, n)`, and fluid devices expose read-only queries; older `put` and `take` calls that created or destroyed items without a source or destination are disabled and return a runtime error. Each terminal connected to a cluster occupies 1 thread, plus 1 additional thread while running a program. Cabinets do not generate power and currently charge no standby or per-thread energy cost, though losing power while a CRT terminal runs a script stops the program without auto-resume. Drones and custom sound effects are not included in this release. [Scripting and usage boundaries](docs/README_zh.md#脚本与使用边界)

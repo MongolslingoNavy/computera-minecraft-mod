@@ -70,7 +70,7 @@
           "items": [
             "Right-click a §<item;cpera:cabinet> with the drive or place it in the cabinet GUI to mount it as hd1: or hd2:, then access files directly with edit hd1:main.py, run hd1:main.py, cat, or rm.",
             "Hold the drive in your main hand while using a terminal to list stored scripts with drive, copy a cabinet file onto the drive with export <file>, or copy a file into the primary cabinet with import <file>.",
-            "Stored scripts persist on the item stack across removal and travel between dimensions."
+            "Stored scripts stay saved on the drive itself across removal and travel between dimensions."
           ]
         }
       ]

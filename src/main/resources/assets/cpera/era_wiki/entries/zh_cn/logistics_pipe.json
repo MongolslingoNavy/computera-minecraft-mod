@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:logistics_pipe> 同时承担集群通信连接与端口间自动传物两项职责。集群每 tick 可自动搬运的物品总数取决于并入当前集群的物流管道方块数量。"
+          "text": "§<item;cpera:logistics_pipe> 同时负责集群通信连接和 §<item;cpera:logistics_port> 之间的自动传物。集群每 tick 可自动搬运的物品总数取决于并入当前集群的物流管道方块数量，每节管道增加 4 个物品/tick。"
         },
         {
           "type": "table",
@@ -47,11 +47,11 @@
             ],
             [
               "单次单格上限",
-              "每次事务最多提取 64 个同槽位物品（受当 tick 剩余配额限制）"
+              "单次最多提取 64 个同槽位物品（受当 tick 剩余配额限制）"
             ],
             [
               "最大组网路径",
-              "64 格（与数据线缆共用集群图）"
+              "64 格（与数据线缆共用集群路径计数）"
             ],
             [
               "自身能耗",
@@ -73,9 +73,9 @@
         {
           "type": "bullets",
           "items": [
-            "每 tick 结算时，集群汇总全部未设过滤的 §<item;cpera:logistics_port> 相邻源容器，将其内匹配精确物品 ID 或 #标签的物品转入对应的过滤目标端口。",
-            "同一容器或同一个合并 §<item;cpera:crate> 组不会被当作自身的搬运目标，避免原地循环空转。",
-            "由于物流管道属于 #cpera:cables 标签方块，它与 §<item;cpera:cable> 一样能连通机柜与终端，也能连接显示屏和 §<item;cpera:eu_adapter>。"
+            "每 tick 结算时，集群会检查所有未设过滤的 §<item;cpera:logistics_port> 相邻源容器，将匹配精确物品 ID 或 #标签的物品转入对应的过滤目标端口，每 tick 总搬运量上限为管道数量乘以 4。",
+            "同一容器或同一个合并 §<item;cpera:crate> 组不会被当作自身的搬运目标，避免在原地来回搬运。",
+            "由于物流管道属于 #cpera:cables 标签方块，它与 §<item;cpera:cable> 一样能连通机柜和终端，也能连接网络显示屏与 §<item;cpera:eu_adapter>。"
           ]
         }
       ]

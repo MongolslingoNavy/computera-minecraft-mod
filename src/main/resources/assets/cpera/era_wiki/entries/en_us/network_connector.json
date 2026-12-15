@@ -69,7 +69,7 @@
           "items": [
             "Right-click a loaded §<item;cpera:cabinet> first to store it on the connector as the hub.",
             "Right-click the desired face of an item container in the same dimension to link it; wireless containers appear in devices and CRT Logistics as <block>_wireless_<n>.",
-            "Sneak-right-click a linked container with the connector to unlink it. Removed containers are pruned automatically when their chunk is loaded."
+            "Sneak-right-click a linked container with the connector to unlink it. Removed containers are cleared automatically when their chunk is loaded."
           ]
         }
       ]

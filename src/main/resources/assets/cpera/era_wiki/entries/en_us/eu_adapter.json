@@ -23,7 +23,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Connect the §<item;cpera:eu_adapter> to any FE source. Cabinets also accept FE directly. Use the adapter to supply cabinets over data cables or logistics pipes."
+          "text": "Connect the §<item;cpera:eu_adapter> to any FE source to distribute power to cabinets across Data Cables or Logistics Pipes. Cabinets also accept FE directly if you do not need shared cable power."
         },
         {
           "type": "table",
@@ -41,7 +41,7 @@
               "100,000 FE"
             ],
             [
-              "Input or output per call",
+              "Max transfer per operation",
               "10,000 FE"
             ],
             [
@@ -64,7 +64,7 @@
         {
           "type": "bullets",
           "items": [
-            "Place it next to a §<item;cpera:cabinet>, §<item;cpera:cable> or §<item;cpera:logistics_pipe>. Each cabinet gets a single share even if several paths reach it. Adapters do not feed one another.",
+            "Place it next to a §<item;cpera:cabinet>, §<item;cpera:cable>, or §<item;cpera:logistics_pipe>. Each cabinet receives power once per tick even if several cable paths reach it, and adapters do not feed one another.",
             "Right-click with an empty hand to inspect stored FE and delivery this tick. Sneak and right-click with a wrench to preserve the buffer when moving the block."
           ]
         }

@@ -1,0 +1,39 @@
+{
+  "parent": "cpera:computing/cabinet",
+  "display": {
+    "icon": {
+      "id": "cpera:eu_adapter"
+    },
+    "title": {
+      "translate": "advancements.cpera.computing.power.title"
+    },
+    "description": {
+      "translate": "advancements.cpera.computing.power.description"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": false,
+    "hidden": false
+  },
+  "criteria": {
+    "placed": {
+      "trigger": "minecraft:placed_block",
+      "conditions": {
+        "location": [
+          {
+            "condition": "minecraft:block_state_property",
+            "block": "cpera:eu_adapter"
+          }
+        ]
+      }
+    }
+  },
+  "requirements": [
+    [
+      "placed"
+    ]
+  ],
+  "rewards": {
+    "experience": 5
+  }
+}

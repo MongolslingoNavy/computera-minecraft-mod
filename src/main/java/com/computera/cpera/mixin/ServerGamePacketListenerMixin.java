@@ -11,7 +11,7 @@ import org.spongepowered.asm.mixin.injection.At;
 
 @Mixin(ServerGamePacketListenerImpl.class)
 public abstract class ServerGamePacketListenerMixin {
-    @WrapOperation(method = {"handleSetBeaconPacket", "handleContainerClick",
+    @WrapOperation(method = {"handleContainerClick",
             "handlePlaceRecipe", "handleContainerButtonClick"}, at = @At(value = "INVOKE",
             target = "Lnet/minecraft/world/inventory/AbstractContainerMenu;stillValid(Lnet/minecraft/world/entity/player/Player;)Z"))
     private boolean computera$remoteMenuValid(AbstractContainerMenu menu, Player player, Operation<Boolean> original) {

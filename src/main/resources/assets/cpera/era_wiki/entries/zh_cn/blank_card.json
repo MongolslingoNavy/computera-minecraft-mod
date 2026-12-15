@@ -18,11 +18,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "物品定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:blank_card> 是供 §<item;cpera:punch_machine> 使用的基础纸质卡片耗材，用于将终端中已编辑好的脚本固化为单文件 §<item;cpera:punched_card>。"
+          "text": "§<item;cpera:blank_card> 是供 §<item;cpera:punch_machine> 使用的空白纸质卡片，用来将终端中打开的脚本写入单文件 §<item;cpera:punched_card>。"
         },
         {
           "type": "table",

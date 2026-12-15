@@ -3,7 +3,7 @@
   "category": "logistics_display",
   "order": 10,
   "title": "Logistics Port",
-  "summary": "Container interface block that indexes adjacent inventories on the cluster and defines source or filtered destination roles.",
+  "summary": "Container interface block that adds adjacent inventories to the cluster and marks them as sources or filtered destinations.",
   "icon": "cpera:logistics_port",
   "tags": [
     "cpera",
@@ -22,7 +22,7 @@
       "blocks": [
         {
           "type": "paragraph",
-          "text": "Attach a §<item;cpera:logistics_port> to any chest, Crate, or machine inventory and connect it to a cluster. It exposes adjacent containers to network commands (count, find, store, and take) and sets source or destination routing for §<item;cpera:logistics_pipe> transfers."
+          "text": "Attach a §<item;cpera:logistics_port> to any chest, Crate, or machine inventory and connect it to a cluster. It exposes adjacent containers to network commands (count, find, store, and take) and the CRT Logistics view, and sets whether the container acts as a source or destination for §<item;cpera:logistics_pipe> transfers."
         },
         {
           "type": "table",

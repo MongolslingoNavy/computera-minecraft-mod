@@ -50,7 +50,7 @@
             ],
             [
               "Output scrollback",
-              "200 lines (clamped to 512 characters per line)"
+              "200 lines (up to 512 characters per line)"
             ],
             [
               "Interaction range",

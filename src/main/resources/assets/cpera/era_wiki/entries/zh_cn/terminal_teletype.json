@@ -20,11 +20,11 @@
   "sections": [
     {
       "id": "overview",
-      "title": "设备定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
-          "text": "§<item;cpera:terminal_teletype> 是早期无电环境下的集群命令行操作台。它不消耗任何 FE 电力，依靠消耗 §<item;cpera:paper_tape> 记录每一行输出，可执行文件编辑、脚本调度与命令行物资存取。"
+          "text": "§<item;cpera:terminal_teletype> 是无需电力的集群命令行终端。它不消耗任何 FE 电力，依靠 §<item;cpera:paper_tape> 打印每一行输出，可用于文件编辑、脚本运行与命令行物资存取。"
         },
         {
           "type": "table",
@@ -75,7 +75,7 @@
           "items": [
             "首次打开终端前，需手持 §<item;cpera:paper_tape> 右键终端装纸，每卷增加 8,192 行可用余量，可连续装入多卷累加。",
             "使用扳手潜行右键拆卸终端时，内部剩余的纸带行数会保存在掉落物中。",
-            "脚本运行期间若纸带余量归零且继续调用 print 或 log 输出，虚拟机会以 out of paper tape 状态立即停止该脚本；不产生新输出的循环不会扣减纸带。"
+            "脚本运行期间若纸带余量归零且继续调用 print 或 log 输出，脚本会提示 out of paper tape 并立即停止；不产生新输出的循环不会扣减纸带。"
           ]
         }
       ]

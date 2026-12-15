@@ -64,7 +64,7 @@
           "type": "bullets",
           "items": [
             "Right-click while holding the Computera Manual to open its standalone paged reader, available even when Wikiera is not installed.",
-            "When Wikiera is installed, you can also open the §<item;wikiera:era_handbook> or press §<key;key.wikiera.open_wiki> for full-text search, live crafting grids, and per-item specifications."
+            "When Wikiera is installed, you can also open the §<item;wikiera:era_handbook> or press §<key;key.wikiera.open_wiki> for full-text search, live crafting grids, and specifications for all 23 Computera items."
           ]
         }
       ]

@@ -3,7 +3,7 @@
   "category": "storage_media",
   "order": 60,
   "title": "纸带",
-  "summary": "电传打字机终端专用的打印卷材耗材，每卷提供 8,192 行输出额度。",
+  "summary": "电传打字机终端专用的打印耗材，每卷提供 8,192 行输出额度。",
   "icon": "cpera:paper_tape",
   "tags": [
     "cpera",
@@ -19,7 +19,7 @@
   "sections": [
     {
       "id": "overview",
-      "title": "物品定位与技术参数",
+      "title": "概述与规格",
       "blocks": [
         {
           "type": "paragraph",
@@ -69,7 +69,7 @@
           "type": "bullets",
           "items": [
             "手持纸带右键 §<item;cpera:terminal_teletype> 即可装入，每消耗 1 卷纸带增加 8,192 行余量，可多次右键叠加。",
-            "终端仅在命令行回显或脚本调用 print 与 log 实际输出文本行时按行扣减余量；扳手潜行拆卸终端会完整保留剩余行数。"
+            "终端仅在命令行回显或脚本调用 print、log 实际输出文本行时，每输出 1 行消耗 1 行余量；用扳手潜行右键拆卸终端会完整保留剩余行数。"
           ]
         }
       ]
