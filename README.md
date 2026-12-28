@@ -10,13 +10,13 @@
 
 ## 下载与安装
 
-将本地构建的 `cpera-neoforge-26.1.2-4.1.0.jar` 放入对应 NeoForge 实例的 `mods/` 目录。多人联机时客户端与专服需安装同一份 JAR，升级版本前请先备份存档。
+将本地构建的 `cpera-neoforge-26.1.2-4.2.0.jar` 放入对应 NeoForge 实例的 `mods/` 目录。多人联机时客户端与专服需安装同一份 JAR，升级版本前请先备份存档。
 
 [中文使用说明](docs/README_zh.md) · [实现规格文档](docs/DESIGN.md)
 
 | Minecraft | 加载器 | Java | 可选联动 | 构建产物 |
 | --- | --- | ---: | --- | --- |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | 机电纪元（Machinera，`mhera` 4.x） | `cpera-neoforge-26.1.2-4.1.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | 机电纪元（Machinera，`mhera` 4.x） | `cpera-neoforge-26.1.2-4.2.0.jar` |
 
 ## 核心内容
 
@@ -37,7 +37,7 @@
 # Linux / macOS：编译打包并运行脚本引擎自测
 ./gradlew check build
 
-# Windows PowerShell：产物位于 build/libs/cpera-neoforge-26.1.2-4.1.0.jar
+# Windows PowerShell：产物位于 build/libs/cpera-neoforge-26.1.2-4.2.0.jar
 .\gradlew.bat check build
 ```
 

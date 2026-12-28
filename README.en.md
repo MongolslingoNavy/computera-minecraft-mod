@@ -10,13 +10,13 @@ Computera (`cpera`) is the programmable computer cluster, terminal scripting, an
 
 ## Download and install
 
-Place the locally built `cpera-neoforge-26.1.2-4.1.0.jar` in your NeoForge instance's `mods/` directory. In multiplayer, install the same JAR on both the client and the dedicated server, and back up existing saves before upgrading.
+Place the locally built `cpera-neoforge-26.1.2-4.2.0.jar` in your NeoForge instance's `mods/` directory. In multiplayer, install the same JAR on both the client and the dedicated server, and back up existing saves before upgrading.
 
 [Player guide (Chinese)](docs/README_zh.md) · [Implementation spec (Chinese)](docs/DESIGN.md)
 
 | Minecraft | Mod loader | Java | Optional integration | Artifact |
 | --- | --- | ---: | --- | --- |
-| 26.1.2 | NeoForge 26.1.2.128 | 25 | Machinera (`mhera` 4.x) | `cpera-neoforge-26.1.2-4.1.0.jar` |
+| 26.1.2 | NeoForge 26.1.2.128 | 25 | Machinera (`mhera` 4.x) | `cpera-neoforge-26.1.2-4.2.0.jar` |
 
 ## Core features
 
@@ -37,7 +37,7 @@ Use `runClient` and `runServer` for development runs, or `runAuditClient` and `r
 # Linux / macOS: run checks, script self-tests, and build the JAR
 ./gradlew check build
 
-# Windows PowerShell: output is written to build/libs/cpera-neoforge-26.1.2-4.1.0.jar
+# Windows PowerShell: output is written to build/libs/cpera-neoforge-26.1.2-4.2.0.jar
 .\gradlew.bat check build
 ```
 
