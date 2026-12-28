@@ -1,0 +1,57 @@
+name: CI Build & Verification
+
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+    paths-ignore:
+      - 'README.md'
+      - 'README.en.md'
+      - 'docs/gallery/**'
+  pull_request:
+    branches: [main]
+    paths-ignore:
+      - 'README.md'
+      - 'README.en.md'
+      - 'docs/gallery/**'
+  workflow_dispatch:
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event_name }}-${{ (github.event_name == 'workflow_dispatch' || startsWith(github.ref, 'refs/tags/')) && github.run_id || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' || (github.event_name == 'push' && github.ref == 'refs/heads/main') }}
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    name: Build and test (NeoForge 26.1.2)
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: Set up Temurin 25
+        id: java25
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "25"
+
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          cache-read-only: ${{ github.ref != 'refs/heads/main' }}
+
+      - name: Run script self-tests and build JAR
+        run: |
+          ./gradlew check build \
+            --no-daemon --console=plain \
+            -Porg.gradle.java.installations.paths="${{ steps.java25.outputs.path }}"
+
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cpera-neoforge-26.1.2
+          path: build/libs/cpera-neoforge-*.jar
