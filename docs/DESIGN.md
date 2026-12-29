@@ -52,7 +52,7 @@ python3 tools/check_resources.py
 
 - `gradlew build`：编译、打包并执行 `scriptSelfTest`。
 - `gradlew scriptSelfTest`：独立脚本回归检查。
-- 服务端管理员命令 `/cpera selftest`：在临时方块区检查集群、脚本、物流与电力，然后清理。
+- 仅限隔离开发服（`./gradlew -PcperaAudit runAuditServer`）的管理员自测命令 `/cpera selftest`：在临时方块区检查集群、脚本、物流与电力，然后清理。
 - `gradlew runAuditServer`：在 `build/audit-server-4` 启动隔离服务端，不使用开发存档。
 - `/cpera selftest` 包含双 FakePlayer 会话、关闭返还、取半组/放一个和越界拒绝检查；这不等同于双真实客户端网络验收。
 - 安装机电纪元 4.x 后执行 `/cpera selftestpower`，同时运行发电机直连机柜、铜线直供机柜、铜线接适配器再经数据线缆供电三组测试。200 tick 后断开数据线缆，20 tick 后核对机柜电量并清理。

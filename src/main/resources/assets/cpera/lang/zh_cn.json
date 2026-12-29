@@ -265,8 +265,7 @@
   "tag.item.cpera.copper_conductors": "铜质导体",
   "tag.item.cpera.program_storage": "程序存储介质",
   "probe.cpera.eu_adapter.sent": "集群供电 %s / 1,000 FE/t",
-  "cpera.audit.started": "[计算纪元] 开始 220 tick 供电测试",
-  "cpera.audit.result": "[计算纪元] 供电测试 %s，直连 %s FE，铜线 %s FE，集群 %s FE，断线停供 %s",
-  "cpera.audit.missing": "需要安装机电纪元 4.x 才能测试其发电机与铜线",
-  "cpera.audit.space": "供电测试需要空地"
+  "cpera.command.refreshed": "已刷新 %2$s 格内的 %1$s 个线缆和管道方块",
+  "cpera.command.mode": "显示模式已设为 %s",
+  "cpera.command.no_panel": "%s 处没有网络显示屏"
 }

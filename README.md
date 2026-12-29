@@ -31,7 +31,7 @@
 
 构建需准备 JDK 25（将 `JAVA_HOME` 指向 JDK 25）并使用仓库自带的 Gradle Wrapper。`tools/` 目录下的程序化纹理与模型生成脚本依赖 Python 与 Pillow，日常 Java 编译打包无需额外执行。
 
-开发调试可运行 `runClient` 或 `runServer`，隔离环境验收可使用 `runAuditClient` 与 `runAuditServer`（启动专服需同意 Minecraft EULA）。管理员调试命令 `/cpera selftest` 与 `/cpera selftestpower` 会在玩家附近临时放置并清理测试方块，请仅在独立测试存档中使用。反馈问题时请附上 Minecraft 与 NeoForge 版本、计算纪元及相关联动模组版本号，并提供复现步骤与脱敏日志。 [提交问题](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
+开发调试可运行 `runClient` 或 `runServer`，隔离环境验收可使用 `runAuditClient` 与 `runAuditServer`（启动专服需同意 Minecraft EULA）。使用 `./gradlew -PcperaAudit runAuditServer` 启用开发专用命令，发行包不包含这些命令。 `/cpera selftest` 与 `/cpera selftestpower` 会在玩家附近临时放置并清理测试方块，请仅在独立测试存档中使用。反馈问题时请附上 Minecraft 与 NeoForge 版本、计算纪元及相关联动模组版本号，并提供复现步骤与脱敏日志。 [提交问题](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
 
 ```sh
 # Linux / macOS：编译打包并运行脚本引擎自测

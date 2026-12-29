@@ -1,0 +1,6 @@
+{
+  "cpera.audit.started": "[Computera] Starting 220-tick power test",
+  "cpera.audit.result": "[Computera] POWER RESULT %s, direct %s FE, copper %s FE, cluster %s FE, stopped on disconnect %s",
+  "cpera.audit.missing": "Install Machinera 4.x to test its generator and copper cables",
+  "cpera.audit.space": "Power test requires empty space"
+}
