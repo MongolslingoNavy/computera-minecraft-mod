@@ -1,0 +1,6 @@
+{
+  "cpera.audit.started": "[计算纪元] 开始 220 tick 供电测试",
+  "cpera.audit.result": "[计算纪元] 供电测试 %s，直连 %s FE，铜线 %s FE，集群 %s FE，断线停供 %s",
+  "cpera.audit.missing": "需要安装机电纪元 4.x 才能测试其发电机与铜线",
+  "cpera.audit.space": "供电测试需要空地"
+}

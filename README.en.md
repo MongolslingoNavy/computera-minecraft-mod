@@ -31,7 +31,7 @@ Terminal commands, scripting rules, and wiring details are documented in [docs/R
 
 Building from source requires JDK 25 (`JAVA_HOME` pointing to JDK 25) and uses the included Gradle Wrapper. The procedural texture and model scripts in `tools/` require Python and Pillow and are not needed for normal Java builds.
 
-Use `runClient` and `runServer` for development runs, or `runAuditClient` and `runAuditServer` for isolated verification (dedicated server runs require accepting the Minecraft EULA). Operator test commands `/cpera selftest` and `/cpera selftestpower` place and clean up temporary blocks near the player and should only be used in dedicated test worlds. When reporting an issue, include your Minecraft, NeoForge, Computera, and companion mod versions, reproduction steps, and sanitized logs. [Report an issue](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
+Use `runClient` and `runServer` for development runs, or `runAuditClient` and `runAuditServer` for isolated verification (dedicated server runs require accepting the Minecraft EULA). Use `./gradlew -PcperaAudit runAuditServer` for development commands. The published JAR omits these commands. `/cpera selftest` and `/cpera selftestpower` place and clean up temporary blocks near the player and should only be used in dedicated test worlds. When reporting an issue, include your Minecraft, NeoForge, Computera, and companion mod versions, reproduction steps, and sanitized logs. [Report an issue](https://github.com/MongolslingoNavy/computera-minecraft-mod/issues)
 
 ```sh
 # Linux / macOS: run checks, script self-tests, and build the JAR
